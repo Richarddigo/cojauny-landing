@@ -106,11 +106,6 @@ const nextConfig = {
 
     headers: async () => cacheHeaders,
 
-    // Internal rewrite retains the canonical URL and its code query; no redirect.
-    rewrites: async () => [
-        { source: '/invite', destination: '/invite/index.html' }
-    ],
-
     redirects: async () => [
         // Contact page is centralized in cojauny-studio. Redirect any legacy traffic.
         { source: '/:locale(es|en|de|fr)/contact', destination: 'https://studio.cojauny.com/:locale/contact', permanent: true },

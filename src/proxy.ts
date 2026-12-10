@@ -23,10 +23,8 @@ function assignHeroVariant(request: NextRequest): 'trust' | 'savings' {
 }
 
 export default function proxy(request: NextRequest) {
-  // Machine associations and invitation fallback must never enter locale routing
-  // or the consented hero experiment. Exact matches preserve other site routes.
-  const path = request.nextUrl.pathname;
-  if (path === '/apple-app-site-association' || path === '/invite') {
+  // The root association must bypass locale routing and experiment cookies.
+  if (request.nextUrl.pathname === '/apple-app-site-association') {
     return NextResponse.next();
   }
   const response = intlMiddleware(request);

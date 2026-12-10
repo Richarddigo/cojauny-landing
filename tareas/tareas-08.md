@@ -152,3 +152,11 @@ del candidato anterior `77550bd` conservan su alcance histórico. En esta
 integración sólo se revisaron el diff y los destinos de los archivos. Queda
 pendiente validar el candidato integrado y verificar la identidad Apple
 firmada, el certificado Play y la recepción nativa. **20%, C2/C3 abiertos**.
+
+## Separación de la entrega del 10 de diciembre de 2026
+
+La PR17 queda dedicada a las dos rutas AASA de iOS en `cojauny.com`, con las
+mismas copias JSON y cabeceras explícitas. La PR22 contiene la ruta web para
+invitaciones de la beta privada. Los resultados históricos anteriores
+corresponden a su fuente original. Pruebas y build de esta separación
+**NOT RUN**. Se mantiene la aceptación nativa y de firma pendiente.
