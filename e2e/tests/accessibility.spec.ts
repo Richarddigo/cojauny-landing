@@ -47,10 +47,77 @@ test('cookie preferences can be reopened and analytics revoked', async ({ page }
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cojauny-consent-v2') ?? '{}').analytics)).toBe(false);
 });
 
-test('new articles have one main heading and accessible content', async ({ page }) => {
-  await page.goto('/es/blog/airport-transfer-options');
-  await page.getByRole('dialog').getByRole('button').nth(1).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-  expect(audit.violations).toEqual([]);
+const transferLocales = ['en', 'es', 'de', 'fr'];
+const transferPath = (locale: string) => `${locale === 'en' ? '' : `/${locale}`}/blog/airport-transfer-options`;
+
+for (const locale of transferLocales) {
+  test(`${locale}: airport transfer guide is accessible and reaches the local beta`, async ({ page, request }) => {
+    const path = transferPath(locale);
+    const canonical = `https://cojauny.com${path}`;
+    const home = locale === 'en' ? '/' : `/${locale}`;
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+    await page.getByRole('dialog').getByRole('button').nth(1).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+
+    const article = page.getByRole('article');
+    await expect(article.getByRole('heading', { level: 2 })).toHaveCount(6);
+    await expect(article.getByRole('listitem')).toHaveCount(3);
+    await expect(article.getByRole('link', { name: /Aena/ })).toHaveAttribute(
+      'href',
+      `https://www.aena.es/${locale === 'es' ? 'es' : 'en'}/adolfo-suarez-madrid-barajas.html`
+    );
+    const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(audit.violations).toEqual([]);
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    for (const alternate of [...transferLocales, 'x-default']) {
+      await expect(page.locator(`link[rel="alternate"][hreflang="${alternate}"]`)).toHaveAttribute(
+        'href', `https://cojauny.com${transferPath(alternate === 'x-default' ? 'en' : alternate)}`
+      );
+    }
+    const preview = page.locator('meta[property="og:image"]');
+    const previewUrl = new URL((await preview.getAttribute('content')) ?? '');
+    const image = await request.get(previewUrl.pathname);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()['content-type']).toContain('image/');
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Cojauny/);
+    const headline = await article.getByRole('heading', { level: 1 }).innerText();
+    expect(await page.title()).toContain(headline);
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description).toBeTruthy();
+    expect(JSON.parse(await page.locator(`#ld-article-${locale}-airport-transfer-options`).innerText())).toMatchObject({
+      '@type': 'Article',
+      headline,
+      description,
+      mainEntityOfPage: canonical,
+      image: { url: previewUrl.href, width: 1024, height: 1024 },
+    });
+
+    for (const slug of ['split-airport-taxi-cost', 'shared-airport-ride-checklist']) {
+      const related = `${home === '/' ? '' : home}/blog/${slug}`;
+      await expect(article.locator(`a[href="${related}"]`)).toBeVisible();
+      expect((await request.get(related)).ok()).toBe(true);
+    }
+    const beta = article.locator(`a[href="${home}#beta"]`);
+    await beta.focus();
+    await expect(beta).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`${home}#beta$`));
+    await expect(page.locator('#beta form')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+  });
+}
+
+test('all four airport transfer guide URLs appear in the sitemap and feed', async ({ request }) => {
+  const [sitemap, rss] = await Promise.all([request.get('/sitemap.xml'), request.get('/rss.xml')]);
+  expect(sitemap.ok()).toBe(true);
+  expect(rss.ok()).toBe(true);
+  const [sitemapXml, rssXml] = await Promise.all([sitemap.text(), rss.text()]);
+  for (const locale of transferLocales) {
+    const canonical = `https://cojauny.com${transferPath(locale)}`;
+    expect(sitemapXml).toContain(`<loc>${canonical}</loc>`);
+    expect(rssXml).toContain(`<link>${canonical}</link>`);
+  }
 });
