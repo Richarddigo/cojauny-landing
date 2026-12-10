@@ -20,6 +20,8 @@ export const betaFrequencyValues = ['once', 'two_to_five', 'six_to_ten', 'more_t
 // Note: these Zod messages are internal fallbacks only. The UI always shows a
 // localized message from copy.ts (see BetaSignupForm/HeroBetaCapture/FeedbackForm),
 // so these are kept in English for codebase consistency rather than translated.
+export const requestIdSchema = z.uuidv4().optional();
+
 export const feedbackSchema = z
   .object({
     email: z.string().trim().max(254).email('Enter a valid email'),
@@ -29,6 +31,7 @@ export const feedbackSchema = z
     locale: z.enum(localeValues),
     honeypot: z.string().optional(),
     cfTurnstileResponse: z.string().max(2048).optional(),
+    submissionId: requestIdSchema,
   })
   .refine((values) => !values.honeypot, {
     message: 'Possible bot detected',

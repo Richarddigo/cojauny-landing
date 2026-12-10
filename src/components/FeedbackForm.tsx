@@ -41,6 +41,7 @@ const FeedbackForm = ({ copy, locale }: FeedbackFormProps) => {
     const [messageError, setMessageError] = useState<string | null>(null);
     const [turnstileToken, setTurnstileToken] = useState('');
     const turnstileRef = useRef<TurnstileInstance>(null);
+    const submission = useRef<{ locale: Locale; id?: string } | null>(null);
     // Defer Turnstile mount until the user actually starts interacting with
     // the form. Loading Turnstile eagerly pulls ~900KB of Cloudflare scripts
     // into the critical path (huge LCP/TBT hit) for visitors who never submit.
@@ -59,6 +60,7 @@ const FeedbackForm = ({ copy, locale }: FeedbackFormProps) => {
         event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
     ) => {
         const { name, value } = event.target;
+        submission.current = null;
         setForm((prev) => ({ ...prev, [name]: value }));
         setError(null);
         setSuccess(null);
@@ -110,12 +112,16 @@ const FeedbackForm = ({ copy, locale }: FeedbackFormProps) => {
             return;
         }
 
-        // import removed
-
-
-
+        if (submission.current?.locale !== locale) {
+            submission.current = { locale, id: globalThis.crypto?.randomUUID?.() };
+        }
         try {
-            await apiClient.feedback.submit({ ...parseResult.data, cfTurnstileResponse: turnstileToken });
+            await apiClient.feedback.submit({
+                ...parseResult.data,
+                cfTurnstileResponse: turnstileToken,
+                submissionId: submission.current.id,
+            });
+            submission.current = null;
             setForm(buildInitialState(locale));
             setSuccess(resolvedCopy.success);
             turnstileRef.current?.reset();
@@ -131,6 +137,7 @@ const FeedbackForm = ({ copy, locale }: FeedbackFormProps) => {
 
     return (
         <form
+            method="dialog"
             onSubmit={handleSubmit}
             onFocus={() => { if (!interacted) setInteracted(true); }}
             className="space-y-6 rounded-3xl border border-white/12 bg-studio-surface/80 p-8 shadow-soft-glow backdrop-blur-xl transition-all hover:shadow-2xl"

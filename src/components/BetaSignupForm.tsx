@@ -13,6 +13,9 @@ import type { Locale } from '@/locales/config';
 import ReferralPanel from './ReferralPanel';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
+// Repeat mounts in this document share an attempt. A separate navigation gets
+// a new UUID without retaining a visitor identifier in browser storage.
+const referralVisitIds = new Map<string, string>();
 
 interface BetaSignupFormProps {
     copy?: LandingCopy['forms']['beta'];
@@ -76,8 +79,9 @@ const BetaSignupForm = ({ copy, referralPanelCopy, locale }: BetaSignupFormProps
 
         if (refParam && /^[A-Za-z0-9]{1,32}$/.test(refParam)) {
             referralCode.current = refParam;
-            // Track visit
-            apiClient.referral.visit(refParam).catch(() => { });
+            const visitId = referralVisitIds.get(refParam) ?? globalThis.crypto?.randomUUID?.();
+            if (visitId) referralVisitIds.set(refParam, visitId);
+            apiClient.referral.visit(refParam, visitId).catch(() => { });
         }
     }, []);
 
@@ -182,6 +186,7 @@ const BetaSignupForm = ({ copy, referralPanelCopy, locale }: BetaSignupFormProps
                 <p className="mt-4 text-lg text-studio-muted mx-auto max-w-2xl">{resolvedCopy.subheading}</p>
             </div>
             <form
+                method="dialog"
                 onSubmit={handleSubmit}
                 onFocus={() => { if (!interacted) setInteracted(true); if (!startedTracking.current) { startedTracking.current = true; trackSignupStep('start', 'full_form'); } }}
                 className="space-y-6 rounded-3xl border border-white/8 bg-studio-surface p-8 shadow-xl"
