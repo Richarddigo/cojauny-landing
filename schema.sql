@@ -30,6 +30,7 @@ CREATE INDEX IF NOT EXISTS waitlist_created_idx ON waitlist (created_at DESC);
 -- ─── feedback ─────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS feedback (
     id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    submission_id uuid,
     email       text NOT NULL,
     name        text NOT NULL,
     message     text NOT NULL,
@@ -43,6 +44,7 @@ CREATE TABLE IF NOT EXISTS feedback (
 
 CREATE INDEX IF NOT EXISTS feedback_usecase_idx ON feedback (usecase);
 CREATE INDEX IF NOT EXISTS feedback_created_idx ON feedback (created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS feedback_submission_idx ON feedback (submission_id);
 
 -- ─── referral_stats ───────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS referral_stats (
@@ -56,6 +58,12 @@ CREATE TABLE IF NOT EXISTS referral_stats (
 );
 
 CREATE INDEX IF NOT EXISTS referral_stats_code_idx ON referral_stats (referral_code);
+
+CREATE TABLE IF NOT EXISTS referral_visit_requests (
+    waitlist_id uuid NOT NULL REFERENCES referral_stats(waitlist_id) ON DELETE CASCADE,
+    request_id  uuid NOT NULL,
+    PRIMARY KEY (waitlist_id, request_id)
+);
 
 -- ─── helpers ──────────────────────────────────────────────────
 -- Generate a unique 8-char alphanumeric referral code

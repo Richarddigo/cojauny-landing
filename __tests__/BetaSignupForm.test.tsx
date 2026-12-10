@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { randomUUID } from 'node:crypto';
 
 import BetaSignupForm from '@/components/BetaSignupForm';
 import { getLandingCopy } from '@/locales/copy';
@@ -16,6 +17,7 @@ jest.mock('@/i18n/useAppMessages', () => {
 describe('BetaSignupForm', () => {
     const originalFetch = global.fetch;
     const mockFetch = jest.fn() as jest.MockedFunction<typeof fetch>;
+    Object.defineProperty(globalThis.crypto, 'randomUUID', { configurable: true, value: randomUUID });
 
     beforeEach(() => {
         mockFetch.mockResolvedValue({
@@ -153,5 +155,28 @@ describe('BetaSignupForm', () => {
             '/api/beta-signups',
             expect.objectContaining({ method: 'POST' })
         );
+    });
+
+    it('reuses the visit UUID across repeated mounts in the same document', () => {
+        const originalUrl = window.location.href;
+        const copy = getLandingCopy('es');
+        try {
+            window.history.replaceState(null, '', '?ref=DemoReferral');
+            const first = render(<BetaSignupForm copy={copy.forms.beta} locale="es" />);
+            first.unmount();
+            render(<BetaSignupForm copy={copy.forms.beta} locale="es" />);
+
+            const bodies = mockFetch.mock.calls
+                .filter(([url]) => url === '/api/referral/visit')
+                .map(([, options]) => JSON.parse(String(options?.body)));
+            expect(bodies).toHaveLength(2);
+            expect(bodies[0]).toEqual({
+                referralCode: 'DemoReferral',
+                visitId: expect.stringMatching(/^[a-f0-9-]{36}$/),
+            });
+            expect(bodies[1]).toEqual(bodies[0]);
+        } finally {
+            window.history.replaceState(null, '', originalUrl);
+        }
     });
 });

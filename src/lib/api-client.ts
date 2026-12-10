@@ -59,7 +59,8 @@ export const apiClient = {
     },
   },
   referral: {
-    visit: (referralCode: string) => apiRequest<{ success: boolean }>('/api/referral/visit', { referralCode }),
+    visit: (referralCode: string, visitId?: string) =>
+      apiRequest<{ success: boolean }>('/api/referral/visit', { referralCode, visitId }),
     stats: () => fetch('/api/referral/stats', { cache: 'no-store' }).then(res => res.json()),
   }
 };
