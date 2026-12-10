@@ -1,10 +1,17 @@
 /**
  * Next.js configuration tuned for multilingual SEO and performance.
- * Defines i18n locales, security headers and aggressive caching for static assets.
+ * Uses next-intl for locale routing. Defines security headers and caching.
  */
-const LOCALES = ['es', 'en', 'fr', 'de'];
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+const isProd = process.env.NODE_ENV === 'production';
 
 const securityHeaders = [
+    {
+        key: 'Content-Security-Policy-Report-Only',
+        value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.vercel-insights.com; frame-src https://challenges.cloudflare.com"
+    },
     {
         key: 'Strict-Transport-Security',
         value: 'max-age=63072000; includeSubDomains; preload'
@@ -36,42 +43,35 @@ const cacheHeaders = [
         source: '/:path*',
         headers: securityHeaders
     },
-    {
-        source: '/(assets|images|fonts)/:path*',
-        headers: [
+    ...(isProd
+        ? [
             {
-                key: 'Cache-Control',
-                value: 'public, max-age=31536000, immutable'
+                source: '/(assets|images|fonts)/:path*',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, must-revalidate'
+                    }
+                ]
+            },
+            {
+                source: '/icons/:path*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, must-revalidate' }]
             }
         ]
-    },
-    {
-        source: '/_next/static/:path*',
-        headers: [
-            {
-                key: 'Cache-Control',
-                value: 'public, max-age=31536000, immutable'
-            }
-        ]
-    },
-    {
-        source: '/icons/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
-    }
+        : [])
 ];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
-    // Generar export estático para Firebase Hosting
-    output: 'export',
     poweredByHeader: false,
     compress: true,
 
     experimental: {
         optimizeCss: true,
         scrollRestoration: true,
-        optimizePackageImports: ['@heroicons/react', '@headlessui/react']
+        optimizePackageImports: ['@heroicons/react', '@headlessui/react', 'next-intl']
     },
 
     // Allow cross-origin dev requests from known local development origins.
@@ -80,29 +80,28 @@ const nextConfig = {
     allowedDevOrigins: [
         'http://localhost:3000',
         'http://127.0.0.1:3000',
-        'http://192.168.0.169:3000'
+        'http://192.168.0.152:3000'
     ],
 
     images: {
-        unoptimized: true,
-        formats: ['image/avif', 'image/webp'],
+        formats: ['image/webp'],
         deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
         imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
         minimumCacheTTL: 31536000,
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: '**'
-            }
-        ]
+        remotePatterns: []
     },
 
     compiler: {
-        removeConsole: process.env.NODE_ENV === 'production'
+        removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false
     },
 
-    // Headers are not supported in 'output: export'
-    // headers: async () => cacheHeaders
+    headers: async () => cacheHeaders,
+
+    redirects: async () => [
+        // Contact page is centralized in cojauny-studio. Redirect any legacy traffic.
+        { source: '/:locale(es|en|de|fr)/contact', destination: 'https://studio.cojauny.com/:locale/contact', permanent: true },
+        { source: '/contact', destination: 'https://studio.cojauny.com/contact', permanent: true }
+    ]
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

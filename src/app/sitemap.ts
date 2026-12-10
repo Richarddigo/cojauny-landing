@@ -1,56 +1,57 @@
 import type { MetadataRoute } from 'next';
 
-import { siteMetadata } from '@/lib/site';
+import { allBlogPosts } from '@/content/blog/posts';
+import { featuredAirports } from '@/content/airports';
+import { buildCanonicalUrl } from '@/lib/jsonld';
 import { locales } from '@/locales/config';
-import { blogPosts } from '@/content/blog/posts';
 
 export const dynamic = 'force-static';
 
-const localeAwarePaths = ['/', '/contact', '/docs/sdk-plan'];
-const legalPaths = ['/legal/privacy', '/legal/cookies', '/legal/terms', '/legal/acceptable-use', '/legal/faq', '/legal/subprocessors'];
+const localeAwarePaths = ['/', '/blog', '/docs/sdk-plan', '/airports', '/support'];
+const legalPaths = [
+  '/account-deletion',
+  '/legal/privacy',
+  '/legal/cookies',
+  '/legal/terms',
+  '/legal/acceptable-use',
+  '/legal/faq',
+  '/legal/subprocessors'
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteMetadata.url.replace(/\/$/, '');
   const lastModified = new Date();
 
   const localizedEntries = locales.flatMap((locale) =>
     [...localeAwarePaths, ...legalPaths].map((path) => ({
-      url: `${base}/${locale}${path === '/' ? '' : path}`,
+      url: buildCanonicalUrl(locale, path === '/' ? '' : path),
       lastModified,
-      changeFrequency: (path === '/' ? 'daily' : 'monthly') as 'daily' | 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : 0.7
     }))
   );
 
-  const blogEntries = blogPosts.map((post) => ({
-    url: `${base}/${post.locale}/blog/${post.slug}`,
+  const blogEntries = allBlogPosts.map((post) => ({
+    url: buildCanonicalUrl(post.locale as (typeof locales)[number], `/blog/${post.slug}`),
     lastModified: new Date(post.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.6
   }));
 
-  // Maintain legacy static routes for backwards compatibility
-  const legacyRoutes = ['/legal/privacidad', '/legal/cookies', '/legal/terminos', '/legal/uso-aceptable', '/legal/faq', '/legal/subprocesadores'].map((route) => ({
-    url: `${base}${route}`,
-    lastModified,
-    changeFrequency: 'monthly' as const,
-    priority: 0.4
-  }));
-
-  const defaultEntries = [
-    {
-      url: base,
-      lastModified,
-      changeFrequency: 'daily' as const,
-      priority: 1
-    },
-    {
-      url: `${base}/contact`,
+  const airportEntries = locales.flatMap((locale) =>
+    featuredAirports.map((airport) => ({
+      url: buildCanonicalUrl(locale, `/airports/${airport.slug}`),
       lastModified,
       changeFrequency: 'monthly' as const,
-      priority: 0.6
-    }
-  ];
+      priority: 0.75
+    }))
+  );
 
-  return [...defaultEntries, ...localizedEntries, ...blogEntries, ...legacyRoutes];
+  const seen = new Set<string>();
+  return [...localizedEntries, ...blogEntries, ...airportEntries].filter((entry) => {
+    if (seen.has(entry.url)) {
+      return false;
+    }
+    seen.add(entry.url);
+    return true;
+  });
 }

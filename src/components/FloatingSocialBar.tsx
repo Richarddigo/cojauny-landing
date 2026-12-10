@@ -1,73 +1,65 @@
 "use client";
 
-import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { usePathname, useRouter } from 'next/navigation';
 import { socialLinks } from './SocialLinks';
 import { locales } from '@/locales/config';
+import { getCommonCopy } from '@/locales/common';
+import { preferredScrollBehavior } from '@/utils/smoothScroll';
 
 /**
  * Barra vertical flotante fija con iconos de redes sociales + enlace al formulario beta.
- * Se posiciona justo debajo del logo de Cojauny en el lado izquierdo.
+ * Oculta en móvil fuera de la landing para evitar solapamiento con contenido legal/blog.
  */
 export default function FloatingSocialBar() {
     const pathname = usePathname();
+    const router = useRouter();
 
-    // Detectar el locale actual de la URL
-    const currentLocale = locales.find(loc => pathname?.startsWith(`/${loc}`)) || 'en';
+    const currentLocale = locales.find((loc) => pathname?.startsWith(`/${loc}`)) || 'en';
+    const common = getCommonCopy(currentLocale);
 
-    // Determinar si estamos en la página principal del locale
     const isMainPage = pathname === `/${currentLocale}` || pathname === '/';
 
     const handleBetaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
 
         if (isMainPage) {
-            // Si estamos en la página principal, solo hacer scroll
             const betaSection = document.getElementById('beta');
             if (betaSection) {
-                betaSection.scrollIntoView({ behavior: 'smooth' });
+                betaSection.scrollIntoView({ behavior: preferredScrollBehavior() });
             }
         } else {
-            // Si estamos en otra página, navegar a la página principal con el hash
-            window.location.href = `/${currentLocale}#beta`;
+            router.push(`${currentLocale === 'en' ? '/' : '/' + currentLocale}#beta`);
         }
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="fixed left-1.5 sm:left-2 md:left-3 top-20 z-40 flex flex-col gap-1 bg-slate-900/95 backdrop-blur-sm rounded-full py-2 px-1.5 shadow-lg border border-white/10"
+        <div
+            className="floating-social-bar fixed left-3 top-28 z-40 hidden flex-col gap-1 rounded-full border border-white/10 bg-slate-900/95 px-1.5 py-2 backdrop-blur-sm min-[1440px]:flex"
         >
             {socialLinks.map((link, index) => (
-                <motion.a
+                <a
                     key={link.label}
                     href={link.href}
                     aria-label={link.label}
                     target="_blank"
                     rel="noreferrer"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
-                    className="p-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 [&_svg]:h-4 [&_svg]:w-4"
+                    className="floating-social-item p-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 [&_svg]:h-4 [&_svg]:w-4"
+                    style={{ animationDelay: `${0.4 + index * 0.05}s` }}
                 >
                     {link.icon}
-                </motion.a>
+                </a>
             ))}
 
             {/* Separador */}
             <div className="w-5 h-px bg-white/20 mx-auto my-0.5" />
 
             {/* Botón cohete para ir al formulario beta */}
-            <motion.a
+            <a
                 href="#beta"
                 onClick={handleBetaClick}
-                aria-label="Ir al registro beta"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.7 }}
-                className="p-1.5 rounded-full text-orange-400 hover:text-orange-300 hover:bg-white/10 transition-all duration-200 group"
+                aria-label={common.goToBetaSignup}
+                className="floating-social-item p-1.5 rounded-full text-studio-accent hover:text-studio-accent-light hover:bg-white/10 transition-all duration-200 group"
+                style={{ animationDelay: '0.7s' }}
             >
                 <svg
                     viewBox="0 0 24 24"
@@ -97,12 +89,12 @@ export default function FloatingSocialBar() {
                     {/* Llamas del cohete */}
                     <path
                         d="M10 17L9 20M12 18L12 21M14 17L15 20"
-                        stroke="#FF6B35"
+                        stroke="#5B7BFF"
                         strokeWidth="1.5"
                         strokeLinecap="round"
                     />
                 </svg>
-            </motion.a>
-        </motion.div>
+            </a>
+        </div>
     );
 }

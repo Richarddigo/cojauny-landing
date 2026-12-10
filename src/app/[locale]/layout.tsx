@@ -1,13 +1,24 @@
+import WebVitals from '@/components/WebVitals';
+import RootDocument, { metadata as documentMetadata } from '@/components/RootDocument';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
+import { NextIntlClientProvider } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AccessibilitySkipLink from '@/components/AccessibilitySkipLink';
 import CookieBanner from '@/components/CookieBanner';
+import ConsentGatedVercelAnalytics from '@/components/ConsentGatedVercelAnalytics';
 import Footer from '@/components/Footer';
+import HashScrollHandler from '@/components/HashScrollHandler';
 import Header from '@/components/Header';
-import { locales, defaultLocale, type Locale } from '@/locales/config';
-import { getLandingCopy } from '@/locales/copy';
+import {
+    getCommonCopyFromMessages,
+    getFooterCopyFromMessages,
+    getHeaderCopyFromMessages,
+} from '../../i18n/message-adapters';
+import { locales, type Locale } from '@/locales/config';
+import { getLandingCopyForPhase } from '@/lib/landingCopy';
 import { siteMetadata, ogImages } from '@/lib/site';
 import { buildLocaleAlternates, buildRobotsMeta } from '@/lib/jsonld';
 
@@ -28,11 +39,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         notFound();
     }
 
-    const copy = getLandingCopy(locale);
+    const copy = getLandingCopyForPhase(locale);
     const otherLocales = locales.filter((value) => value !== locale);
     const alternates = buildLocaleAlternates(locale);
 
     return {
+        ...documentMetadata,
         metadataBase: new URL(siteMetadata.url),
         title: copy.seo.title,
         description: copy.seo.description,
@@ -68,17 +80,31 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         notFound();
     }
 
-    const copy = getLandingCopy(locale);
+    const copy = getLandingCopyForPhase(locale);
+    setRequestLocale(locale);
+    const landingT = await getTranslations({ locale, namespace: 'landing' });
+    const headerT = await getTranslations({ locale, namespace: 'landing.header' });
+    const footerT = await getTranslations({ locale, namespace: 'landing.footer' });
+    const commonT = await getTranslations({ locale, namespace: 'common' });
+
+    const commonCopy = getCommonCopyFromMessages(commonT);
+    const headerCopy = getHeaderCopyFromMessages(headerT);
+    const footerCopy = getFooterCopyFromMessages(footerT);
 
     return (
-        <>
-            <AccessibilitySkipLink label={copy.skipLink} />
-            <Header locale={locale} copy={copy.header} />
+        <RootDocument locale={locale}>
+        <NextIntlClientProvider locale={locale} messages={{ landing: { forms: copy.forms, referralPanel: copy.referralPanel } }}>
+            <HashScrollHandler />
+            <AccessibilitySkipLink label={landingT('skipLink')} />
+            <Header locale={locale} copy={headerCopy} common={commonCopy} />
             <main id="main-content" className="relative pt-24">
                 {children}
             </main>
-            <Footer copy={copy.footer} locale={locale} />
+            <Footer copy={footerCopy} locale={locale} common={commonCopy} />
             <CookieBanner copy={copy.cookie} locale={locale} />
-        </>
+            <ConsentGatedVercelAnalytics />
+            <WebVitals locale={locale} />
+        </NextIntlClientProvider>
+        </RootDocument>
     );
 }

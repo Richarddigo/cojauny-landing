@@ -4,6 +4,15 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import BetaSignupForm from '@/components/BetaSignupForm';
 import { getLandingCopy } from '@/locales/copy';
 
+jest.mock('@/i18n/useAppMessages', () => {
+    const { getLandingCopy: getCopy } = require('@/locales/copy');
+    return {
+        useAppMessages: () => ({
+            landing: getCopy('es')
+        })
+    };
+});
+
 describe('BetaSignupForm', () => {
     const originalFetch = global.fetch;
     const mockFetch = jest.fn() as jest.MockedFunction<typeof fetch>;
@@ -60,7 +69,7 @@ describe('BetaSignupForm', () => {
         const checkboxLabelSnippet = formCopy.checkboxLabel?.split('{privacyLink}')[0].trim() || 'He leído y acepto la';
         fireEvent.click(screen.getByRole('checkbox', { name: new RegExp(checkboxLabelSnippet, 'i') }));
 
-        fireEvent.submit(screen.getByRole('button', { name: /Enviar solicitud/i }));
+        fireEvent.submit(screen.getByRole('button', { name: formCopy.submit }));
 
         await waitFor(() => {
             expect(screen.getByText(new RegExp(formCopy.success, 'i'))).toBeInTheDocument();
@@ -106,7 +115,7 @@ describe('BetaSignupForm', () => {
         fireEvent.click(screen.getByRole('checkbox', { name: new RegExp(checkboxLabelSnippet, 'i') }));
         fireEvent.click(screen.getByRole('checkbox', { name: new RegExp(formCopy.fields.privacyAcceptance || 'Acepto', 'i') }));
 
-        fireEvent.submit(screen.getByRole('button', { name: /Enviar solicitud/i }));
+        fireEvent.submit(screen.getByRole('button', { name: formCopy.submit }));
 
         await waitFor(() => {
             // Verificar que aparece el mensaje de error usando role alert
@@ -134,7 +143,7 @@ describe('BetaSignupForm', () => {
         fireEvent.click(screen.getByRole('checkbox', { name: new RegExp(formCopy.fields.privacyAcceptance || 'Acepto', 'i') }));
 
         // Enviar el formulario sin rellenar useCase
-        fireEvent.submit(screen.getByRole('button', { name: /Enviar solicitud/i }));
+        fireEvent.submit(screen.getByRole('button', { name: formCopy.submit }));
 
         await waitFor(() => {
             expect(screen.getByText(new RegExp(formCopy.success, 'i'))).toBeInTheDocument();

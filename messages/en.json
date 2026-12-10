@@ -1,0 +1,841 @@
+{
+  "common": {
+    "closeMessage": "Dismiss",
+    "openMainMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToMainContent": "Skip to main content",
+    "goToBetaSignup": "Go to beta signup",
+    "honeypotHumanLabel": "Leave this field blank",
+    "languageSelectorLabel": "Change language",
+    "footerSectionApp": "App",
+    "footerSectionLegal": "Legal",
+    "pricingFeatureHeader": "Feature",
+    "pricingFreeHeader": "Free",
+    "pricingPremiumHeader": "Premium",
+    "pricingIncludedLabel": "Included",
+    "pricingNotIncludedLabel": "Not included",
+    "blogEyebrow": "Blog",
+    "airportSavingsBadge": "Save on every trip to the airport",
+    "ogAlt": "Cojauny — share your airport ride",
+    "footerNavSectionLabel": "Navigation",
+    "footerEcosystemSectionLabel": "Ecosystem",
+    "footerEcosystemDescription": "Cojauny is part of a growing family of digital products.",
+    "footerHomeLabel": "Home",
+    "footerAirportsLabel": "Airports",
+    "navAriaLabel": "Main navigation",
+    "loadingLabel": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorMessage": "An unexpected error occurred. Please try again in a moment.",
+    "errorRetry": "Try again",
+    "errorGoHome": "← Back to home",
+    "relatedLegalPages": "Other legal pages"
+  },
+  "landing": {
+    "trustDetails": {
+      "title": "Privacy is part of the plan, too",
+      "description": "Quick signup asks for your email; the full form also asks for your name. Journey details and marketing updates are optional. Optional analytics only run with your consent, which you can change in the footer. Read how data is used, which providers are involved and how to request deletion."
+    },
+    "skipLink": "Skip to main content",
+    "header": {
+      "home": "Home",
+      "features": "Trust",
+      "demo": "App",
+      "pricing": "Plans",
+      "beta": "Get Early Access",
+      "contact": "Contact",
+      "blog": "Blog",
+      "benefits": "Benefits",
+      "impact": "Savings",
+      "workflow": "How it works",
+      "faq": "FAQ",
+      "feedback": "Feedback"
+    },
+    "seo": {
+      "title": "Cojauny | Confidence and privacy for shared airport transfers",
+      "description": "Plan your airport transfer with people on your flight. Make informed choices, protect your privacy, agree on timing and split the cost. Join the beta waitlist.",
+      "keywords": [
+        "share airport transport",
+        "shared airport transfer",
+        "same flight passengers",
+        "share airport transfer costs"
+      ],
+      "ogTitle": "Your arrival, with confidence and a plan.",
+      "ogDescription": "You decide who to travel with and what to share. Plan your transfer with time to spare and split the cost. Join the Cojauny beta waitlist."
+    },
+    "hero": {
+      "eyebrow": "Confidence, privacy and a planned arrival · Beta",
+      "title": "Travel with more confidence. Arrive with a plan.",
+      "subtitle": "Share your airport transfer with people on your flight: review profiles, choose your travel companions and plan your arrival ahead of time. You control what you share. Splitting the cost can save you money, too.",
+      "primaryCta": "Join the beta list",
+      "secondaryCta": "See how Cojauny works",
+      "imageAlt": "Preview of finding fellow passengers in Cojauny",
+      "trustSignals": [
+        "You choose your companions",
+        "Your privacy matters",
+        "Agree on timing and meeting points"
+      ]
+    },
+    "heroVariants": {
+      "savings": {
+        "title": "Choose with confidence. Share with peace of mind.",
+        "subtitle": "Review profiles and ratings and agree on the details before your transfer. Plan an arrival with time to spare, stay in control of your information and share the cost, too."
+      }
+    },
+    "heroQuickSignup": {
+      "ariaLabel": "Join the Cojauny beta access list",
+      "label": "Your next arrival starts with a plan. Join the beta waitlist.",
+      "emailPlaceholder": "you@email.com",
+      "submit": "Join the beta list",
+      "submitting": "Sending…",
+      "privacyNote": "By joining, you accept our terms and privacy policy. We'll email you about your access.",
+      "success": "You're on the list! We'll email you when you can access the beta."
+    },
+    "airportsHubTitle": "Popular airports",
+    "airportsHubAll": "See all airports",
+    "betaReferralBanner": "Invite other travellers with your personal link and help more people find companions for their flight.",
+    "features": {
+      "title": "Tools for sharing with more confidence",
+      "subtitle": "Privacy, informed decisions and control over your interactions, in an experience designed to help you plan your journey.",
+      "items": [
+        {
+          "title": "A profile you choose",
+          "description": "Use an alias and choose the photo and information you publish. Phone numbers and documents are not part of the public profile fields.",
+          "iconName": "lock"
+        },
+        {
+          "title": "Verification with a clear meaning",
+          "description": "Review the information and verification level shown on a profile. Email confirmation checks access to an inbox, not a person’s identity.",
+          "iconName": "shield"
+        },
+        {
+          "title": "Control over your interactions",
+          "description": "Block a user or report an interaction in the app. If you feel uncomfortable, you can choose not to share the journey.",
+          "iconName": "flag"
+        },
+        {
+          "title": "Experiences that inform your choice",
+          "description": "Use available ratings as one reference alongside the profile and your conversation beforehand.",
+          "iconName": "users"
+        },
+        {
+          "title": "Coordinate without publishing your number",
+          "description": "Discuss destinations, timing and meeting points in the chat. Share journey details and keep sensitive information to yourself.",
+          "iconName": "chat"
+        },
+        {
+          "title": "A flight in common",
+          "description": "Add your flight number and date to look for companions, then check that their destination and timing fit yours.",
+          "iconName": "bolt"
+        },
+        {
+          "title": "A clear meeting point and departure time",
+          "description": "Choose an identifiable meeting point and agree on a departure time, how long to wait and what to do if someone is delayed.",
+          "iconName": "pin"
+        },
+        {
+          "title": "Connect with local knowledge",
+          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "iconName": "globe"
+        },
+        {
+          "title": "A clear cost before you leave",
+          "description": "Check the estimated split and agree on how to book and pay for the transfer. Cojauny does not process that payment.",
+          "iconName": "sparkles"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "Confidence comes first",
+      "title": "More control over your journey, your data and your decisions.",
+      "subtitle": "Knowing the plan before you leave helps you share with greater peace of mind. Saving money is another benefit.",
+      "items": [
+        {
+          "title": "Make informed choices",
+          "description": "Review profiles and ratings, talk before accepting and choose your companions. You can block or report interactions that make you uncomfortable."
+        },
+        {
+          "title": "Share only what is needed",
+          "description": "Use an alias and the in-app chat to coordinate without publishing your phone number. Choose what to add to your profile and keep sensitive information private."
+        },
+        {
+          "title": "Plan to arrive with time to spare",
+          "description": "Agree on your destination, departure time and meeting point. Allow for luggage, traffic and delays, and have a backup if plans change."
+        },
+        {
+          "title": "Save money, too",
+          "description": "Split the cost of a transfer that suits your schedule and preferences. Savings depend on the fare, route and group."
+        }
+      ]
+    },
+    "savings": {
+      "title": "A plan that works for you. A cost you can share.",
+      "caption": "Illustrative example: a €40 taxi ride, with the same fare and route, split equally. These are not live prices or guaranteed savings. Check surcharges, luggage and vehicle capacity.",
+      "metrics": [
+        {
+          "value": "€40",
+          "label": "Travelling solo",
+          "description": "One person pays the full fare in this example."
+        },
+        {
+          "value": "€20",
+          "label": "Two people sharing",
+          "description": "Each pays half: €20 less than travelling alone."
+        },
+        {
+          "value": "€10",
+          "label": "Four people sharing",
+          "description": "Each pays a quarter: 75% less in this example."
+        },
+        {
+          "value": "Your choice",
+          "label": "Who you travel with",
+          "description": "Agree on the route and fare split before confirming the ride."
+        }
+      ]
+    },
+    "workflow": {
+      "title": "Confidence first. Then a shared plan.",
+      "intro": "From choosing companions to agreeing on departure: settle the important details before the transfer. Availability depends on the people on your flight.",
+      "steps": [
+        {
+          "title": "1. Set up your profile",
+          "description": "Confirm your email and choose an alias and the information you want to show."
+        },
+        {
+          "title": "2. Find people on your flight",
+          "description": "Add the flight number and date. Check destinations and timing before connecting."
+        },
+        {
+          "title": "3. Choose your travel companions",
+          "description": "Review profiles and ratings and talk to potential companions. You decide whether the plan works for you."
+        },
+        {
+          "title": "4. Plan an arrival with time to spare",
+          "description": "Agree on a meeting point, departure time, luggage, destination and cost split. Have a backup in case the flight changes."
+        },
+        {
+          "title": "5. Travel and share your experience",
+          "description": "Check the details before leaving and leave a rating after the journey."
+        }
+      ]
+    },
+    "mockups": {
+      "heading": "Clear decisions, from profiles to meeting points",
+      "description": "Explore how to review profiles and agree on a transfer before sharing it. These screens illustrate the planned beta experience.",
+      "screens": [
+        {
+          "id": "flight-search",
+          "badge": "Your flight",
+          "title": "Start with your flight",
+          "description": "Add the number and date to find travellers to share an airport ride with.",
+          "image": "/images/mockups/en/mockup-flight-search.svg"
+        },
+        {
+          "id": "profile",
+          "badge": "Profile",
+          "title": "Review the profile before deciding",
+          "description": "Check public information and available travel reviews.",
+          "image": "/images/mockups/en/mockup-profile.svg"
+        },
+        {
+          "id": "event-detail",
+          "badge": "Ride",
+          "title": "The details in one place",
+          "description": "See participants, meeting point and estimated cost.",
+          "image": "/images/mockups/en/mockup-event-detail.svg"
+        },
+        {
+          "id": "chat",
+          "badge": "Chat",
+          "title": "Talk before you arrive",
+          "description": "Coordinate without publishing your phone number.",
+          "image": "/images/mockups/en/mockup-chat.svg"
+        },
+        {
+          "id": "events-list",
+          "badge": "Plans",
+          "title": "Choose a plan that suits you",
+          "description": "Compare available events for your flight before joining.",
+          "image": "/images/mockups/en/mockup-events-list.svg"
+        },
+        {
+          "id": "impact",
+          "badge": "Savings",
+          "title": "Check your savings",
+          "description": "Review savings recorded on your shared rides.",
+          "image": "/images/mockups/en/mockup-impact.svg"
+        }
+      ]
+    },
+    "ctaStrip": {
+      "heading": "Plan your arrival with more confidence",
+      "body": "Make informed choices about companions, control what you share and plan ahead. Join the beta waitlist: we will notify you when access is available.",
+      "link": "#beta",
+      "linkLabel": "Join the beta list"
+    },
+    "pricing": {
+      "title": "Simple pricing, whenever you're ready",
+      "subtitle": "Start free. Upgrade only if you're flying enough to need it.",
+      "plans": {
+        "free": {
+          "name": "Free",
+          "price": "Free",
+          "description": "Manage one flight and one event at a time — no cap on how many trips you take overall.",
+          "cta": "Start for free"
+        },
+        "premium": {
+          "name": "Premium",
+          "price": "€4.99/mo",
+          "description": "Manage several flights and events at once, plus group chat, detailed stats, and priority support. €49/year (save 17%).",
+          "cta": "Go Premium"
+        }
+      },
+      "comparison": {
+        "title": "What's included",
+        "features": [
+          {
+            "feature": "Simultaneous Active Flights",
+            "free": "1 at a time",
+            "premium": "Unlimited"
+          },
+          {
+            "feature": "Simultaneous Active Events",
+            "free": "1 at a time",
+            "premium": "Unlimited"
+          },
+          {
+            "feature": "Create New Events",
+            "free": false,
+            "premium": true
+          },
+          {
+            "feature": "Chat with Organizers",
+            "free": true,
+            "premium": true
+          },
+          {
+            "feature": "Group Chat with Participants",
+            "free": false,
+            "premium": true
+          },
+          {
+            "feature": "Recurring Events",
+            "free": false,
+            "premium": true
+          },
+          {
+            "feature": "Advanced Savings/CO₂ Stats",
+            "free": "Summary",
+            "premium": "Full Detail"
+          },
+          {
+            "feature": "Priority Support",
+            "free": false,
+            "premium": true
+          },
+          {
+            "feature": "Premium Badge on Profile",
+            "free": false,
+            "premium": true
+          }
+        ]
+      }
+    },
+    "faq": {
+      "title": "Feel informed before you share",
+      "subtitle": "What you share, how you choose companions and how you plan your arrival.",
+      "items": [
+        {
+          "question": "What is Cojauny?",
+          "answer": "An app for connecting with fellow passengers and coordinating plans such as shared airport transport. Participants arrange the transfer and payment; Cojauny is not a transport operator."
+        },
+        {
+          "question": "Can I use the app as soon as I sign up?",
+          "answer": "Signing up adds you to the beta access list. We'll email you when you can join. It does not guarantee immediate access or companions for a particular flight."
+        },
+        {
+          "question": "How does Cojauny help me share more safely?",
+          "answer": "You can review profiles and ratings, talk before accepting, and use blocking or reporting. These tools support informed decisions; they do not guarantee someone’s identity or remove travel risks. If something feels wrong, do not continue."
+        },
+        {
+          "question": "How is my data used when I join the waitlist?",
+          "answer": "Your details are used to manage the access waitlist and notify you about beta access. Marketing updates require you to choose to receive them and optional analytics require consent. The privacy policy explains purposes, service providers and how to exercise your rights."
+        },
+        {
+          "question": "Does Cojauny guarantee I will arrive on time?",
+          "answer": "The app helps you agree on timing and meeting points, but it does not operate transport or control traffic, flights or group availability. Allow enough time, confirm the details and have an alternative if timing is critical."
+        },
+        {
+          "question": "What can other travellers see about me?",
+          "answer": "Your profile may show your alias, photo, information you add, ratings and home airport. Phone numbers and documents are not part of its public fields. Use an alias if you do not want to show your real name, and keep sensitive details out of your profile and chat."
+        },
+        {
+          "question": "How do I find companions?",
+          "answer": "Add your flight number and date to look for fellow passengers. Availability depends on who has joined. Check that the group's destination and timing suit you."
+        },
+        {
+          "question": "Can I plan before flying?",
+          "answer": "Yes. Add your flight and coordinate ahead of time. Send messages when connected and agree on a meeting point before boarding."
+        },
+        {
+          "question": "What if my plans change?",
+          "answer": "Tell the group as soon as possible, update the details or leave the event in the app. Check the cancellation terms of any separately booked transport."
+        },
+        {
+          "question": "Does Cojauny book or charge for transport?",
+          "answer": "Cojauny helps coordinate the group and calculate the split. It does not process transfer payments. Agree how to book and pay for the transport before travelling."
+        },
+        {
+          "question": "How much can I save?",
+          "answer": "It depends on the final fare and group size. If a taxi costs €40 and the fare stays the same, two people pay €20 each and four pay €10. Check surcharges, luggage, capacity and detours."
+        },
+        {
+          "question": "Does it work at my airport?",
+          "answer": "Explore the airport pages and add your airport when signing up. An airport page does not guarantee a group is available for your flight."
+        },
+        {
+          "question": "What is my invitation link for?",
+          "answer": "After signing up, your personal link lets you invite other travellers. Their visits and registrations help prioritise your access. We'll email you when you can join."
+        }
+      ]
+    },
+    "forms": {
+      "beta": {
+        "heading": "Take the first step towards a better planned arrival",
+        "subheading": "Join the beta waitlist and discover a more confident way to share. We will let you know when you can try it.",
+        "title": "Join the beta list",
+        "description": "Enter your name and email so we can manage your access. Journey details are optional, and marketing updates are your choice.",
+        "success": "You're on the list! We'll email you as soon as your spot is ready.",
+        "error": "Something went wrong on our end — please try again in a moment.",
+        "duplicateError": "Looks like you're already on the list. We'll be in touch soon.",
+        "submit": "Join the beta list",
+        "checkboxLabel": "I've read and agree to Cojauny's {privacyLink}.",
+        "privacyLinkLabel": "privacy policy",
+        "referralNotice": "Your link attributes invitations and helps prioritise access. Your data is handled under the privacy policy, which identifies the service providers.",
+        "optionalLabel": "(optional)",
+        "optionalHint": "Anything marked \"(optional)\" is just that — feel free to skip it.",
+        "fields": {
+          "fullName": "Full name",
+          "email": "Email address",
+          "country": "Country",
+          "homeAirport": "Home city or airport",
+          "flightFrequency": "How often do you fly?",
+          "useCase": "What would you like to use Cojauny for?",
+          "updatesOptIn": "Keep me posted on new features",
+          "privacyAcceptance": "I agree to my data being stored for the Cojauny beta."
+        },
+        "placeholders": {
+          "homeAirport": "e.g. London (LHR), JFK, Mexico City",
+          "useCase": "Tell us a bit about how you'd use it"
+        },
+        "countryOptions": [
+          {
+            "value": "",
+            "label": "Choose your country"
+          },
+          {
+            "value": "es",
+            "label": "Spain"
+          },
+          {
+            "value": "de",
+            "label": "Germany"
+          },
+          {
+            "value": "fr",
+            "label": "France"
+          },
+          {
+            "value": "uk",
+            "label": "United Kingdom"
+          },
+          {
+            "value": "us",
+            "label": "United States"
+          },
+          {
+            "value": "mx",
+            "label": "Mexico"
+          },
+          {
+            "value": "ar",
+            "label": "Argentina"
+          },
+          {
+            "value": "co",
+            "label": "Colombia"
+          },
+          {
+            "value": "cl",
+            "label": "Chile"
+          },
+          {
+            "value": "other",
+            "label": "Other country"
+          }
+        ],
+        "flightFrequencyOptions": [
+          {
+            "value": "once",
+            "label": "Once a year",
+            "description": "Holidays or the occasional trip"
+          },
+          {
+            "value": "two_to_five",
+            "label": "2–5 times a year",
+            "description": "Regular traveler or frequent holidays"
+          },
+          {
+            "value": "six_to_ten",
+            "label": "6–10 times a year",
+            "description": "You're often at the airport for work or life"
+          },
+          {
+            "value": "more_than_ten",
+            "label": "More than 10 times a year",
+            "description": "Basically living out of a suitcase"
+          }
+        ]
+      },
+      "feedback": {
+        "heading": "Help us improve your next trip",
+        "subheading": "Share an idea, a question or a partnership proposal.",
+        "title": "Send us a message",
+        "description": "What would make your airport ride easier? Tell us here or email feedback@cojauny.com.",
+        "success": "Got it — thank you! We'll get back to you if we need anything else.",
+        "error": "Please check your message and try again.",
+        "submit": "Send message",
+        "optionalLabel": "(optional)",
+        "optionalHint": "All fields are required unless you see \"(optional)\".",
+        "fields": {
+          "fullName": "Name",
+          "email": "Email",
+          "message": "What's on your mind?",
+          "useCase": "Type",
+          "selectPlaceholder": "Select an option"
+        },
+        "caseOptions": [
+          {
+            "value": "feedback",
+            "label": "Feedback"
+          },
+          {
+            "value": "idea",
+            "label": "Idea"
+          },
+          {
+            "value": "business_proposal",
+            "label": "Business Proposal"
+          }
+        ]
+      }
+    },
+    "referralPanel": {
+      "title": "We'll email you the moment beta opens",
+      "subtitle": "In the meantime, share your link and move up the list.",
+      "yourLink": "Your invite link",
+      "copyButton": "Copy link",
+      "copiedButton": "Copied!",
+      "stats": {
+        "visits": "Visits",
+        "signups": "Signups"
+      },
+      "instructions": {
+        "title": "How it works",
+        "step1": "Share your link with friends, colleagues, or on social media.",
+        "step2": "Every visit through your link counts, anonymously.",
+        "step3": "Every signup moves you further up the queue."
+      },
+      "privacy": "We only count visits and signups — no personal data is collected from people who click your link.",
+      "privacyLabel": "Good to know:"
+    },
+    "cookie": {
+      "message": "We use a few essential cookies to keep the site running, plus optional analytics ones to help us improve it. Your choice sticks around for 12 months.",
+      "acceptAll": "Accept all",
+      "reject": "Essential only",
+      "customize": "Customize",
+      "savePreferences": "Save preferences",
+      "essentialLabel": "Essential",
+      "essentialDescription": "Needed for basic things like security and remembering your language.",
+      "analyticsLabel": "Analytics",
+      "analyticsDescription": "Helps us understand what's working and improve the beta.",
+      "alwaysOn": "Always on",
+      "moreInfo": "Learn more"
+    },
+    "footer": {
+      "description": "Share your airport transfer with more confidence: choose your companions, what you share and how you plan your arrival.",
+      "rights": "All rights reserved.",
+      "appStoreSoon": "App Store (coming soon)",
+      "playStoreSoon": "Google Play (coming soon)",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy",
+      "terms": "Terms of Service",
+      "accountDeletion": "Delete my account",
+      "acceptableUse": "Acceptable Use",
+      "faq": "FAQ",
+      "subprocessors": "Subprocessors",
+      "contact": "Contact",
+      "blog": "Blog",
+      "languageLabel": "Language",
+      "madeInEurope": "Made in Europe."
+    }
+  },
+  "blog": {
+    "meta": {
+      "title": "Cojauny Blog · Smart Mobility for Air Travel",
+      "description": "Advice on choosing companions, protecting your privacy and planning transfers with time to spare. Share with more confidence and split the cost, too.",
+      "ogTitle": "Cojauny Blog · Travel Confidence and Privacy",
+      "ogDescription": "Make informed choices about companions, look after your data and plan your arrival with time to spare. Share costs, too."
+    },
+    "heading": "Arrive with a plan",
+    "subtitle": "Guides to trust between travellers, privacy and planning an arrival with time to spare. Saving money is part of the journey, too.",
+    "empty": "New articles coming soon. Join the beta to get early access.",
+    "readTimeLabel": "min read",
+    "updatedLabel": "Updated",
+    "backLabel": "Back to blog",
+    "shareLabel": "Share this article",
+    "readMoreLabel": "Read more",
+    "categoryFallback": "Blog"
+  },
+  "docs": {
+    "sdkPlan": {
+      "title": "SDK Integration Guide",
+      "intro": "Follow this roadmap to connect Cojauny with your apps and systems using our SDK and serverless functions.",
+      "steps": [
+        {
+          "title": "Prepare deep links",
+          "description": "Define universal schemes (iOS/Android) and reserve paths for Cojauny invitations."
+        },
+        {
+          "title": "Configure the database",
+          "description": "Create tables, enable per-project RLS, and deploy `send-beta-email` with your credentials."
+        },
+        {
+          "title": "Implement listeners",
+          "description": "Use edge functions or webhooks to notify your apps about approvals or capacity changes."
+        }
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy and Data Protection Policy",
+      "intro": "At Cojauny, we take your privacy seriously. This policy details how we collect, use, protect, and manage your personal data in compliance with GDPR and other applicable regulations.",
+      "updatedAt": "Last updated: May 25, 2026",
+      "sections": [
+        {
+          "heading": "1. Data Controller",
+          "body": "The data controller is Cojauny Studio - Richard Díaz González (\"Cojauny\"), operating from Spain. You can contact our Data Protection Officer (DPO) at support@cojauny.com."
+        },
+        {
+          "heading": "2. Categories of Data Collected",
+          "body": "We collect: (a) Identity Data: Name, email, user ID; (b) Technical Data: IP, device, OS, logs; (c) Usage Data: Interactions, preferences; (d) Location Data: Precise geolocation (only with explicit consent); (e) Event Data: Information about coordinated events; (f) User Content: Photos, descriptions, and messages."
+        },
+        {
+          "heading": "3. Purpose and Legal Basis",
+          "body": "We process data for: (i) Service Provision (Contract); (ii) Improvement & Security (Legitimate Interest); (iii) Communications (Contract); (iv) Legal Compliance (Legal Obligation); (v) Geolocation (Consent). We do not engage in automated decision-making with legal effects without explicit consent."
+        },
+        {
+          "heading": "4. Data Retention",
+          "body": "We retain data while the account is active. Geolocation: deleted after 2 hours. Technical logs: 12 months. After closure, data is blocked during the statute of limitations period (up to 5 years) before total deletion."
+        },
+        {
+          "heading": "5. Recipients and Transfers",
+          "body": "We share data with providers (hosting, analytics) under data processing agreements. Transfers outside the EEA are protected via EU Standard Contractual Clauses (SCCs)."
+        },
+        {
+          "heading": "6. User Rights",
+          "body": "You can access, rectify, erase, restrict, object, and port your data by writing to support@cojauny.com. You have the right to lodge a complaint with the AEPD (www.aepd.es)."
+        },
+        {
+          "heading": "7. Security",
+          "body": "We apply TLS 1.2+ and AES-256 encryption, access controls (RBAC), and audits. We will notify of security breaches within 72h if there is a risk to your rights."
+        },
+        {
+          "heading": "8. Mobile App and Permissions",
+          "body": "The app may request access to: Camera/Gallery (uploading photos), Location (coordination), and Notifications. You can revoke these permissions in your device settings."
+        }
+      ],
+      "contact": "DPO: support@cojauny.com | Response within 24h"
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "intro": "Use of cookies and tracking technologies to improve experience and security.",
+      "updatedAt": "May 25, 2026",
+      "sections": [
+        {
+          "heading": "1. Definition and Use",
+          "body": "We use cookies (text files) and local storage to maintain your session, remember preferences, and analyze anonymous traffic."
+        },
+        {
+          "heading": "2. Types of Cookies",
+          "body": "(a) Essential: Necessary for login and security (no consent). (b) Analytics: Google Analytics (with consent). (c) Functional: Language preferences."
+        },
+        {
+          "heading": "3. User Control",
+          "body": "You can manage preferences from the cookie banner or app settings. Blocking essential cookies may prevent service usage."
+        }
+      ],
+      "contact": "Cookies: support@cojauny.com"
+    },
+    "terms": {
+      "title": "Terms and Conditions of Use",
+      "intro": "Binding legal contract between the User and Cojauny for platform use.",
+      "updatedAt": "May 25, 2026",
+      "sections": [
+        {
+          "heading": "1. Nature of Service and Offline Liability Disclaimer",
+          "body": "Cojauny is a tech tool for coordinating events. We are NOT event organizers nor do we supervise real-world interactions. You acknowledge that Cojauny is NOT responsible for the safety, conduct, or legality of offline events or meetings coordinated via the App. Attend events at your own risk."
+        },
+        {
+          "heading": "2. User Content License",
+          "body": "You retain ownership of what you post. However, by uploading content (photos, text), you grant Cojauny a worldwide, non-exclusive, royalty-free, transferable license to use, reproduce, display, and distribute such content solely for operating and promoting the service."
+        },
+        {
+          "heading": "3. Registration and Security",
+          "body": "Must be 18+. You are responsible for safeguarding your password. Notify us of unauthorized access immediately."
+        },
+        {
+          "heading": "4. Indemnification",
+          "body": "You agree to indemnify and hold Cojauny, its officers, and employees harmless from any claim, damage, or expense (including legal fees) arising from: (a) your breach of these Terms; (b) your violation of third-party rights; (c) your conduct at offline events."
+        },
+        {
+          "heading": "5. Platform Intellectual Property",
+          "body": "Cojauny software, design, and trademarks are our exclusive property. Reverse engineering or unauthorized copying is prohibited."
+        },
+        {
+          "heading": "6. Limitation of Liability",
+          "body": "To the maximum extent legal, Cojauny is not liable for indirect damages, lost profits, or physical damages arising from events. Our total liability is limited to the amount paid by you in the last 12 months or €50."
+        },
+        {
+          "heading": "7. Modification and Termination",
+          "body": "We may modify these terms with notice. We may suspend your account for breach without prior notice."
+        },
+        {
+          "heading": "8. Law and Jurisdiction",
+          "body": "Spanish law applies. Exclusive jurisdiction: Courts of Madrid, Spain."
+        }
+      ],
+      "contact": "Legal: support@cojauny.com"
+    },
+    "accountDeletion": {
+      "title": "Account and data deletion",
+      "intro": "How to request deletion of your Cojauny account and what data is removed. This page meets Google Play and GDPR erasure requirements.",
+      "updatedAt": "Last updated: June 1, 2026",
+      "sections": [
+        {
+          "heading": "1. Delete your account in the app (recommended)",
+          "body": "Open the Cojauny app and sign in. Go to Settings → Account → Delete account, then confirm in the dialog. If you use Google Sign-In, you may need to re-authenticate (Firebase security requirement). Deletion is permanent and cannot be undone."
+        },
+        {
+          "heading": "2. Request without app access",
+          "body": "If you cannot use the app, email support@cojauny.com from the address linked to your account with the subject “Account deletion”. Include your registered email or username. We will respond within 30 days and verify your identity before processing the request."
+        },
+        {
+          "heading": "3. Data that is deleted",
+          "body": "When your account is deleted we remove, among other items: profile and account data (name, email, avatar), event and chat participation, messages tied to your user, push notification tokens, on-device preferences after sign-out, and your Firebase Authentication record. Images you uploaded to chats or events are deleted or disassociated according to our retention rules."
+        },
+        {
+          "heading": "4. Data that may be kept temporarily",
+          "body": "We may retain for a limited period: technical and security logs (up to 12 months), encrypted backup copies until the next purge cycle, and data required by law (up to 5 years under applicable Spanish law). Aggregated or anonymized data that cannot identify you may be kept for statistics."
+        },
+        {
+          "heading": "5. Timeline and confirmation",
+          "body": "In-app deletion usually completes within minutes. Email requests are processed within 30 days. You will receive email confirmation when deletion is complete, unless the address is no longer reachable."
+        }
+      ],
+      "contact": "Need help? support@cojauny.com · Privacy policy: /legal/privacy · Terms: /legal/terms"
+    },
+    "acceptableUse": {
+      "title": "Acceptable Use Policy",
+      "intro": "Community standards and safety rules for Cojauny.",
+      "updatedAt": "May 25, 2026",
+      "sections": [
+        {
+          "heading": "1. Prohibited Behavior",
+          "body": "Prohibited: Harassment, threats, hate speech, explicit sexual content, promotion of illegal activities, and spam."
+        },
+        {
+          "heading": "2. Event Safety",
+          "body": "Prohibited to use the platform to organize events that endanger physical safety, promote violence, or violate local laws."
+        },
+        {
+          "heading": "3. Technical Integrity",
+          "body": "Data scraping, malware distribution, or DDoS attacks against the platform are prohibited."
+        },
+        {
+          "heading": "4. Consequences",
+          "body": "Non-compliance will result in immediate account suspension and, if applicable, reporting to authorities."
+        }
+      ],
+      "contact": "Reports: support@cojauny.com"
+    },
+    "faq": {
+      "title": "Legal FAQ",
+      "intro": "Common questions about legality and safety.",
+      "updatedAt": "May 25, 2026",
+      "categories": [
+        {
+          "name": "Liability",
+          "questions": [
+            {
+              "question": "Is Cojauny responsible for events?",
+              "answer": "No. Cojauny is just the coordination tool. Organizers and attendees are responsible for their actions."
+            }
+          ]
+        },
+        {
+          "name": "Privacy",
+          "questions": [
+            {
+              "question": "Do you sell my data?",
+              "answer": "Never. Your privacy is our priority."
+            },
+            {
+              "question": "How do I delete my account?",
+              "answer": "From app settings or by writing to support."
+            }
+          ]
+        }
+      ],
+      "contact": "Support: support@cojauny.com"
+    },
+    "subprocessors": {
+      "title": "Subprocessors",
+      "intro": "External providers.",
+      "updatedAt": "May 25, 2026",
+      "fieldLabels": {
+        "purpose": "Purpose",
+        "location": "Location",
+        "security": "Security"
+      },
+      "providers": [
+        {
+          "name": "Supabase",
+          "purpose": "Database",
+          "location": "Germany (EU)",
+          "security": "ISO 27001",
+          "dataTypes": "User data",
+          "policyLink": "https://supabase.com/privacy"
+        },
+        {
+          "name": "Zoho",
+          "purpose": "Email",
+          "location": "EU",
+          "security": "GDPR",
+          "dataTypes": "Emails",
+          "policyLink": "https://www.zoho.com/privacy.html"
+        },
+        {
+          "name": "Dynadot",
+          "purpose": "Domains",
+          "location": "USA",
+          "security": "Privacy Shield",
+          "dataTypes": "Network data",
+          "policyLink": "https://www.dynadot.com/privacy_policy.html"
+        }
+      ],
+      "contact": "Legal: support@cojauny.com"
+    }
+  }
+}

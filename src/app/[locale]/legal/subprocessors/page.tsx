@@ -1,9 +1,10 @@
+import { buildLocaleAlternates } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import LegalSubprocessors from '@/components/LegalSubprocessors';
+import { getAppMessages } from '@/lib/i18nMessages';
 import { locales, type Locale } from '@/locales/config';
-import { getLegalCopy } from '@/locales/legal';
 
 interface SubprocessorsPageProps {
     params: Promise<{ locale: string }>;
@@ -20,9 +21,10 @@ export async function generateMetadata({ params }: SubprocessorsPageProps): Prom
         notFound();
     }
 
-    const copy = getLegalCopy(locale).subprocessors;
+    const copy = (await getAppMessages(locale)).legal.subprocessors;
 
     return {
+        alternates: buildLocaleAlternates(locale, '/legal/subprocessors'),
         title: copy.title,
         description: copy.intro
     };
@@ -35,7 +37,7 @@ const SubprocessorsPage = async ({ params }: SubprocessorsPageProps) => {
         notFound();
     }
 
-    const copy = getLegalCopy(locale).subprocessors;
+    const copy = (await getAppMessages(locale)).legal.subprocessors;
 
     return <LegalSubprocessors copy={copy} />;
 };

@@ -1,7 +1,16 @@
 ﻿import type { Locale } from './config';
-import { defaultLocale, locales } from './config';
+import { defaultLocale } from './config';
 
-export type IconName = 'bolt' | 'users' | 'chat' | 'shield' | 'sparkles' | 'globe';
+export type IconName =
+  | 'bolt'
+  | 'users'
+  | 'chat'
+  | 'shield'
+  | 'sparkles'
+  | 'globe'
+  | 'lock'
+  | 'flag'
+  | 'pin';
 
 export interface FeatureCopy {
   title: string;
@@ -71,6 +80,7 @@ export interface ReferralPanelCopy {
     step3: string;
   };
   privacy: string;
+  privacyLabel: string;
 }
 
 export interface ValuePropCopy {
@@ -139,6 +149,7 @@ export interface LandingCopy {
     demo: string;
     pricing: string;
     beta: string;
+    contact: string;
     blog: string;
     benefits: string;
     impact: string;
@@ -160,13 +171,37 @@ export interface LandingCopy {
     primaryCta: string;
     secondaryCta: string;
     imageAlt: string;
+    trustSignals: string[];
   };
+  heroVariants?: {
+    savings: {
+      title: string;
+      subtitle: string;
+    };
+  };
+  heroQuickSignup: {
+    ariaLabel: string;
+    label: string;
+    emailPlaceholder: string;
+    submit: string;
+    submitting: string;
+    privacyNote: string;
+    success: string;
+  };
+  airportsHubTitle: string;
+  airportsHubAll: string;
+  trustDetails: {
+    title: string;
+    description: string;
+  };
+  betaReferralBanner: string;
   features: {
     title: string;
     subtitle: string;
     items: FeatureCopy[];
   };
   value: {
+    eyebrow: string;
     title: string;
     subtitle: string;
     items: ValuePropCopy[];
@@ -203,6 +238,13 @@ export interface LandingCopy {
     message: string;
     acceptAll: string;
     reject: string;
+    customize: string;
+    savePreferences: string;
+    essentialLabel: string;
+    essentialDescription: string;
+    analyticsLabel: string;
+    analyticsDescription: string;
+    alwaysOn: string;
     moreInfo: string;
   };
   footer: {
@@ -213,426 +255,445 @@ export interface LandingCopy {
     privacy: string;
     cookies: string;
     terms: string;
-    acceptableUse?: string;
-    faq?: string;
-    subprocessors?: string;
+    accountDeletion: string;
+    acceptableUse: string;
+    faq: string;
+    subprocessors: string;
     contact: string;
     blog: string;
     languageLabel: string;
+    madeInEurope: string;
   };
 }
 
 export const landingCopy: Record<Locale, LandingCopy> = {
   es: {
+    trustDetails: {
+      "title": "La privacidad también forma parte del plan",
+      "description": "El registro rápido pide tu email; el formulario completo también solicita tu nombre. Los datos de viaje y las novedades comerciales son opcionales. La analítica opcional solo se activa con tu consentimiento y puedes cambiarlo desde el pie de la página. Consulta para qué usamos los datos, qué proveedores intervienen y cómo solicitar su eliminación."
+    },
     skipLink: 'Saltar al contenido principal',
     header: {
       home: 'Inicio',
-      features: 'Funciones',
+      features: "Confianza",
       demo: 'App',
       pricing: 'Planes',
-      beta: 'Acceso Beta',
+      beta: 'Acceso beta',
+      contact: 'Contacto',
       blog: 'Blog',
       benefits: 'Ventajas',
-      impact: 'Impacto',
+      impact: 'Ahorro',
       workflow: 'Cómo funciona',
       faq: 'Preguntas',
-      feedback: 'Feedback'
+      feedback: 'Feedback',
     },
     seo: {
-      title: 'Cojauny: Comparte transporte al aeropuerto y ahorra hasta un 75%',
+      title: "Cojauny | Confianza y privacidad en tu traslado compartido",
       description:
-        'Conecta con pasajeros de tu vuelo para compartir transporte al aeropuerto. Matching automático, perfiles verificados y ahorro real. Disponible en +120 aeropuertos.',
+        "Organiza tu traslado del aeropuerto con viajeros de tu vuelo. Elige con información, cuida tu privacidad, acuerda horarios y comparte el coste. Únete a la beta.",
       keywords: [
-        'compartir taxi aeropuerto',
-        'transporte compartido aeropuerto',
-        'app viajes aeropuerto',
-        'carpool aeropuerto',
-        'ahorro transporte aeropuerto',
-        'blablacar aeropuerto',
-        'uber compartido',
-        'viaje compartido vuelo',
-        'coordinar transporte vuelo',
-        'transporte aeropuerto barato'
+        'compartir transporte aeropuerto',
+        'traslado aeropuerto compartido',
+        'viajeros mismo vuelo',
+        'compartir gastos traslado aeropuerto',
       ],
-      ogTitle: 'Cojauny: Tu viaje al aeropuerto, a mitad de precio',
+      ogTitle: "Tu llegada, con confianza y un plan.",
       ogDescription:
-        'Únete a otros viajeros de tu vuelo para compartir taxi o coche privado. Seguridad verificada, chat temporal y ahorro inteligente.'
+        "Tú decides con quién viajar y qué compartir. Prepara el traslado con margen y reparte el coste. Apúntate a la beta de Cojauny.",
     },
     hero: {
-      eyebrow: '¿Vuelas pronto? Tu traslado, más inteligente',
-      title: 'Comparte transporte con viajeros de tu mismo vuelo',
+      eyebrow: "Confianza, privacidad y una llegada organizada · Beta",
+      title: "Viaja con más confianza. Llega con un plan.",
       subtitle:
-        'Cojauny te conecta automáticamente con pasajeros de tu vuelo para compartir taxi, van o coche privado. Ahorra hasta un 75%, reduce tu huella de carbono y viaja seguro con perfiles verificados.',
-      primaryCta: 'Probar gratis',
-      secondaryCta: 'Cómo funciona',
-      imageAlt: 'App Cojauny mostrando matching de vuelo y ahorro compartido'
+        "Comparte el transporte del aeropuerto con viajeros de tu vuelo: revisa perfiles, decide con quién ir y coordina la llegada con tiempo. Tú controlas lo que compartes. Y, al repartir el coste, también puedes ahorrar.",
+      primaryCta: 'Apuntarme a la beta',
+      secondaryCta: 'Así funciona Cojauny',
+      imageAlt: 'Vista previa de la búsqueda de compañeros de vuelo en Cojauny',
+      trustSignals: [
+        "Tú eliges a tus compañeros",
+        "Tu privacidad cuenta",
+        "Horarios y encuentro acordados"
+      ],
     },
+    heroVariants: {
+      savings: {
+        "title": "Elige con confianza. Comparte con tranquilidad.",
+        "subtitle": "Perfiles, valoraciones y detalles acordados antes del traslado. Organiza con otros viajeros una llegada con margen, conserva el control de tu información y comparte también el coste."
+      },
+    },
+    heroQuickSignup: {
+      ariaLabel: 'Apuntarme a la lista de acceso a la beta de Cojauny',
+      label: "Tu próxima llegada empieza con un plan. Únete a la beta.",
+      emailPlaceholder: 'tu@email.com',
+      submit: 'Apuntarme a la beta',
+      submitting: 'Enviando…',
+      privacyNote:
+        'Al apuntarte, aceptas los términos y la política de privacidad. Te avisaremos por email sobre tu acceso.',
+      success: '¡Estás en la lista! Te avisaremos por email cuando tengas acceso.',
+    },
+    airportsHubTitle: 'Aeropuertos destacados',
+    airportsHubAll: 'Ver todos los aeropuertos',
+    betaReferralBanner:
+      'Invita a otros viajeros con tu enlace personal y ayuda a que más personas encuentren compañeros de vuelo.',
     features: {
-      title: 'Todo lo que necesitas para viajar mejor',
+      title: "Herramientas para compartir con más confianza",
       subtitle:
-        'Olvídate de la incertidumbre. Cojauny combina tecnología de vuelos, seguridad y comunidad para que tu traslado sea perfecto.',
+        "Privacidad, decisiones informadas y control de tus interacciones, dentro de una experiencia pensada para organizar el viaje.",
       items: [
         {
-          title: 'Matching Inteligente',
-          description:
-            'Detectamos quién comparte tu vuelo o ruta y te sugerimos el grupo ideal para dividir gastos y coordinar horarios sin esfuerzo.',
-          iconName: 'bolt'
+          "title": "Un perfil que tú eliges",
+          "description": "Usa un alias y decide qué foto e información publicas. El teléfono y los documentos no forman parte de los campos del perfil público.",
+          "iconName": "lock"
         },
         {
-          title: 'Eventos con Cupos',
-          description:
-            'Publica o únete a traslados, comidas o actividades. Gestiona aforos, puntos de encuentro y asistentes en tiempo real.',
-          iconName: 'users'
+          "title": "Verificación con significado claro",
+          "description": "Revisa la información y el nivel de verificación que muestre el perfil. La confirmación de email comprueba acceso al correo, no la identidad de una persona.",
+          "iconName": "shield"
         },
         {
-          title: 'Chat Seguro 48h',
-          description:
-            'Comunícate en un canal cifrado que se activa antes del vuelo y desaparece 48h después. Privacidad total, sin compartir tu número.',
-          iconName: 'chat'
+          "title": "Control sobre tus interacciones",
+          "description": "Bloquea a un usuario o denuncia una interacción desde la app. Si no te sientes cómodo, puedes decidir no compartir el trayecto.",
+          "iconName": "flag"
         },
         {
-          title: 'Confianza Verificada',
-          description:
-            'Sabes con quién viajas. Todos los perfiles cuentan con verificación de identidad, foto y sistema de reputación.',
-          iconName: 'shield'
+          "title": "Experiencias que ayudan a decidir",
+          "description": "Consulta las valoraciones disponibles como una referencia más, junto con el perfil y la conversación previa.",
+          "iconName": "users"
         },
         {
-          title: 'Multilenguaje Global',
-          description:
-            'La app se adapta a 78 idiomas con traducción automática. Coordina con viajeros de todo el mundo sin barreras.',
-          iconName: 'globe'
+          "title": "Coordina sin publicar tu teléfono",
+          "description": "Habla en el chat sobre destino, horarios y encuentro. Comparte los detalles del viaje y conserva para ti la información sensible.",
+          "iconName": "chat"
         },
         {
-          title: 'Alertas de Viaje',
-          description:
-            'Recibe notificaciones sobre cambios de vuelo, recordatorios de encuentro y avisos de llegada del conductor al instante.',
-          iconName: 'sparkles'
+          "title": "Viajeros con un vuelo en común",
+          "description": "Añade número y fecha de vuelo para buscar compañeros y comprueba que sus destinos y tiempos encajen con los tuyos.",
+          "iconName": "bolt"
         },
         {
-          title: 'Panel de Impacto',
-          description:
-            'Visualiza tu ahorro acumulado y el CO₂ que evitas en cada viaje. Datos reales para compartir con tu comunidad.',
-          iconName: 'bolt'
+          "title": "Un encuentro y un horario claros",
+          "description": "Elegid un punto identificable y una hora de salida. Acordad cuánto esperar y qué hacer si hay retrasos.",
+          "iconName": "pin"
         },
         {
-          title: 'Rutas Recurrentes',
-          description:
-            '¿Vuelas siempre la misma ruta? Configura alertas automáticas y encuentra compañeros de viaje para tus trayectos frecuentes.',
-          iconName: 'users'
+          "title": "Conecta con quien conoce la zona",
+          "description": "La insignia de local ayuda a identificar viajeros que vuelven a su ciudad y pueden compartir consejos.",
+          "iconName": "globe"
+        },
+        {
+          "title": "El coste, claro antes de salir",
+          "description": "Revisa el reparto estimado y acuerda cómo contratar y pagar el traslado. Cojauny no procesa ese pago.",
+          "iconName": "sparkles"
         }
-      ]
+      ],
     },
     value: {
-      title: 'Por qué elegir Cojauny',
-      subtitle:
-        'Resolvemos el coste excesivo del transporte individual y el caos de la coordinación manual. Una experiencia de viaje compartida, segura y eficiente.',
-      items: [
+      "eyebrow": "La confianza va primero",
+      "title": "Más control sobre tu viaje, tus datos y tus decisiones.",
+      "subtitle": "Conocer el plan antes de salir te ayuda a compartir con más tranquilidad. El ahorro es una ventaja más.",
+      "items": [
         {
-          title: '💸 Ahorro real en cada viaje',
-          description:
-            'Accede a traslados premium o taxis directos pagando solo una fracción del coste. La economía colaborativa, llevada al aeropuerto.'
+          "title": "Elige con información",
+          "description": "Revisa perfiles y valoraciones, habla antes de aceptar y decide con quién compartir. Puedes bloquear o denunciar interacciones que te incomoden."
         },
         {
-          title: '🌱 Sostenibilidad tangible',
-          description:
-            'Menos coches en la carretera significan menos emisiones. Registramos tu impacto positivo en cada trayecto compartido.'
+          "title": "Comparte solo lo necesario",
+          "description": "Usa un alias y el chat de la app para coordinar sin publicar tu teléfono. Decide qué añades a tu perfil y evita compartir información sensible."
         },
         {
-          title: '🤝 Networking en el aire',
-          description:
-            'Conecta con profesionales y viajeros afines que van a tu mismo destino. Haz networking antes de aterrizar.'
+          "title": "Planifica para llegar con margen",
+          "description": "Acordad destino, hora de salida y encuentro. Cuenta con equipaje, tráfico y posibles retrasos, y prepara una alternativa si cambia el plan."
         },
         {
-          title: '⏱️ Coordinación sin estrés',
-          description:
-            'Agenda integrada y avisos automáticos. Todo el grupo sabe dónde y cuándo encontrarse sin necesidad de cientos de mensajes.'
-        },
-        {
-          title: '🛡️ Seguridad ante todo',
-          description:
-            'Sistema de reputación y verificación robusto. Viaja tranquilo sabiendo que tu seguridad es nuestra prioridad.'
-        },
-        {
-          title: '📱 Todo en un lugar',
-          description:
-            'Vuelo, chat, pagos y detalles del traslado centralizados en una sola app. Tu viaje, organizado de principio a fin.'
+          "title": "También puedes ahorrar",
+          "description": "Reparte el coste de un traslado que encaje con tu horario y tus preferencias. El ahorro depende de la tarifa, la ruta y el grupo."
         }
       ]
     },
     savings: {
-      title: 'El impacto de viajar con Cojauny',
-      caption: 'Juntos logramos objetivos ambiciosos. Mira lo que estamos construyendo.',
+      title: "Un plan que encaja contigo. Y un coste compartido.",
+      caption:
+        'Ejemplo ilustrativo: un taxi de 40 €, con la misma tarifa y ruta, dividido a partes iguales. No son precios reales ni ahorros garantizados; consulta suplementos, equipaje y capacidad del vehículo.',
       metrics: [
         {
-          value: '50.000+',
-          label: 'Pasajeros conectados',
-          description: 'Nuestra meta anual para crear una red global de transporte eficiente.'
+          value: '40 €',
+          label: 'Si viajas solo',
+          description: 'Una persona paga el coste completo del trayecto de este ejemplo.',
         },
         {
-          value: '50-75%',
-          label: 'Ahorro promedio',
-          description: 'Lo que puedes ahorrar en cada traslado al compartir taxi o coche privado.'
+          value: '20 €',
+          label: 'Entre dos personas',
+          description: 'Cada una paga la mitad: 20 € menos que viajando sola.',
         },
         {
-          value: '1.000+ t',
-          label: 'CO₂ evitado',
-          description: 'Toneladas de emisiones que planeamos reducir en nuestro primer año.'
+          value: '10 €',
+          label: 'Entre cuatro personas',
+          description: 'Cada una paga una cuarta parte: un 75 % menos en este ejemplo.',
         },
         {
-          value: '120+',
-          label: 'Aeropuertos',
-          description: 'Presencia en los principales hubs de Europa y América desde el primer día.'
-        }
-      ]
+          value: 'Tú eliges',
+          label: 'Con quién compartir',
+          description:
+            'Acuerda la ruta y el reparto con el grupo antes de confirmar el traslado.',
+        },
+      ],
     },
     workflow: {
-      title: 'Tu viaje compartido en 5 pasos',
-      intro: 'Simple, rápido y seguro. Así funciona Cojauny.',
-      steps: [
+      "title": "Primero, confianza. Después, un plan compartido.",
+      "intro": "De la elección de compañeros a la hora de salida: acuerda lo importante antes del traslado. La disponibilidad depende de los viajeros de tu vuelo.",
+      "steps": [
         {
-          title: '1. Perfil Verificado',
-          description: 'Crea tu cuenta y verifica tu identidad para acceder a la comunidad.'
+          "title": "1. Prepara tu perfil",
+          "description": "Confirma tu email y elige un alias y la información que quieres mostrar."
         },
         {
-          title: '2. Añade tu Vuelo',
-          description: 'Ingresa tu número de vuelo. Nosotros buscamos los horarios y compañeros compatibles.'
+          "title": "2. Encuentra viajeros de tu vuelo",
+          "description": "Añade número y fecha. Comprueba destino y horarios antes de conectar."
         },
         {
-          title: '3. Únete o Crea',
-          description: 'Busca un evento existente o propón uno nuevo definiendo hora y punto de encuentro.'
+          "title": "3. Decide con quién compartir",
+          "description": "Revisa perfiles y valoraciones y habla con tus posibles compañeros. Tú decides si el plan encaja contigo."
         },
         {
-          title: '4. Coordina',
-          description: 'Usa el chat seguro para ultimar detalles. Se sincroniza al aterrizar.'
+          "title": "4. Acordad la llegada con margen",
+          "description": "Concretad punto de encuentro, salida, equipaje, destino y reparto del coste. Preparad una alternativa por si cambia el vuelo."
         },
         {
-          title: '5. Viaja y Ahorra',
-          description: 'Comparte el trayecto, divide el coste y registra tu impacto positivo.'
+          "title": "5. Viaja y comparte tu experiencia",
+          "description": "Revisad los detalles antes de salir y deja una valoración después del trayecto."
         }
       ]
     },
     mockups: {
-      heading: 'Descubre la experiencia Cojauny',
+      heading: "Decisiones claras, del perfil al encuentro",
       description:
-        'Una interfaz diseñada para la velocidad y la claridad. Gestiona tus traslados sin complicaciones.',
+        "Explora cómo revisar perfiles y acordar el traslado antes de compartirlo. Estas pantallas ilustran la experiencia prevista para la beta.",
       screens: [
         {
           id: 'flight-search',
-          badge: 'Búsqueda',
-          title: 'Encuentra tu vuelo',
+          badge: 'Tu vuelo',
+          title: 'Empieza por lo que ya tienes: tu vuelo',
           description:
-            'Solo necesitas tu número de vuelo. El sistema hace el resto para encontrar coincidencias.',
-          image: '/images/mockups/es/mockup-flight-search.svg'
-        },
-        {
-          id: 'events-list',
-          badge: 'Eventos',
-          title: 'Opciones disponibles',
-          description:
-            'Visualiza traslados, cenas o encuentros para tu vuelo. Plazas y estado en tiempo real.',
-          image: '/images/mockups/es/mockup-events-list.svg'
-        },
-        {
-          id: 'event-detail',
-          badge: 'Detalle',
-          title: 'Información clara',
-          description:
-            'Quién organiza, quién va, cuánto cuesta y dónde nos vemos. Todo claro antes de unirte.',
-          image: '/images/mockups/es/mockup-event-detail.svg'
-        },
-        {
-          id: 'chat',
-          badge: 'Chat',
-          title: 'Comunicación fluida',
-          description:
-            'Habla con el organizador o el grupo. Comparte ubicación y gastos sin salir de la app.',
-          image: '/images/mockups/es/mockup-chat.svg'
+            'Añade número y fecha para buscar viajeros con los que compartir el traslado.',
+          image: '/images/mockups/es/mockup-flight-search.svg',
         },
         {
           id: 'profile',
           badge: 'Perfil',
-          title: 'Comunidad segura',
+          title: 'Conoce el perfil antes de decidir',
+          description: 'Revisa la información pública y las valoraciones disponibles.',
+          image: '/images/mockups/es/mockup-profile.svg',
+        },
+        {
+          id: 'event-detail',
+          badge: 'Traslado',
+          title: 'Los detalles, en un solo lugar',
           description:
-            'Conoce a tus compañeros de viaje. Reputación y verificación visible para todos.',
-          image: '/images/mockups/es/mockup-profile.svg'
+            'Consulta participantes, punto de encuentro y coste estimado del plan.',
+          image: '/images/mockups/es/mockup-event-detail.svg',
+        },
+        {
+          id: 'chat',
+          badge: 'Chat',
+          title: 'Hablad antes de llegar',
+          description: 'Coordina con el grupo sin publicar tu número de teléfono.',
+          image: '/images/mockups/es/mockup-chat.svg',
+        },
+        {
+          id: 'events-list',
+          badge: 'Planes',
+          title: 'Elige el plan que encaja contigo',
+          description: 'Compara los eventos disponibles para tu vuelo antes de unirte.',
+          image: '/images/mockups/es/mockup-events-list.svg',
         },
         {
           id: 'impact',
-          badge: 'Impacto',
-          title: 'Tu huella positiva',
-          description:
-            'Sigue tus estadísticas de ahorro y sostenibilidad. Tu contribución cuenta.',
-          image: '/images/mockups/es/mockup-impact.svg'
-        }
-      ]
+          badge: 'Ahorro',
+          title: 'Consulta tu ahorro',
+          description: 'Revisa el ahorro registrado en tus trayectos compartidos.',
+          image: '/images/mockups/es/mockup-impact.svg',
+        },
+      ],
     },
     ctaStrip: {
-      heading: 'Únete a los pioneros del viaje inteligente',
-      body: 'Accede a la beta privada. Disfruta de precios especiales de lanzamiento y ayuda a dar forma al futuro de Cojauny. Plazas limitadas.',
+      heading: "Prepara tu llegada con más confianza",
+      body: "Elige compañeros con información, controla lo que compartes y organiza el traslado con tiempo. Apúntate a la beta: te avisaremos cuando tengas acceso.",
       link: '#beta',
-      linkLabel: 'Solicitar acceso beta'
+      linkLabel: 'Apuntarme a la beta',
     },
     pricing: {
-      title: 'Planes flexibles para ti',
-      subtitle: 'Comienza gratis y crece según tus necesidades de viaje.',
+      title: 'Precios simples, cuando estés listo',
+      subtitle:
+        'Empieza gratis. Pasa a Premium solo si vuelas lo suficiente para necesitarlo.',
       plans: {
         free: {
           name: 'Free',
           price: 'Gratis',
-          description: 'Perfecto para viajeros ocasionales. Gestiona un viaje activo a la vez sin coste.',
-          cta: 'Crear cuenta gratis'
+          description:
+            'Gestiona un vuelo y un evento a la vez, sin límite en el número total de viajes.',
+          cta: 'Empezar gratis',
         },
         premium: {
           name: 'Premium',
           price: '4,99 €/mes',
-          description: 'Para viajeros frecuentes. Gestión ilimitada, chat grupal y soporte prioritario. 49 €/año.',
-          cta: 'Hacerme Premium'
-        }
+          description:
+            'Gestiona varios vuelos y eventos a la vez, con chat grupal, estadísticas detalladas y soporte prioritario. 49 €/año (ahorras un 17%).',
+          cta: 'Pasar a Premium',
+        },
       },
       comparison: {
-        title: 'Comparativa de planes',
+        title: 'Qué incluye cada plan',
         features: [
           {
             feature: 'Vuelos activos simultáneos',
             free: '1',
-            premium: 'Ilimitados'
+            premium: 'Ilimitados',
           },
           {
             feature: 'Eventos activos simultáneos',
             free: '1',
-            premium: 'Ilimitados'
+            premium: 'Ilimitados',
           },
           {
             feature: 'Crear nuevos eventos',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Chat con organizador',
             free: true,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Chat grupal completo',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Eventos recurrentes',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Estadísticas detalladas',
             free: 'Básicas',
-            premium: 'Avanzadas'
+            premium: 'Avanzadas',
           },
           {
             feature: 'Soporte prioritario',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Insignia Premium',
             free: false,
-            premium: true
-          }
-        ]
-      }
+            premium: true,
+          },
+        ],
+      },
     },
     faq: {
-      title: 'Preguntas frecuentes',
-      subtitle: 'Resolvemos tus dudas sobre Cojauny',
+      title: "Confianza sin dudas pendientes",
+      subtitle:
+        "Qué información compartes, cómo eliges compañeros y cómo preparas la llegada.",
       items: [
         {
-          question: '¿Cómo funciona el matching?',
-          answer: 'Introduce tu vuelo y fecha. Cruzamos datos con nuestra base global y te mostramos viajeros en tu mismo vuelo o con horarios compatibles para compartir transporte.'
+          "question": "¿Qué es Cojauny?",
+          "answer": "Una app para conectar con otros viajeros de tu vuelo y coordinar planes como compartir el transporte del aeropuerto. Los participantes acuerdan el traslado y el pago; Cojauny no es un operador de transporte."
         },
         {
-          question: '¿Es seguro viajar con desconocidos?',
-          answer: 'La seguridad es prioridad. Verificamos perfiles con documento de identidad y foto. El sistema de reputación y el chat previo te permiten conocer a tus compañeros antes de compartir.'
+          "question": "¿Puedo usar la app al apuntarme?",
+          "answer": "El registro te añade a la lista de acceso a la beta. Te avisaremos por email cuando tengas acceso. Apuntarte no garantiza acceso inmediato ni compañeros para un vuelo concreto."
         },
         {
-          question: '¿Puedo cancelar mi asistencia?',
-          answer: 'Sí, puedes salir de un evento desde la app. Si eres organizador, avisa con tiempo para no perjudicar al grupo. Las cancelaciones frecuentes pueden afectar tu reputación.'
+          "question": "¿Cómo me ayuda Cojauny a compartir con más seguridad?",
+          "answer": "Puedes revisar perfiles y valoraciones, hablar antes de aceptar y usar el bloqueo o la denuncia. Son herramientas para decidir con información; no garantizan la identidad de otra persona ni eliminan los riesgos de un viaje. Si algo te incomoda, no continúes."
         },
         {
-          question: '¿Qué ofrece el plan Premium?',
-          answer: 'Premium elimina límites de viajes simultáneos, habilita el chat grupal completo, ofrece estadísticas avanzadas y soporte prioritario. Ideal si vuelas a menudo.'
+          "question": "¿Cómo se tratan mis datos al apuntarme?",
+          "answer": "Tus datos se utilizan para gestionar la lista de acceso y comunicarte tu entrada a la beta. Las novedades comerciales requieren que elijas recibirlas y la analítica opcional requiere consentimiento. La política de privacidad detalla finalidades, proveedores y cómo ejercer tus derechos."
         },
         {
-          question: '¿Cómo se paga el transporte?',
-          answer: 'Cojauny no procesa pagos del transporte. Los usuarios acuerdan cómo dividir el coste (efectivo, Bizum, etc.). La app facilita el cálculo de la división justa.'
+          "question": "¿Cojauny garantiza que llegue a tiempo?",
+          "answer": "La app ayuda a acordar horarios y encuentro, pero no opera el transporte ni controla tráfico, vuelos o la disponibilidad del grupo. Planifica la salida con margen, confirma los detalles y ten una alternativa si el tiempo es crítico."
         },
         {
-          question: '¿Qué tipo de eventos hay?',
-          answer: 'Desde taxis compartidos al aeropuerto hasta cenas en destino. Los usuarios Premium pueden crear cualquier tipo de evento personalizado.'
+          "question": "¿Qué información ven otros viajeros?",
+          "answer": "El perfil puede mostrar tu alias, foto, información que añadas, valoraciones y aeropuerto habitual. El teléfono y los documentos no forman parte de sus campos públicos. Usa un alias si no quieres mostrar tu nombre real y evita incluir datos sensibles en el perfil o el chat."
         },
         {
-          question: '¿En qué aeropuertos funciona?',
-          answer: 'Estamos en +120 aeropuertos internacionales. Si el tuyo no está, puedes solicitarlo y lo añadiremos según la demanda.'
+          "question": "¿Cómo encuentro compañeros?",
+          "answer": "Añade el número y la fecha de tu vuelo para buscar otros viajeros. La disponibilidad depende de quién se haya unido; revisa que el destino y los horarios del grupo encajen contigo."
         },
         {
-          question: '¿Cómo protegen mis datos?',
-          answer: 'Cumplimos estrictamente con GDPR. Solo mostramos lo esencial. Tus datos de contacto privados nunca se comparten automáticamente.'
+          "question": "¿Puedo organizarme antes de volar?",
+          "answer": "Sí, puedes añadir el vuelo y coordinar los detalles con antelación. Envía los mensajes cuando tengas conexión; acuerda el punto de encuentro antes de embarcar."
         },
         {
-          question: '¿Está en mi idioma?',
-          answer: 'Sí, Cojauny soporta 78 idiomas y detecta el tuyo automáticamente. Facilitamos la comunicación en grupos internacionales.'
+          "question": "¿Qué pasa si cambian mis planes?",
+          "answer": "Avisa al grupo cuanto antes y actualiza los detalles o sal del evento desde la app. Revisa por separado las condiciones de cancelación del transporte que hayáis contratado."
         },
         {
-          question: '¿Cuánto puedo ahorrar?',
-          answer: 'Depende del trayecto y el grupo, pero el ahorro medio ronda el 50-75% respecto a un taxi individual.'
+          "question": "¿Cojauny cobra o reserva el transporte?",
+          "answer": "Cojauny ayuda a coordinar el grupo y a calcular el reparto. No procesa los pagos del traslado. Acordad cómo contratar y pagar el transporte antes de viajar."
         },
         {
-          question: '¿Hay descuento anual?',
-          answer: 'Sí, el plan anual cuesta 49€, lo que supone un ahorro del 17% frente al pago mensual. Se amortiza con muy pocos viajes.'
+          "question": "¿Cuánto puedo ahorrar?",
+          "answer": "Depende del precio final y del número de personas. Si un taxi cuesta 40 € y la tarifa no cambia, dos personas pagan 20 € cada una y cuatro pagan 10 €. Comprueba suplementos, equipaje, capacidad y posibles desvíos."
         },
         {
-          question: '¿Qué pasa si mi vuelo se retrasa?',
-          answer: 'Recibimos actualizaciones en tiempo real. Notificamos a todo el grupo si hay cambios para que podáis reorganizaros o cancelar si es necesario.'
+          "question": "¿Funciona en mi aeropuerto?",
+          "answer": "Consulta las páginas de aeropuertos y añade el tuyo al registrarte. Tener una página de aeropuerto no garantiza que haya un grupo disponible para tu vuelo."
         },
         {
-          question: '¿Para qué sirven las valoraciones?',
-          answer: 'Construyen confianza. Al finalizar un viaje, valoras la puntualidad y amabilidad. Una buena reputación te facilita encontrar compañeros en el futuro.'
+          "question": "¿Para qué sirve mi enlace de invitación?",
+          "answer": "Tras el registro, el enlace personal te permite invitar a otros viajeros. Sus visitas y registros ayudan a dar prioridad a tu acceso. Te avisaremos por email cuando puedas entrar."
         }
-      ]
+      ,
+        {
+          question: '¿Qué diferencia hay entre Free y Premium?',
+          answer:
+            'Free permite un vuelo y un evento activos a la vez. Premium amplía las opciones para quienes viajan más. Consulta los planes y las condiciones disponibles cuando recibas acceso; la beta puede evolucionar.',
+        }
+      ],
     },
     forms: {
       beta: {
-        heading: 'Únete a la revolución del viaje compartido',
-        subheading: 'Acceso anticipado para early adopters. Tarifas exclusivas y contacto directo con el equipo.',
-        title: 'Solicita acceso beta',
+        heading: "Da el primer paso hacia una llegada mejor organizada",
+        subheading:
+          "Únete a la lista de acceso a la beta y descubre una forma de compartir con más confianza. Te avisaremos cuando puedas probarla.",
+        title: 'Apúntate a la beta',
         description:
-          '🌟 Acceso prioritario · 💰 Precio especial · 🏆 Insignia fundadora · 🚀 Soporte directo',
+          "Indica tu nombre y email para gestionar el acceso. Los datos de viaje son opcionales y las novedades comerciales las eliges tú.",
         success:
-          '¡Estás dentro! Te avisaremos por email cuando tu acceso esté listo.',
-        error: 'Hubo un error al registrar tu solicitud. Por favor, inténtalo de nuevo.',
-        duplicateError:
-          'Ya estás en nuestra lista. Te avisaremos pronto.',
-        submit: 'Enviar solicitud',
-        checkboxLabel: 'Acepto la {privacyLink} de Cojauny.',
+          '¡Ya estás en la lista! Te escribiremos por email en cuanto tengas acceso.',
+        error: 'Algo ha fallado por nuestra parte — inténtalo de nuevo en un momento.',
+        duplicateError: 'Parece que ya estás en la lista. Te contactaremos pronto.',
+        submit: 'Apuntarme a la beta',
+        checkboxLabel: 'He leído y acepto la {privacyLink} de Cojauny.',
         privacyLinkLabel: 'política de privacidad',
         referralNotice:
-          'ℹ️ Recibirás un enlace único para invitar amigos. Solo contamos visitas y registros para darte prioridad, sin guardar datos ajenos.',
+          "Usamos tu enlace para atribuir invitaciones y dar prioridad al acceso. Tus datos se tratan según la política de privacidad, que identifica los proveedores del servicio.",
         optionalLabel: '(opcional)',
-        optionalHint: 'Los campos marcados como "(opcional)" no son obligatorios.',
+        optionalHint:
+          'Los campos marcados como "(opcional)" te los puedes saltar sin problema.',
         fields: {
           fullName: 'Nombre completo',
           email: 'Correo electrónico',
-          country: 'País de residencia',
-          homeAirport: 'Ciudad o aeropuerto base',
-          flightFrequency: 'Frecuencia de vuelo',
-          useCase: '¿Qué te interesa de Cojauny?',
-          updatesOptIn: 'Recibir novedades del producto',
-          privacyAcceptance: 'Acepto el tratamiento de mis datos para la beta.'
+          country: 'País',
+          homeAirport: 'Ciudad o aeropuerto habitual',
+          flightFrequency: '¿Con qué frecuencia vuelas?',
+          useCase: '¿Para qué te gustaría usar Cojauny?',
+          updatesOptIn: 'Avísame de las novedades',
+          privacyAcceptance:
+            'Acepto que se guarden mis datos para participar en la beta.',
         },
         placeholders: {
           homeAirport: 'Ej. Madrid (MAD), CDMX',
-          useCase: 'Ahorro, networking, sostenibilidad...'
+          useCase: 'Cuéntanos un poco cómo lo usarías',
         },
         countryOptions: [
-          { value: '', label: 'Selecciona tu país' },
+          { value: '', label: 'Elige tu país' },
           { value: 'es', label: 'España' },
           { value: 'de', label: 'Alemania' },
           { value: 'fr', label: 'Francia' },
@@ -642,504 +703,531 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           { value: 'ar', label: 'Argentina' },
           { value: 'co', label: 'Colombia' },
           { value: 'cl', label: 'Chile' },
-          { value: 'other', label: 'Otro país' }
+          { value: 'other', label: 'Otro país' },
         ],
         flightFrequencyOptions: [
-          { value: 'once', label: '1 vez al año', description: 'Vacaciones o viajes puntuales' },
+          {
+            value: 'once',
+            label: '1 vez al año',
+            description: 'Vacaciones o algún viaje suelto',
+          },
           {
             value: 'two_to_five',
             label: '2–5 veces al año',
-            description: 'Viajeros frecuentes u ocio regular'
+            description: 'Viajas con cierta regularidad',
           },
           {
             value: 'six_to_ten',
             label: '6–10 veces al año',
-            description: 'Profesionales o commuters'
+            description: 'El aeropuerto ya te resulta familiar',
           },
           {
             value: 'more_than_ten',
             label: '+10 veces al año',
-            description: 'Tripulaciones y grandes viajeros'
-          }
-        ]
+            description: 'Prácticamente vives con la maleta hecha',
+          },
+        ],
       },
       feedback: {
-        heading: 'Tu opinión importa',
-        subheading: '¿Ideas, sugerencias o propuestas? Queremos escucharte para mejorar Cojauny.',
+        heading: 'Ayúdanos a mejorar tu próximo viaje',
+        subheading: 'Comparte una idea, una duda o una propuesta de colaboración.',
         title: 'Envíanos un mensaje',
         description:
-          '¿Tienes una propuesta de negocio o feedback específico? Escríbenos.',
-        success: 'Mensaje recibido. Gracias por ayudarnos a mejorar.',
-        error: "El mensaje debe tener al menos 10 caracteres.",
-        submit: 'Enviar',
+          '¿Qué haría más fácil tu traslado? Escríbenos aquí o a feedback@cojauny.com.',
+        success: 'Recibido, ¡gracias! Te responderemos si necesitamos algo más.',
+        error: 'Revisa tu mensaje e inténtalo de nuevo.',
+        submit: 'Enviar mensaje',
         optionalLabel: '(opcional)',
-        optionalHint: 'Campos obligatorios salvo indicación contraria.',
+        optionalHint: 'Todos los campos son obligatorios salvo que veas "(opcional)".',
         fields: {
           fullName: 'Nombre',
           email: 'Correo',
-          message: 'Tu mensaje',
+          message: 'Cuéntanos',
           useCase: 'Tipo de consulta',
-          selectPlaceholder: 'Selecciona una opción'
+          selectPlaceholder: 'Selecciona una opción',
         },
         caseOptions: [
           { value: 'feedback', label: 'Feedback de producto' },
           { value: 'idea', label: 'Nueva idea' },
-          { value: 'business_proposal', label: 'Propuesta comercial' }
-        ]
-      }
+          { value: 'business_proposal', label: 'Propuesta comercial' },
+        ],
+      },
     },
     referralPanel: {
-      title: 'Adelanta puestos en la lista',
-      subtitle: 'Comparte Cojauny y gana prioridad en el acceso.',
+      title: 'Te avisaremos en cuanto se abra la beta',
+      subtitle: 'Mientras tanto, comparte tu enlace y sube puestos en la lista.',
       yourLink: 'Tu enlace de invitación',
       copyButton: 'Copiar enlace',
-      copiedButton: 'Copiado',
+      copiedButton: '¡Copiado!',
       stats: {
         visits: 'Visitas',
-        signups: 'Registros'
+        signups: 'Registros',
       },
       instructions: {
         title: 'Cómo funciona',
-        step1: 'Comparte tu enlace único.',
-        step2: 'Contamos las visitas anónimas.',
-        step3: 'Sumamos puntos si se registran.'
+        step1: 'Comparte tu enlace con amigos, compañeros o en redes sociales.',
+        step2: 'Cada visita a través de tu enlace cuenta, de forma anónima.',
+        step3: 'Cada registro te hace subir puestos en la lista.',
       },
       privacy:
-        'Sistema 100% anónimo. No guardamos datos de tus invitados.'
+        'Solo contamos visitas y registros — no recogemos datos personales de quien hace clic en tu enlace.',
+      privacyLabel: 'Un apunte:',
     },
     cookie: {
       message:
-        'Usamos cookies para mejorar tu experiencia. Tú decides cuáles aceptas.',
+        'Usamos algunas cookies esenciales para que la web funcione, y otras de análisis opcionales para mejorarla. Tu elección se guarda 12 meses.',
       acceptAll: 'Aceptar todas',
-      reject: 'Solo necesarias',
-      moreInfo: 'Más info'
+      reject: 'Solo esenciales',
+      customize: 'Personalizar',
+      savePreferences: 'Guardar preferencias',
+      essentialLabel: 'Esenciales',
+      essentialDescription:
+        'Necesarias para cosas básicas como la seguridad y recordar tu idioma.',
+      analyticsLabel: 'Análisis',
+      analyticsDescription: 'Nos ayudan a entender qué funciona y a mejorar la beta.',
+      alwaysOn: 'Siempre activas',
+      moreInfo: 'Saber más',
     },
     footer: {
-      description: 'Cojauny conecta viajeros para compartir transporte, ahorrar dinero y reducir emisiones. Tu comunidad de viaje inteligente.',
+      description:
+        "Comparte el transporte del aeropuerto con más confianza: tú eliges a tus compañeros, qué compartes y cómo organizas la llegada.",
       rights: 'Todos los derechos reservados.',
-      appStoreSoon: 'App Store (pronto)',
-      playStoreSoon: 'Google Play (pronto)',
-      privacy: 'Privacidad',
-      cookies: 'Cookies',
-      terms: 'Términos',
-      acceptableUse: 'Uso',
-      faq: 'FAQ',
+      appStoreSoon: 'App Store (próximamente)',
+      playStoreSoon: 'Google Play (próximamente)',
+      privacy: 'Política de privacidad',
+      cookies: 'Política de cookies',
+      terms: 'Términos de servicio',
+      accountDeletion: 'Eliminar mi cuenta',
+      acceptableUse: 'Uso aceptable',
+      faq: 'Preguntas frecuentes',
       subprocessors: 'Subprocesadores',
       contact: 'Contacto',
       blog: 'Blog',
-      languageLabel: 'Idioma'
-    }
+      languageLabel: 'Idioma',
+      madeInEurope: 'Hecho en Europa.',
+    },
   },
   en: {
+    trustDetails: {
+      "title": "Privacy is part of the plan, too",
+      "description": "Quick signup asks for your email; the full form also asks for your name. Journey details and marketing updates are optional. Optional analytics only run with your consent, which you can change in the footer. Read how data is used, which providers are involved and how to request deletion."
+    },
     skipLink: 'Skip to main content',
     header: {
       home: 'Home',
-      features: 'Features',
+      features: "Trust",
       demo: 'App',
       pricing: 'Plans',
       beta: 'Get Early Access',
+      contact: 'Contact',
       blog: 'Blog',
       benefits: 'Benefits',
-      impact: 'Impact',
+      impact: 'Savings',
       workflow: 'How it works',
       faq: 'FAQ',
-      feedback: 'Feedback'
+      feedback: 'Feedback',
     },
     seo: {
-      title: 'Cojauny: Share Airport Transport & Save up to 75%',
+      title: "Cojauny | Confidence and privacy for shared airport transfers",
       description:
-        'Connect with passengers on your flight to share airport transfers. Smart matching, verified profiles, and real savings. Available at 120+ airports.',
+        "Plan your airport transfer with people on your flight. Make informed choices, protect your privacy, agree on timing and split the cost. Join the beta waitlist.",
       keywords: [
-        'share airport taxi',
-        'airport transfer sharing',
-        'airport carpool app',
-        'flight ride sharing',
-        'cheap airport transfer',
-        'split uber airport',
-        'airport shuttle share',
-        'travel companion app',
-        'sustainable travel',
-        'airport ride share'
+        'share airport transport',
+        'shared airport transfer',
+        'same flight passengers',
+        'share airport transfer costs',
       ],
-      ogTitle: 'Cojauny: Share Airport Transport & Save 50-75% | Free App',
+      ogTitle: "Your arrival, with confidence and a plan.",
       ogDescription:
-        'Join travelers on your flight to share a taxi or private car. Verified safety, secure chat, and smart savings. Live at 120+ airports.'
+        "You decide who to travel with and what to share. Plan your transfer with time to spare and split the cost. Join the Cojauny beta waitlist.",
     },
     hero: {
-      eyebrow: 'Flying soon? Save up to 75% on your transfer',
-      title: 'Share your ride with passengers on your flight',
+      eyebrow: "Confidence, privacy and a planned arrival · Beta",
+      title: "Travel with more confidence. Arrive with a plan.",
       subtitle:
-        'Cojauny automatically connects you with travelers on the same flight to share a taxi, van, or private car. Save 50-75%, reduce carbon footprint, and travel safely with verified profiles. Sign up free.',
-      primaryCta: 'Try for Free',
-      secondaryCta: 'See how it works',
-      imageAlt: 'Cojauny App showing flight matching and shared savings'
+        "Share your airport transfer with people on your flight: review profiles, choose your travel companions and plan your arrival ahead of time. You control what you share. Splitting the cost can save you money, too.",
+      primaryCta: 'Join the beta list',
+      secondaryCta: 'See how Cojauny works',
+      imageAlt: 'Preview of finding fellow passengers in Cojauny',
+      trustSignals: [
+        "You choose your companions",
+        "Your privacy matters",
+        "Agree on timing and meeting points"
+      ],
     },
+    heroVariants: {
+      savings: {
+        "title": "Choose with confidence. Share with peace of mind.",
+        "subtitle": "Review profiles and ratings and agree on the details before your transfer. Plan an arrival with time to spare, stay in control of your information and share the cost, too."
+      },
+    },
+    heroQuickSignup: {
+      ariaLabel: 'Join the Cojauny beta access list',
+      label: "Your next arrival starts with a plan. Join the beta waitlist.",
+      emailPlaceholder: 'you@email.com',
+      submit: 'Join the beta list',
+      submitting: 'Sending…',
+      privacyNote:
+        "By joining, you accept our terms and privacy policy. We'll email you about your access.",
+      success: "You're on the list! We'll email you when you can access the beta.",
+    },
+    airportsHubTitle: 'Popular airports',
+    airportsHubAll: 'See all airports',
+    betaReferralBanner:
+      'Invite other travellers with your personal link and help more people find companions for their flight.',
     features: {
-      title: 'Everything you need to travel cheaper and greener',
+      title: "Tools for sharing with more confidence",
       subtitle:
-        'Automatic flight matching, capacity-controlled events, 48-hour encrypted chat, verified profiles with reputation, and impact dashboard. Cojauny removes the uncertainty of sharing rides with strangers.',
+        "Privacy, informed decisions and control over your interactions, in an experience designed to help you plan your journey.",
       items: [
         {
-          title: 'Flight Matching',
-          description:
-            'We automatically detect passengers sharing your flight or airport and suggest the best group to split transfers and coordinate schedules.',
-          iconName: 'bolt'
+          "title": "A profile you choose",
+          "description": "Use an alias and choose the photo and information you publish. Phone numbers and documents are not part of the public profile fields.",
+          "iconName": "lock"
         },
         {
-          title: 'Events with Spots',
-          description:
-            'Post or join transport events, meals, or activities. Control capacity, locations, and confirmed attendee lists in real-time.',
-          iconName: 'users'
+          "title": "Verification with a clear meaning",
+          "description": "Review the information and verification level shown on a profile. Email confirmation checks access to an inbox, not a person’s identity.",
+          "iconName": "shield"
         },
         {
-          title: 'Real-Time Chat',
-          description:
-            'Talk to the organizer or the whole group via an encrypted channel. Works offline during flight and syncs upon landing.',
-          iconName: 'chat'
+          "title": "Control over your interactions",
+          "description": "Block a user or report an interaction in the app. If you feel uncomfortable, you can choose not to share the journey.",
+          "iconName": "flag"
         },
         {
-          title: 'Verified Profiles',
-          description:
-            'All members have verification, photos, and visible reputation so you know who you are sharing the ride with before accepting.',
-          iconName: 'shield'
+          "title": "Experiences that inform your choice",
+          "description": "Use available ratings as one reference alongside the profile and your conversation beforehand.",
+          "iconName": "users"
         },
         {
-          title: '78 Languages Supported',
-          description:
-            'The product experience adapts to 78 languages, including automated messages. Coordinate in your native language.',
-          iconName: 'globe'
+          "title": "Coordinate without publishing your number",
+          "description": "Discuss destinations, timing and meeting points in the chat. Share journey details and keep sensitive information to yourself.",
+          "iconName": "chat"
         },
         {
-          title: 'Smart Notifications',
-          description:
-            'Prioritized alerts for new events, flight changes, meeting reminders, and driver arrival notices.',
-          iconName: 'sparkles'
+          "title": "A flight in common",
+          "description": "Add your flight number and date to look for companions, then check that their destination and timing fit yours.",
+          "iconName": "bolt"
         },
         {
-          title: 'Savings & Impact Stats',
-          description:
-            'Dashboard with accumulated savings, shared kilometers, and avoided CO₂ to report to your team or community.',
-          iconName: 'bolt'
+          "title": "A clear meeting point and departure time",
+          "description": "Choose an identifiable meeting point and agree on a departure time, how long to wait and what to do if someone is delayed.",
+          "iconName": "pin"
         },
         {
-          title: 'Recurring Events',
-          description:
-            'Set up events that repeat by route, schedule, or airline and keep your group automatically notified for every flight.',
-          iconName: 'users'
+          "title": "Connect with local knowledge",
+          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "iconName": "globe"
+        },
+        {
+          "title": "A clear cost before you leave",
+          "description": "Check the estimated split and agree on how to book and pay for the transfer. Cojauny does not process that payment.",
+          "iconName": "sparkles"
         }
-      ]
+      ],
     },
     value: {
-      title: 'Why smart travelers choose Cojauny',
-      subtitle:
-        'We solve the 3 main airport transport problems: high solo transfer costs ($60-80/ride), chaotic WhatsApp coordination, and lack of trust with strangers.',
-      items: [
+      "eyebrow": "Confidence comes first",
+      "title": "More control over your journey, your data and your decisions.",
+      "subtitle": "Knowing the plan before you leave helps you share with greater peace of mind. Saving money is another benefit.",
+      "items": [
         {
-          title: '💸 Visible Savings',
-          description:
-            'Split premium transfers, corporate vans, or private cars and track how much you save compared to a solo ride.'
+          "title": "Make informed choices",
+          "description": "Review profiles and ratings, talk before accepting and choose your companions. You can block or report interactions that make you uncomfortable."
         },
         {
-          title: '🌱 Quantifiable Impact',
-          description:
-            'We automatically calculate avoided CO₂ and log it per flight so you can report it to your sustainability team.'
+          "title": "Share only what is needed",
+          "description": "Use an alias and the in-app chat to coordinate without publishing your phone number. Choose what to add to your profile and keep sensitive information private."
         },
         {
-          title: '🤝 Known Community',
-          description:
-            'Connect with verified profiles sharing your destination, airline, or event. Network before the flight and stay in touch after.'
+          "title": "Plan to arrive with time to spare",
+          "description": "Agree on your destination, departure time and meeting point. Allow for luggage, traffic and delays, and have a backup if plans change."
         },
         {
-          title: '⏱️ Coordination without Chaos',
-          description:
-            'Agenda, reminders, and auto-confirmations. Cojauny notifies everyone when the driver arrives or the gate changes.'
-        },
-        {
-          title: '🛡️ Trust & Reputation',
-          description:
-            'Ratings, verification, and anti-bot policies. If someone doesn\'t show up, the group can report them and the system adjusts their reputation.'
-        },
-        {
-          title: '📱 Omnichannel Operation',
-          description:
-            'All info — flight, meeting point, payments, contacts — lives in a single thread accessible from mobile or progressive web.'
+          "title": "Save money, too",
+          "description": "Split the cost of a transfer that suits your schedule and preferences. Savings depend on the fare, route and group."
         }
       ]
     },
     savings: {
-      title: 'The measurable impact of traveling with Cojauny',
-      caption: 'Public goals we accompany with real-time metrics for your team.',
+      title: "A plan that works for you. A cost you can share.",
+      caption:
+        'Illustrative example: a €40 taxi ride, with the same fare and route, split equally. These are not live prices or guaranteed savings. Check surcharges, luggage and vehicle capacity.',
       metrics: [
         {
-          value: '50,000+',
-          label: 'Passengers Synced',
-          description: 'Annual goal of connected passengers per flight to ensure critical mass on major routes.'
+          value: '€40',
+          label: 'Travelling solo',
+          description: 'One person pays the full fare in this example.',
         },
         {
-          value: '50-75%',
-          label: 'Projected Savings',
-          description: 'Average savings range per ground transfer when sharing a taxi, van, or private car.'
+          value: '€20',
+          label: 'Two people sharing',
+          description: 'Each pays half: €20 less than travelling alone.',
         },
         {
-          value: '1,000+ t',
-          label: 'CO₂ Avoided',
-          description: 'Tons of carbon dioxide we aim to avoid during the first operational year.'
+          value: '€10',
+          label: 'Four people sharing',
+          description: 'Each pays a quarter: 75% less in this example.',
         },
         {
-          value: '120+',
-          label: 'Active Airports',
-          description: 'Network of supported airports in Europe and the Americas to launch events from day one.'
-        }
-      ]
+          value: 'Your choice',
+          label: 'Who you travel with',
+          description: 'Agree on the route and fare split before confirming the ride.',
+        },
+      ],
     },
     workflow: {
-      title: 'How a Cojauny ride is coordinated',
-      intro: 'Five clear milestones from entering your flight to logging savings for your team.',
-      steps: [
+      "title": "Confidence first. Then a shared plan.",
+      "intro": "From choosing companions to agreeing on departure: settle the important details before the transfer. Availability depends on the people on your flight.",
+      "steps": [
         {
-          title: '1. Create Verified Profile',
-          description: 'Sign up with Apple, Google, or email, add photo and basic docs to unlock matching.'
+          "title": "1. Set up your profile",
+          "description": "Confirm your email and choose an alias and the information you want to show."
         },
         {
-          title: '2. Add Flight',
-          description: 'Enter airline, number, and date. The app fetches official schedules and suggests matching travelers.'
+          "title": "2. Find people on your flight",
+          "description": "Add the flight number and date. Check destinations and timing before connecting."
         },
         {
-          title: '3. Join or Create Event',
-          description: 'Browse community events or launch a new one defining capacity, meeting point, and payment method.'
+          "title": "3. Choose your travel companions",
+          "description": "Review profiles and ratings and talk to potential companions. You decide whether the plan works for you."
         },
         {
-          title: '4. Coordinate in Secure Chat',
-          description: 'Share locations, license plates, and rates from a moderated chat with optional auto-translation.'
+          "title": "4. Plan an arrival with time to spare",
+          "description": "Agree on a meeting point, departure time, luggage, destination and cost split. Have a backup in case the flight changes."
         },
         {
-          title: '5. Close Trip & Report',
-          description: 'Mark the trip as completed to split the cost and automatically log savings and avoided CO₂.'
+          "title": "5. Travel and share your experience",
+          "description": "Check the details before leaving and leave a rating after the journey."
         }
       ]
     },
     mockups: {
-      heading: 'Explore the app that transforms how you travel',
+      heading: "Clear decisions, from profiles to meeting points",
       description:
-        'Discover Cojauny\'s main screens: flight search, capacity-controlled events, real-time chat, verified profiles, and impact dashboard.',
+        "Explore how to review profiles and agree on a transfer before sharing it. These screens illustrate the planned beta experience.",
       screens: [
         {
           id: 'flight-search',
-          badge: 'Search',
-          title: 'Find your flight in seconds',
+          badge: 'Your flight',
+          title: 'Start with your flight',
           description:
-            'Enter your flight number and date. Our system automatically searches flight info and shows available travelers.',
-          image: '/images/mockups/en/mockup-flight-search.svg'
-        },
-        {
-          id: 'events-list',
-          badge: 'Events',
-          title: 'Events for your flight',
-          description:
-            'See all events for your flight: "Share taxi Airport A to City B", "Dinner at destination", etc. With spots and real-time participants.',
-          image: '/images/mockups/en/mockup-events-list.svg'
-        },
-        {
-          id: 'event-detail',
-          badge: 'Detail',
-          title: 'Full Event Info',
-          description:
-            'Check organizer, confirmed participants, available spots, meeting point, time, and estimated costs. Join with one click.',
-          image: '/images/mockups/en/mockup-event-detail.svg'
-        },
-        {
-          id: 'chat',
-          badge: 'Chat',
-          title: 'Private & Group Chat',
-          description:
-            'Chat directly with organizers (Free) or the whole group (Premium). Share location, payment details, and coordinate in real-time.',
-          image: '/images/mockups/en/mockup-chat.svg'
+            'Add the number and date to find travellers to share an airport ride with.',
+          image: '/images/mockups/en/mockup-flight-search.svg',
         },
         {
           id: 'profile',
           badge: 'Profile',
-          title: 'Verified Profiles',
-          description:
-            'Check identity, reputation, and past events to decide who to share the ride with.',
-          image: '/images/mockups/en/mockup-profile.svg'
+          title: 'Review the profile before deciding',
+          description: 'Check public information and available travel reviews.',
+          image: '/images/mockups/en/mockup-profile.svg',
+        },
+        {
+          id: 'event-detail',
+          badge: 'Ride',
+          title: 'The details in one place',
+          description: 'See participants, meeting point and estimated cost.',
+          image: '/images/mockups/en/mockup-event-detail.svg',
+        },
+        {
+          id: 'chat',
+          badge: 'Chat',
+          title: 'Talk before you arrive',
+          description: 'Coordinate without publishing your phone number.',
+          image: '/images/mockups/en/mockup-chat.svg',
+        },
+        {
+          id: 'events-list',
+          badge: 'Plans',
+          title: 'Choose a plan that suits you',
+          description: 'Compare available events for your flight before joining.',
+          image: '/images/mockups/en/mockup-events-list.svg',
         },
         {
           id: 'impact',
-          badge: 'Impact',
-          title: 'Your Savings & Carbon Footprint',
-          description:
-            'Summary dashboard with savings, avoided emissions, and travel cadence to share with your team.',
-          image: '/images/mockups/en/mockup-impact.svg'
-        }
-      ]
+          badge: 'Savings',
+          title: 'Check your savings',
+          description: 'Review savings recorded on your shared rides.',
+          image: '/images/mockups/en/mockup-impact.svg',
+        },
+      ],
     },
     ctaStrip: {
-      heading: 'Join early adopters and save from your next flight',
-      body: 'Early access to Cojauny private beta: special launch price (50% off first year), personalized onboarding, direct line to product team, and founding member badge. Limited to 5,000 users in beta phase.',
+      heading: "Plan your arrival with more confidence",
+      body: "Make informed choices about companions, control what you share and plan ahead. Join the beta waitlist: we will notify you when access is available.",
       link: '#beta',
-      linkLabel: 'Reserve my beta spot'
+      linkLabel: 'Join the beta list',
     },
     pricing: {
-      title: 'Plans designed for every traveler',
-      subtitle: 'Start free and unlock advanced features when you need to manage multiple flights at once.',
+      title: "Simple pricing, whenever you're ready",
+      subtitle: "Start free. Upgrade only if you're flying enough to need it.",
       plans: {
         free: {
           name: 'Free',
           price: 'Free',
-          description: 'Manage 1 flight and 1 event at a time. No total trip limit: when you finish one, add another.',
-          cta: 'Create Free Account'
+          description:
+            'Manage one flight and one event at a time — no cap on how many trips you take overall.',
+          cta: 'Start for free',
         },
         premium: {
           name: 'Premium',
           price: '€4.99/mo',
-          description: 'Manage multiple flights and events simultaneously. Group chat, advanced stats, and priority support. €49/year (save 17%).',
-          cta: 'Upgrade to Premium'
-        }
+          description:
+            'Manage several flights and events at once, plus group chat, detailed stats, and priority support. €49/year (save 17%).',
+          cta: 'Go Premium',
+        },
       },
       comparison: {
-        title: 'Quick Comparison',
+        title: "What's included",
         features: [
           {
             feature: 'Simultaneous Active Flights',
             free: '1 at a time',
-            premium: 'Unlimited'
+            premium: 'Unlimited',
           },
           {
             feature: 'Simultaneous Active Events',
             free: '1 at a time',
-            premium: 'Unlimited'
+            premium: 'Unlimited',
           },
           {
             feature: 'Create New Events',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Chat with Organizers',
             free: true,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Group Chat with Participants',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Recurring Events',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Advanced Savings/CO₂ Stats',
             free: 'Summary',
-            premium: 'Full Detail'
+            premium: 'Full Detail',
           },
           {
             feature: 'Priority Support',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Premium Badge on Profile',
             free: false,
-            premium: true
-          }
-        ]
-      }
+            premium: true,
+          },
+        ],
+      },
     },
     faq: {
-      title: 'Frequently Asked Questions',
-      subtitle: 'Everything you need to know about Cojauny before your first shared ride.',
+      title: "Feel informed before you share",
+      subtitle:
+        "What you share, how you choose companions and how you plan your arrival.",
       items: [
         {
-          question: 'How does the flight matching system work?',
-          answer: 'Simply enter your flight number (e.g., IB2345) and date. Our platform queries our global database integrated with Aerodatabox API in real-time and automatically connects you with other travelers on the same flight or compatible flights at the same time and airport. The system automatically verifies schedule, terminal, and destination compatibility to ensure perfect coordination.'
+          "question": "What is Cojauny?",
+          "answer": "An app for connecting with fellow passengers and coordinating plans such as shared airport transport. Participants arrange the transfer and payment; Cojauny is not a transport operator."
         },
         {
-          question: 'Is it safe to share transport with strangers?',
-          answer: 'Absolutely. Safety is our top priority. All users must verify their identity with photo and ID. We have a transparent reputation system where you can see ratings and comments from other travelers. Before confirming attendance, you can review full profiles, travel history, and communicate with the group via chat. Plus, our automatic moderation detects and removes suspicious behavior in real-time.'
+          "question": "Can I use the app as soon as I sign up?",
+          "answer": "Signing up adds you to the beta access list. We'll email you when you can join. It does not guarantee immediate access or companions for a particular flight."
         },
         {
-          question: 'Can I cancel my participation without penalty?',
-          answer: 'Yes, you have total flexibility. You can leave any event directly from the app at no extra cost. If you are the event organizer, upon canceling, all participants receive an instant notification with options to reorganize the group or find alternatives. We recommend notifying as early as possible to allow others to reorganize. Your cancellation history is visible on your profile to maintain community transparency.'
+          "question": "How does Cojauny help me share more safely?",
+          "answer": "You can review profiles and ratings, talk before accepting, and use blocking or reporting. These tools support informed decisions; they do not guarantee someone’s identity or remove travel risks. If something feels wrong, do not continue."
         },
         {
-          question: 'What is the difference between Free and Premium?',
-          answer: 'The Free version allows you to manage 1 active flight and 1 event at a time. Important: this is not a total trip limit. When you complete a trip, you can add another without restrictions. Direct chat only works with the event organizer. Premium unlocks multiple simultaneous flights and events, group chat with all participants, detailed savings and CO₂ stats, recurring events for frequent flyers, priority support (under 2 hours), and early access to new features. It costs €4.99/mo or €49/year (17% discount).'
+          "question": "How is my data used when I join the waitlist?",
+          "answer": "Your details are used to manage the access waitlist and notify you about beta access. Marketing updates require you to choose to receive them and optional analytics require consent. The privacy policy explains purposes, service providers and how to exercise your rights."
         },
         {
-          question: 'How do payments work between participants?',
-          answer: 'Cojauny does not process payments directly to keep costs low and maximize flexibility. Participants coordinate their preferred payment method: cash to driver, Bizum, bank transfer, PayPal, or split card payment. The app provides an automatic calculator that splits costs equally and saves the estimated savings record to your profile. All calculations are transparent and visible to the group before the trip.'
+          "question": "Does Cojauny guarantee I will arrive on time?",
+          "answer": "The app helps you agree on timing and meeting points, but it does not operate transport or control traffic, flights or group availability. Allow enough time, confirm the details and have an alternative if timing is critical."
         },
         {
-          question: 'What types of events can I create or join?',
-          answer: 'Cojauny supports multiple event categories: Shared transfers to departure airport, pickups from arrival airport, corporate van services for business teams, shared private cars, shared accommodation at destination (hostel or full apartment), and post-flight social activities. Premium users can create custom events for any type of shared travel need.'
+          "question": "What can other travellers see about me?",
+          "answer": "Your profile may show your alias, photo, information you add, ratings and home airport. Phone numbers and documents are not part of its public fields. Use an alias if you do not want to show your real name, and keep sensitive details out of your profile and chat."
         },
         {
-          question: 'Which airports is Cojauny available in?',
-          answer: 'We currently operate in over 120 major airports globally, covering Europe, Americas, Asia, and Oceania. Our coverage includes major hubs like Madrid-Barajas, Barcelona-El Prat, London-Heathrow, Paris-Charles de Gaulle, New York-JFK, and many more. We add new airports quarterly based on user demand. If your airport is not listed, you can request it from Settings → Request Airport and we will prioritize it based on request volume.'
+          "question": "How do I find companions?",
+          "answer": "Add your flight number and date to look for fellow passengers. Availability depends on who has joined. Check that the group's destination and timing suit you."
         },
         {
-          question: 'How do you protect my personal data and privacy?',
-          answer: 'Your privacy is sacred to us. We only publicly show your profile name, country of residence, and profile photo. Your email, phone, address, and ID documents remain completely encrypted with AES-256 encryption and are only accessible by you. We strictly comply with GDPR. You manually decide if you share additional info like social media or phone number with other participants. We do not sell or share your data with third parties under any circumstances. You can download or delete all your data anytime from your profile.'
+          "question": "Can I plan before flying?",
+          "answer": "Yes. Add your flight and coordinate ahead of time. Send messages when connected and agree on a meeting point before boarding."
         },
         {
-          question: 'Is the app available in my language?',
-          answer: 'Yes, Cojauny is fully translated into 78 languages including Spanish, English, French, German, Portuguese, Italian, Mandarin Chinese, Japanese, Korean, Arabic, Russian, and many more. The interface automatically detects your device language upon first login. You can change it manually anytime from Settings → Language. This is especially useful in multicultural groups where participants from different countries need to communicate effectively.'
+          "question": "What if my plans change?",
+          "answer": "Tell the group as soon as possible, update the details or leave the event in the app. Check the cancellation terms of any separately booked transport."
         },
         {
-          question: 'How much money can I really save using Cojauny?',
-          answer: 'Average savings are 50-75% on airport transport. Concrete example: A transfer from Central Madrid to Airport T4 costs approx 30-35€. Traveling alone, you pay the total. Sharing with 3 more passengers from the same flight, your share is only 7.50-9€, saving 22-25€ per trip. Frequent flyers making 2 monthly trips save approx 500-600€ per year. The impact dashboard in your profile shows detailed stats of accumulated savings, avoided CO₂, and number of connections made.'
+          "question": "Does Cojauny book or charge for transport?",
+          "answer": "Cojauny helps coordinate the group and calculate the split. It does not process transfer payments. Agree how to book and pay for the transport before travelling."
         },
         {
-          question: 'Do you offer an annual subscription with discount?',
-          answer: 'Yes. Premium is available in two modes: monthly subscription at €4.99/mo (total €59.88/yr) or annual subscription for €49/yr, representing a saving of €10.88 (17% discount). The annual plan pays for itself easily: with just 2 shared trips a year you have recovered the investment. Plus, annual subscribers receive exclusive benefits like VIP event access, monthly flight giveaways, and a special "Annual" badge on their profile that generates more trust in the community. You can switch from monthly to annual anytime with prorated credit.'
+          "question": "How much can I save?",
+          "answer": "It depends on the final fare and group size. If a taxi costs €40 and the fare stays the same, two people pay €20 each and four pay €10. Check surcharges, luggage, capacity and detours."
         },
         {
-          question: 'What happens if my flight is delayed, canceled, or gate changes?',
-          answer: 'Cojauny receives real-time flight updates from multiple sources (airlines, airports, FlightAware). When your flight changes, all participants in your events receive instant push notifications with updated details. You can automatically adjust event time with one click, change meeting point if terminal changes, or cancel event if flight is definitely canceled. Change history is logged for transparency. Our early warning system alerts you even 6 hours before takeoff if high delay probability is detected based on weather or airport congestion.'
+          "question": "Does it work at my airport?",
+          "answer": "Explore the airport pages and add your airport when signing up. An airport page does not guarantee a group is available for your flight."
         },
         {
-          question: 'How exactly does the reputation and rating system work?',
-          answer: 'After completing each event, all participants can evaluate each other on 3 dimensions: punctuality (arrived at agreed time), communication (replied fast in chat), and friendliness (was pleasant during trip). You use a 5-star system with optional comment. These ratings are averaged and appear on your public profile along with special badges (Gold Traveler 100+ trips, Eco-Warrior 5 tons CO₂ saved, etc.). High reputation (4.5+ stars) automatically positions you in top results when others search for travel companions, and makes you eligible for "Trusted Traveler" program with advanced verification. Negative ratings are analyzed by our moderation team to detect abuse.'
+          "question": "What is my invitation link for?",
+          "answer": "After signing up, your personal link lets you invite other travellers. Their visits and registrations help prioritise your access. We'll email you when you can join."
         }
-      ]
+      ,
+        {
+          question: 'How do Free and Premium differ?',
+          answer:
+            'Free supports one active flight and one active event at a time. Premium expands the options for frequent travellers. Check available plans and terms when you get access; the beta may evolve.',
+        }
+      ],
     },
     forms: {
       beta: {
-        heading: 'Join the shared travel revolution',
-        subheading: 'Get early access to Cojauny and be part of the early adopter community. Exclusive rates, priority support, and direct line to product team.',
-        title: 'Request Beta Access',
+        heading: "Take the first step towards a better planned arrival",
+        subheading:
+          "Join the beta waitlist and discover a more confident way to share. We will let you know when you can try it.",
+        title: 'Join the beta list',
         description:
-          '🌟 Early Access · 💰 Preferred Rates · 🏆 Early Adopter Badge · 🛠️ Direct Product Channel · 🚀 Priority Support',
-        success:
-          'Great, you are on the waitlist. We will notify you by email when the beta is ready.',
-        error: 'We could not register your request. Check data or try again in a few minutes.',
-        duplicateError:
-          'You are already on our waitlist. We will notify you when beta is available.',
-        submit: 'Send Request',
-        checkboxLabel: 'I have read and accept Cojauny\'s {privacyLink}.',
+          "Enter your name and email so we can manage your access. Journey details are optional, and marketing updates are your choice.",
+        success: "You're on the list! We'll email you as soon as your spot is ready.",
+        error: 'Something went wrong on our end — please try again in a moment.',
+        duplicateError: "Looks like you're already on the list. We'll be in touch soon.",
+        submit: 'Join the beta list',
+        checkboxLabel: "I've read and agree to Cojauny's {privacyLink}.",
         privacyLinkLabel: 'privacy policy',
         referralNotice:
-          'ℹ️ Upon signing up you will get a unique link to share. We use this link only to count visits and new signups coming from you. We do not collect personal data from those who click.',
+          "Your link attributes invitations and helps prioritise access. Your data is handled under the privacy policy, which identifies the service providers.",
         optionalLabel: '(optional)',
-        optionalHint: 'Fields marked as "(optional)" can be left blank.',
+        optionalHint: 'Anything marked "(optional)" is just that — feel free to skip it.',
         fields: {
-          fullName: 'Full Name',
-          email: 'Email Address',
-          country: 'Country of Residence',
-          homeAirport: 'Home City or Airport',
+          fullName: 'Full name',
+          email: 'Email address',
+          country: 'Country',
+          homeAirport: 'Home city or airport',
           flightFrequency: 'How often do you fly?',
-          useCase: 'How will you use Cojauny or what do you want to validate in beta?',
-          updatesOptIn: 'I want to receive development updates',
-          privacyAcceptance: 'I accept my data being stored to participate in Cojauny private beta.'
+          useCase: 'What would you like to use Cojauny for?',
+          updatesOptIn: 'Keep me posted on new features',
+          privacyAcceptance: 'I agree to my data being stored for the Cojauny beta.',
         },
         placeholders: {
-          homeAirport: 'Ex. London (LHR), JFK, CDMX',
-          useCase: 'Share challenges, KPIs, or hypotheses you want to validate'
+          homeAirport: 'e.g. London (LHR), JFK, Mexico City',
+          useCase: "Tell us a bit about how you'd use it",
         },
         countryOptions: [
-          { value: '', label: 'Select your country' },
+          { value: '', label: 'Choose your country' },
           { value: 'es', label: 'Spain' },
           { value: 'de', label: 'Germany' },
           { value: 'fr', label: 'France' },
@@ -1149,501 +1237,532 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           { value: 'ar', label: 'Argentina' },
           { value: 'co', label: 'Colombia' },
           { value: 'cl', label: 'Chile' },
-          { value: 'other', label: 'Other country' }
+          { value: 'other', label: 'Other country' },
         ],
         flightFrequencyOptions: [
-          { value: 'once', label: 'Once a year', description: 'Occasional trips or planned vacations' },
+          {
+            value: 'once',
+            label: 'Once a year',
+            description: 'Holidays or the occasional trip',
+          },
           {
             value: 'two_to_five',
             label: '2–5 times a year',
-            description: 'Typical frequency for sales teams or frequent travelers'
+            description: 'Regular traveler or frequent holidays',
           },
           {
             value: 'six_to_ten',
             label: '6–10 times a year',
-            description: 'Operations managers or corporate staff with fixed routes'
+            description: "You're often at the airport for work or life",
           },
           {
             value: 'more_than_ten',
             label: 'More than 10 times a year',
-            description: 'Airline crews and heavy travelers'
-          }
-        ]
+            description: 'Basically living out of a suitcase',
+          },
+        ],
       },
       feedback: {
-        heading: 'Feedback, ideas, and business proposals',
-        subheading: 'Have a suggestion to improve Cojauny? Want to share an innovative idea or explore business opportunities? We are here to listen.',
-        title: 'Share your proposal',
+        heading: 'Help us improve your next trip',
+        subheading: 'Share an idea, a question or a partnership proposal.',
+        title: 'Send us a message',
         description:
-          'Do you manage collective transfers or corporate programs? Tell us your scenario to help you better at feedback@cojauny.com.',
-        success: 'Thanks for your message. If we need more info we will contact you soon.',
-        error: "Field 'Message' must be at least 10 characters.",
-        submit: 'Send Message',
+          'What would make your airport ride easier? Tell us here or email feedback@cojauny.com.',
+        success: "Got it — thank you! We'll get back to you if we need anything else.",
+        error: 'Please check your message and try again.',
+        submit: 'Send message',
         optionalLabel: '(optional)',
-        optionalHint: 'All fields are mandatory unless you see "(optional)".',
+        optionalHint: 'All fields are required unless you see "(optional)".',
         fields: {
           fullName: 'Name',
           email: 'Email',
-          message: 'Tell us your case',
-          useCase: 'Case',
-          selectPlaceholder: 'Select an option'
+          message: "What's on your mind?",
+          useCase: 'Type',
+          selectPlaceholder: 'Select an option',
         },
         caseOptions: [
           { value: 'feedback', label: 'Feedback' },
           { value: 'idea', label: 'Idea' },
-          { value: 'business_proposal', label: 'Business Proposal' }
-        ]
-      }
+          { value: 'business_proposal', label: 'Business Proposal' },
+        ],
+      },
     },
     referralPanel: {
-      title: 'We will notify you when beta is ready',
-      subtitle: 'Meanwhile, share Cojauny with your network and move up the waitlist',
-      yourLink: 'Your unique invite link',
-      copyButton: 'Copy Link',
-      copiedButton: 'Copied',
+      title: "We'll email you the moment beta opens",
+      subtitle: 'In the meantime, share your link and move up the list.',
+      yourLink: 'Your invite link',
+      copyButton: 'Copy link',
+      copiedButton: 'Copied!',
       stats: {
         visits: 'Visits',
-        signups: 'Signups'
+        signups: 'Signups',
       },
       instructions: {
         title: 'How it works',
-        step1: 'Share this link with colleagues, friends, and on social media.',
-        step2: 'Every time someone visits your link, we count an anonymous visit.',
-        step3: 'If they sign up, we count a new signup associated with you and you move up the queue.'
+        step1: 'Share your link with friends, colleagues, or on social media.',
+        step2: 'Every visit through your link counts, anonymously.',
+        step3: 'Every signup moves you further up the queue.',
       },
       privacy:
-        'We only count visits and signups anonymously. We do not collect personal data from those who click your link.'
+        'We only count visits and signups — no personal data is collected from people who click your link.',
+      privacyLabel: 'Good to know:',
     },
     cookie: {
       message:
-        'We use essential and optional analytics cookies to understand how Cojauny is used. You can accept them or keep browsing with only essentials.',
-      acceptAll: 'Accept',
-      reject: 'Reject',
-      moreInfo: 'More Info'
+        'We use a few essential cookies to keep the site running, plus optional analytics ones to help us improve it. Your choice sticks around for 12 months.',
+      acceptAll: 'Accept all',
+      reject: 'Essential only',
+      customize: 'Customize',
+      savePreferences: 'Save preferences',
+      essentialLabel: 'Essential',
+      essentialDescription:
+        'Needed for basic things like security and remembering your language.',
+      analyticsLabel: 'Analytics',
+      analyticsDescription: "Helps us understand what's working and improve the beta.",
+      alwaysOn: 'Always on',
+      moreInfo: 'Learn more',
     },
     footer: {
-      description: 'Cojauny connects travelers on the same flight to share transport, cut costs, and create community.',
+      description: "Share your airport transfer with more confidence: choose your companions, what you share and how you plan your arrival.",
       rights: 'All rights reserved.',
       appStoreSoon: 'App Store (coming soon)',
       playStoreSoon: 'Google Play (coming soon)',
-      privacy: 'Privacy',
-      cookies: 'Cookies',
-      terms: 'Terms',
+      privacy: 'Privacy Policy',
+      cookies: 'Cookie Policy',
+      terms: 'Terms of Service',
+      accountDeletion: 'Delete my account',
       acceptableUse: 'Acceptable Use',
       faq: 'FAQ',
       subprocessors: 'Subprocessors',
       contact: 'Contact',
       blog: 'Blog',
-      languageLabel: 'Language'
-    }
+      languageLabel: 'Language',
+      madeInEurope: 'Made in Europe.',
+    },
   },
   de: {
+    trustDetails: {
+      "title": "Privatsphäre gehört zum Reiseplan",
+      "description": "Die Kurzanmeldung fragt nach deiner E-Mail, das vollständige Formular auch nach deinem Namen. Reiseangaben und werbliche Neuigkeiten sind optional. Optionale Analysen starten nur mit deiner Einwilligung, die du im Seitenfuß ändern kannst. Erfahre, wofür Daten verwendet werden, welche Dienstleister beteiligt sind und wie du ihre Löschung beantragst."
+    },
     skipLink: 'Zum Hauptinhalt springen',
     header: {
       home: 'Start',
-      features: 'Funktionen',
+      features: "Vertrauen",
       demo: 'App',
       pricing: 'Preise',
       beta: 'Beta-Zugang',
+      contact: 'Kontakt',
       blog: 'Blog',
       benefits: 'Vorteile',
-      impact: 'Impact',
-      workflow: 'So geht\'s',
+      impact: 'Ersparnis',
+      workflow: "So geht's",
       faq: 'FAQ',
-      feedback: 'Feedback'
+      feedback: 'Feedback',
     },
     seo: {
-      title: 'Cojauny: Flughafenfahrten teilen & bis zu 75% sparen',
+      title: "Cojauny | Vertrauen und Privatsphäre beim Flughafentransfer",
       description:
-        'Verbinde dich mit Passagieren deines Fluges, um Flughafentransfers zu teilen. Smartes Matching, verifizierte Profile und echte Ersparnisse. Verfügbar an 120+ Flughäfen.',
+        "Plane den Flughafentransfer mit Reisenden deines Flugs. Entscheide informiert, schütze deine Privatsphäre, vereinbare Zeiten und teile Kosten. Zur Beta anmelden.",
       keywords: [
-        'flughafenfahrten teilen',
-        'flughafentransfer sharing',
-        'fahrgemeinschaft flughafen',
-        'taxi kosten teilen',
-        'günstig zum flughafen',
-        'flughafen shuttle alternative',
-        'reisebegleiter app',
-        'nachhaltiges reisen',
-        'airport ride share',
-        'flug mitfahrgelegenheit'
+        'Flughafentransfer teilen',
+        'gemeinsamer Flughafentransfer',
+        'Mitreisende gleicher Flug',
+        'Kosten für Flughafentransfer teilen',
       ],
-      ogTitle: 'Cojauny: Dein Flughafentransfer zum halben Preis',
+      ogTitle: "Deine Ankunft: mit Vertrauen und einem Plan.",
       ogDescription:
-        'Finde Mitreisende auf deinem Flug und teile Taxi oder Privatwagen. Verifizierte Sicherheit, geschützter Chat und smarte Ersparnis.'
+        "Du entscheidest, mit wem du reist und was du teilst. Plane den Transfer mit Zeitreserve und teile die Kosten. Melde dich für die Cojauny-Beta an.",
     },
     hero: {
-      eyebrow: 'Fliegst du bald? Reise cleverer.',
-      title: 'Teile die Fahrt mit Passagieren deines Fluges',
+      eyebrow: "Vertrauen, Datenschutz und eine geplante Ankunft · Beta",
+      title: "Mit mehr Vertrauen reisen. Mit einem Plan ankommen.",
       subtitle:
-        'Cojauny verbindet dich automatisch mit Reisenden desselben Fluges, um Taxi, Van oder Privatwagen zu teilen. Spare bis zu 75%, reduziere CO₂ und reise sicher mit verifizierten Profilen.',
-      primaryCta: 'Kostenlos testen',
-      secondaryCta: 'So funktioniert\'s',
-      imageAlt: 'Cojauny App zeigt Flug-Matching und geteilte Ersparnisse'
+        "Teile den Flughafentransfer mit Reisenden deines Flugs: Sieh dir Profile an, wähle deine Mitreisenden und plane die Ankunft frühzeitig. Du bestimmst, was du teilst. Geteilte Kosten können dir zusätzlich Geld sparen.",
+      primaryCta: 'Für die Beta anmelden',
+      secondaryCta: 'So funktioniert Cojauny',
+      imageAlt: 'Vorschau der Suche nach Mitreisenden in Cojauny',
+      trustSignals: [
+        "Du wählst deine Mitreisenden",
+        "Deine Privatsphäre zählt",
+        "Zeiten und Treffpunkt vereinbaren"
+      ],
     },
+    heroVariants: {
+      savings: {
+        "title": "Mit Vertrauen entscheiden. Entspannter gemeinsam reisen.",
+        "subtitle": "Prüfe Profile und Bewertungen und besprecht die Details vor dem Transfer. Plane Zeitreserven ein, behalte die Kontrolle über deine Informationen und teile auch die Kosten."
+      },
+    },
+    heroQuickSignup: {
+      ariaLabel: 'Für den Beta-Zugang von Cojauny anmelden',
+      label: "Deine nächste Ankunft beginnt mit einem Plan. Zur Beta anmelden.",
+      emailPlaceholder: 'du@email.de',
+      submit: 'Für die Beta anmelden',
+      submitting: 'Wird gesendet…',
+      privacyNote:
+        'Mit der Anmeldung akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung. Wir informieren dich per E-Mail über deinen Zugang.',
+      success:
+        'Du stehst auf der Liste! Wir informieren dich per E-Mail, sobald du Zugang erhältst.',
+    },
+    airportsHubTitle: 'Beliebte Flughäfen',
+    airportsHubAll: 'Alle Flughäfen ansehen',
+    betaReferralBanner:
+      'Lade über deinen persönlichen Link weitere Reisende ein und hilf ihnen, Mitreisende für ihren Flug zu finden.',
     features: {
-      title: 'Alles für eine bessere Reise',
+      title: "Funktionen für mehr Vertrauen beim gemeinsamen Reisen",
       subtitle:
-        'Schluss mit Unsicherheit. Cojauny kombiniert Flug-Tech, Sicherheit und Community für einen nahtlosen Transfer.',
+        "Privatsphäre, informierte Entscheidungen und Kontrolle über deine Kontakte helfen dir, die Reise zu organisieren.",
       items: [
         {
-          title: 'Smartes Matching',
-          description:
-            'Wir erkennen, wer deinen Flug oder deine Route teilt, und schlagen die ideale Gruppe vor, um Kosten zu teilen und Zeitpläne abzustimmen.',
-          iconName: 'bolt'
+          "title": "Dein Profil, deine Entscheidung",
+          "description": "Nutze einen Alias und wähle Foto und öffentliche Angaben selbst. Telefonnummer und Dokumente gehören nicht zu den Feldern des öffentlichen Profils.",
+          "iconName": "lock"
         },
         {
-          title: 'Events mit Plätzen',
-          description:
-            'Erstelle oder tritt Transfers, Essen oder Aktivitäten bei. Verwalte Kapazität, Treffpunkte und Teilnehmer in Echtzeit.',
-          iconName: 'users'
+          "title": "Verifizierung verständlich erklärt",
+          "description": "Prüfe die Angaben und die angezeigte Verifizierungsstufe. Die E-Mail-Bestätigung prüft den Zugang zum Postfach, nicht die Identität einer Person.",
+          "iconName": "shield"
         },
         {
-          title: 'Sicherer 48h-Chat',
-          description:
-            'Kommuniziere in einem verschlüsselten Kanal, der vor dem Flug aktiviert wird und nach 48h verschwindet. Volle Privatsphäre, keine Handynummern.',
-          iconName: 'chat'
+          "title": "Kontrolle über deine Kontakte",
+          "description": "Blockiere Nutzer oder melde eine Interaktion in der App. Wenn du dich unwohl fühlst, kannst du dich gegen die gemeinsame Fahrt entscheiden.",
+          "iconName": "flag"
         },
         {
-          title: 'Verifiziertes Vertrauen',
-          description:
-            'Wisse, mit wem du reist. Alle Profile haben Identitätsprüfung, Fotos und ein Bewertungssystem.',
-          iconName: 'shield'
+          "title": "Erfahrungen als Entscheidungshilfe",
+          "description": "Nutze vorhandene Bewertungen als einen Anhaltspunkt neben dem Profil und dem Gespräch vor der Zusage.",
+          "iconName": "users"
         },
         {
-          title: 'Weltweite Sprachunterstützung',
-          description:
-            'Die App passt sich an 78 Sprachen an, inklusive Auto-Übersetzung. Koordiniere dich weltweit ohne Barrieren.',
-          iconName: 'globe'
+          "title": "Absprechen ohne öffentliche Telefonnummer",
+          "description": "Besprecht Ziel, Zeiten und Treffpunkt im Chat. Teilt Reisedetails und behaltet sensible Informationen für euch.",
+          "iconName": "chat"
         },
         {
-          title: 'Reise-Alerts',
-          description:
-            'Erhalte priorisierte Benachrichtigungen für Flugänderungen, Treffpunkt-Erinnerungen und Fahrerankunft.',
-          iconName: 'sparkles'
+          "title": "Ein gemeinsamer Flug als Ausgangspunkt",
+          "description": "Füge Flugnummer und Datum hinzu und prüfe, ob Ziel und Zeiten möglicher Mitreisender zu deinen passen.",
+          "iconName": "bolt"
         },
         {
-          title: 'Impact-Dashboard',
-          description:
-            'Visualisiere deine kumulierten Ersparnisse und vermiedenes CO₂ für jede Reise. Echte Daten zum Teilen mit deiner Community.',
-          iconName: 'bolt'
+          "title": "Klarer Treffpunkt, klare Abfahrtszeit",
+          "description": "Wählt einen gut erkennbaren Treffpunkt. Vereinbart die Abfahrtszeit, wie lange ihr wartet und was bei Verspätungen passiert.",
+          "iconName": "pin"
         },
         {
-          title: 'Wiederkehrende Routen',
-          description:
-            'Fliegst du oft dieselbe Strecke? Richte Auto-Alerts ein und finde Reisebegleiter für deine regelmäßigen Trips.',
-          iconName: 'users'
+          "title": "Ortskenntnis nutzen",
+          "description": "Das Local-Abzeichen kennzeichnet Reisende, die nach Hause zurückkehren und Tipps geben können.",
+          "iconName": "globe"
+        },
+        {
+          "title": "Die Kosten vor der Abfahrt klären",
+          "description": "Prüfe die geschätzte Aufteilung und vereinbart Buchung und Bezahlung. Cojauny wickelt diese Zahlung nicht ab.",
+          "iconName": "sparkles"
         }
-      ]
+      ],
     },
     value: {
-      title: 'Warum Cojauny',
-      subtitle:
-        'Wir lösen das Problem teurer Einzeltransfers und chaotischer Abstimmung. Ein geteiltes, sicheres und effizientes Reiseerlebnis.',
-      items: [
+      "eyebrow": "Vertrauen steht an erster Stelle",
+      "title": "Mehr Kontrolle über deine Reise, deine Daten und deine Entscheidungen.",
+      "subtitle": "Ein klarer Plan vor der Abfahrt hilft dir, entspannter gemeinsam zu reisen. Geld zu sparen ist ein weiterer Vorteil.",
+      "items": [
         {
-          title: '💸 Echte Ersparnis',
-          description:
-            'Nutze Premium-Transfers oder Direkttaxis für einen Bruchteil der Kosten. Die Sharing Economy, jetzt am Flughafen.'
+          "title": "Informiert entscheiden",
+          "description": "Sieh dir Profile und Bewertungen an, sprich vor der Zusage mit anderen und wähle deine Mitreisenden. Unangenehme Interaktionen kannst du blockieren oder melden."
         },
         {
-          title: '🌱 Greifbare Nachhaltigkeit',
-          description:
-            'Weniger Autos bedeuten weniger Emissionen. Wir tracken deinen positiven Impact bei jeder geteilten Fahrt.'
+          "title": "Nur das Nötige teilen",
+          "description": "Nutze einen Alias und den App-Chat, ohne deine Telefonnummer zu veröffentlichen. Entscheide, was in deinem Profil steht, und halte sensible Informationen privat."
         },
         {
-          title: '🤝 Networking in der Luft',
-          description:
-            'Vernetze dich mit Profis und Gleichgesinnten auf dem Weg zu deinem Ziel. Networke, bevor du landest.'
+          "title": "Mit Zeitreserve ankommen",
+          "description": "Vereinbart Ziel, Abfahrtszeit und Treffpunkt. Plant Gepäck, Verkehr und Verspätungen ein und bereitet eine Alternative vor."
         },
         {
-          title: '⏱️ Stressfreie Koordination',
-          description:
-            'Integrierte Agenda und Auto-Alerts. Die ganze Gruppe weiß wann und wo, ohne hunderte Nachrichten.'
-        },
-        {
-          title: '🛡️ Sicherheit zuerst',
-          description:
-            'Robustes Reputations- und Verifizierungssystem. Reise entspannt, denn Sicherheit ist unsere Priorität.'
-        },
-        {
-          title: '📱 Alles an einem Ort',
-          description:
-            'Flug, Chat, Zahlungen und Transferdetails zentral in einer App. Deine Reise, organisiert von Start bis Ziel.'
+          "title": "Zusätzlich Geld sparen",
+          "description": "Teile die Kosten eines Transfers, der zu deinen Zeiten und Wünschen passt. Die Ersparnis hängt von Tarif, Strecke und Gruppe ab."
         }
       ]
     },
     savings: {
-      title: 'Der Impact von Reisen mit Cojauny',
-      caption: 'Gemeinsam erreichen wir ehrgeizige Ziele. Sieh, was wir aufbauen.',
+      title: "Ein Plan, der zu dir passt. Kosten, die ihr teilt.",
+      caption:
+        'Rechenbeispiel: Eine Taxifahrt für 40 € bei gleichem Tarif und gleicher Strecke, zu gleichen Teilen aufgeteilt. Keine aktuellen Preise oder garantierten Ersparnisse. Prüft Zuschläge, Gepäck und Fahrzeugkapazität.',
       metrics: [
         {
-          value: '50.000+',
-          label: 'Verbundene Passagiere',
-          description: 'Unser Jahresziel für ein globales, effizientes Transportnetzwerk.'
+          value: '40 €',
+          label: 'Allein unterwegs',
+          description: 'Eine Person zahlt in diesem Beispiel den gesamten Fahrpreis.',
         },
         {
-          value: '50-75%',
-          label: 'Durchschnittliche Ersparnis',
-          description: 'Was du pro Transfer sparen kannst, indem du Taxi oder Privatwagen teilst.'
+          value: '20 €',
+          label: 'Zu zweit',
+          description: 'Jede Person zahlt die Hälfte: 20 € weniger als allein.',
         },
         {
-          value: '1.000+ t',
-          label: 'CO₂ vermieden',
-          description: 'Tonnen an Emissionen, die wir im ersten Jahr einsparen wollen.'
+          value: '10 €',
+          label: 'Zu viert',
+          description: 'Jede Person zahlt ein Viertel: 75 % weniger in diesem Beispiel.',
         },
         {
-          value: '120+',
-          label: 'Flughäfen',
-          description: 'Präsenz an großen Hubs in Europa und Amerika vom ersten Tag an.'
-        }
-      ]
+          value: 'Deine Wahl',
+          label: 'Mit wem du fährst',
+          description: 'Vereinbart Strecke und Kostenaufteilung vor der Zusage.',
+        },
+      ],
     },
     workflow: {
-      title: 'Deine geteilte Fahrt in 5 Schritten',
-      intro: 'Einfach, schnell und sicher. So funktioniert Cojauny.',
-      steps: [
+      "title": "Erst Vertrauen. Dann ein gemeinsamer Plan.",
+      "intro": "Von der Wahl der Mitreisenden bis zur Abfahrtszeit: Klärt die wichtigen Details vor dem Transfer. Die Verfügbarkeit hängt von den Reisenden deines Flugs ab.",
+      "steps": [
         {
-          title: '1. Verifiziertes Profil',
-          description: 'Erstelle dein Konto und verifiziere deine Identität für Zugang zur Community.'
+          "title": "1. Dein Profil vorbereiten",
+          "description": "Bestätige deine E-Mail und wähle einen Alias und die Angaben, die du zeigen möchtest."
         },
         {
-          title: '2. Flug hinzufügen',
-          description: 'Gib deine Flugnummer ein. Wir rufen Flugpläne ab und finden passende Begleiter.'
+          "title": "2. Reisende deines Flugs finden",
+          "description": "Füge Flugnummer und Datum hinzu. Prüfe Ziel und Zeiten, bevor du Kontakt aufnimmst."
         },
         {
-          title: '3. Beitreten oder Erstellen',
-          description: 'Durchsuche Events oder schlage ein neues vor mit Zeit und Treffpunkt.'
+          "title": "3. Deine Mitreisenden auswählen",
+          "description": "Prüfe Profile und Bewertungen und sprich mit möglichen Mitreisenden. Du entscheidest, ob der Plan passt."
         },
         {
-          title: '4. Koordinieren',
-          description: 'Nutze den sicheren Chat für Details. Er synchronisiert sich bei Landung.'
+          "title": "4. Die Ankunft mit Zeitreserve planen",
+          "description": "Vereinbart Treffpunkt, Abfahrt, Gepäck, Ziel und Kostenaufteilung. Bereitet eine Alternative für Flugänderungen vor."
         },
         {
-          title: '5. Fahren & Sparen',
-          description: 'Teile die Fahrt, splitte die Kosten und logge deinen positiven Impact.'
+          "title": "5. Reisen und Erfahrungen teilen",
+          "description": "Prüft vor der Abfahrt die Details und hinterlasse nach der Fahrt eine Bewertung."
         }
       ]
     },
     mockups: {
-      heading: 'Entdecke das Cojauny-Erlebnis',
+      heading: "Klare Entscheidungen vom Profil bis zum Treffpunkt",
       description:
-        'Ein Interface für Schnelligkeit und Klarheit. Manage deine Transfers ohne Komplikationen.',
+        "Entdecke, wie du Profile prüfst und den Transfer vorab besprichst. Die Ansichten zeigen die für die Beta geplante Erfahrung.",
       screens: [
         {
           id: 'flight-search',
-          badge: 'Suche',
-          title: 'Finde deinen Flug',
+          badge: 'Dein Flug',
+          title: 'Mit dem eigenen Flug anfangen',
           description:
-            'Gib einfach deine Flugnummer ein. Das System erledigt den Rest, um Matches zu finden.',
-          image: '/images/mockups/de/mockup-flight-search.svg'
-        },
-        {
-          id: 'events-list',
-          badge: 'Events',
-          title: 'Verfügbare Optionen',
-          description:
-            'Sieh Transfers, Abendessen oder Meetups für deinen Flug. Plätze und Status in Echtzeit.',
-          image: '/images/mockups/de/mockup-events-list.svg'
-        },
-        {
-          id: 'event-detail',
-          badge: 'Detail',
-          title: 'Klare Informationen',
-          description:
-            'Wer organisiert, wer kommt mit, Kosten und Treffpunkt. Alles klar, bevor du beitrittst.',
-          image: '/images/mockups/de/mockup-event-detail.svg'
-        },
-        {
-          id: 'chat',
-          badge: 'Chat',
-          title: 'Flüssige Kommunikation',
-          description:
-            'Chatte mit dem Organisator oder der Gruppe. Teile Standort und Ausgaben ohne die App zu verlassen.',
-          image: '/images/mockups/de/mockup-chat.svg'
+            'Gib Nummer und Datum ein, um Mitreisende für den Transfer zu finden.',
+          image: '/images/mockups/de/mockup-flight-search.svg',
         },
         {
           id: 'profile',
           badge: 'Profil',
-          title: 'Sichere Community',
+          title: 'Erst das Profil ansehen',
+          description: 'Prüfe öffentliche Angaben und verfügbare Bewertungen.',
+          image: '/images/mockups/de/mockup-profile.svg',
+        },
+        {
+          id: 'event-detail',
+          badge: 'Transfer',
+          title: 'Alle Details an einem Ort',
+          description: 'Sieh Teilnehmende, Treffpunkt und geschätzte Kosten.',
+          image: '/images/mockups/de/mockup-event-detail.svg',
+        },
+        {
+          id: 'chat',
+          badge: 'Chat',
+          title: 'Vor der Ankunft sprechen',
+          description: 'Plant gemeinsam, ohne eure Telefonnummern zu veröffentlichen.',
+          image: '/images/mockups/de/mockup-chat.svg',
+        },
+        {
+          id: 'events-list',
+          badge: 'Pläne',
+          title: 'Den passenden Plan wählen',
           description:
-            'Kenne deine Reisebegleiter. Reputation und Verifizierung für alle sichtbar.',
-          image: '/images/mockups/de/mockup-profile.svg'
+            'Vergleiche verfügbare Events für deinen Flug, bevor du dich anschließt.',
+          image: '/images/mockups/de/mockup-events-list.svg',
         },
         {
           id: 'impact',
-          badge: 'Impact',
-          title: 'Dein positiver Fußabdruck',
-          description:
-            'Verfolge deine Ersparnis- und Nachhaltigkeits-Stats. Dein Beitrag zählt.',
-          image: '/images/mockups/de/mockup-impact.svg'
-        }
-      ]
+          badge: 'Ersparnis',
+          title: 'Deine Ersparnis ansehen',
+          description: 'Prüfe die erfasste Ersparnis deiner gemeinsamen Fahrten.',
+          image: '/images/mockups/de/mockup-impact.svg',
+        },
+      ],
     },
     ctaStrip: {
-      heading: 'Werde Pionier des smarten Reisens',
-      body: 'Erhalte privaten Beta-Zugang. Genieße spezielle Startpreise und gestalte die Zukunft von Cojauny mit. Begrenzte Plätze.',
+      heading: "Plane deine Ankunft mit mehr Vertrauen",
+      body: "Wähle Mitreisende informiert, bestimme selbst, was du teilst, und plane frühzeitig. Melde dich zur Beta an: Wir informieren dich, sobald du Zugang erhältst.",
       link: '#beta',
-      linkLabel: 'Beta-Zugang anfordern'
+      linkLabel: 'Für die Beta anmelden',
     },
     pricing: {
-      title: 'Flexible Pläne für dich',
-      subtitle: 'Starte kostenlos und wachse mit deinen Reisebedürfnissen.',
+      title: 'Einfache Preise, wann immer du bereit bist',
+      subtitle: 'Starte kostenlos. Upgrade nur, wenn du wirklich mehr brauchst.',
       plans: {
         free: {
           name: 'Free',
           price: 'Kostenlos',
-          description: 'Perfekt für Gelegenheitsreisende. Manage eine aktive Reise zur Zeit ohne Kosten.',
-          cta: 'Kostenloses Konto'
+          description:
+            'Verwalte einen Flug und ein Event gleichzeitig — ohne Limit, wie viele Fahrten du insgesamt machst.',
+          cta: 'Kostenlos starten',
         },
         premium: {
           name: 'Premium',
-          price: '4,99€/Monat',
-          description: 'Für Vielflieger. Unbegrenztes Management, Gruppenchat und Prio-Support. 49€/Jahr.',
-          cta: 'Werde Premium'
-        }
+          price: '4,99 €/Monat',
+          description:
+            'Verwalte mehrere Flüge und Events gleichzeitig, dazu Gruppenchat, detaillierte Statistiken und Prioritäts-Support. 49 €/Jahr (17% sparen).',
+          cta: 'Zu Premium wechseln',
+        },
       },
       comparison: {
-        title: 'Plan-Vergleich',
+        title: 'Das ist enthalten',
         features: [
           {
             feature: 'Gleichzeitig aktive Flüge',
             free: '1',
-            premium: 'Unbegrenzt'
+            premium: 'Unbegrenzt',
           },
           {
             feature: 'Gleichzeitig aktive Events',
             free: '1',
-            premium: 'Unbegrenzt'
+            premium: 'Unbegrenzt',
           },
           {
             feature: 'Neue Events erstellen',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Chat mit Organisator',
             free: true,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Voller Gruppenchat',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Wiederkehrende Events',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Detaillierte Statistiken',
             free: 'Basis',
-            premium: 'Erweitert'
+            premium: 'Erweitert',
           },
           {
             feature: 'Prioritätssupport',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Premium-Badge',
             free: false,
-            premium: true
-          }
-        ]
-      }
+            premium: true,
+          },
+        ],
+      },
     },
     faq: {
-      title: 'Häufig gestellte Fragen',
-      subtitle: 'Wir beantworten deine Zweifel zu Cojauny',
+      title: "Gut informiert gemeinsam reisen",
+      subtitle:
+        "Was du teilst, wie du Mitreisende auswählst und wie du die Ankunft planst.",
       items: [
         {
-          question: 'Wie funktioniert das Matching?',
-          answer: 'Gib Flug und Datum ein. Wir gleichen das mit unserer globalen Datenbank ab und zeigen dir Reisende auf deinem Flug oder mit passenden Zeiten zum Teilen.'
+          "question": "Was ist Cojauny?",
+          "answer": "Eine App, um Mitreisende deines Flugs zu finden und etwa einen gemeinsamen Flughafentransfer zu organisieren. Die Teilnehmenden vereinbaren Transfer und Bezahlung. Cojauny ist kein Transportunternehmen."
         },
         {
-          question: 'Ist es sicher, mit Fremden zu reisen?',
-          answer: 'Sicherheit hat Priorität. Wir verifizieren Profile mit Ausweis und Foto. Das Bewertungssystem und der Vorab-Chat lassen dich deine Begleiter kennenlernen.'
+          "question": "Kann ich die App direkt nach der Anmeldung nutzen?",
+          "answer": "Die Anmeldung setzt dich auf die Liste für den Beta-Zugang. Wir informieren dich per E-Mail, sobald du Zugang erhältst. Sofortiger Zugang oder Mitreisende für einen bestimmten Flug sind nicht garantiert."
         },
         {
-          question: 'Kann ich meine Teilnahme stornieren?',
-          answer: 'Ja, du kannst ein Event in der App verlassen. Als Organisator bitte frühzeitig Bescheid geben. Häufige Stornierungen können deine Reputation beeinflussen.'
+          "question": "Wie hilft Cojauny, sicherer gemeinsam zu reisen?",
+          "answer": "Du kannst Profile und Bewertungen prüfen, vor der Zusage sprechen und Nutzer blockieren oder melden. Diese Funktionen helfen bei informierten Entscheidungen; sie garantieren weder die Identität anderer noch eine risikofreie Reise. Wenn etwas nicht stimmt, fahre nicht mit."
         },
         {
-          question: 'Was bietet der Premium-Plan?',
-          answer: 'Premium entfernt Limits für gleichzeitige Reisen, aktiviert den vollen Gruppenchat, bietet erweiterte Stats und Prio-Support. Ideal, wenn du oft fliegst.'
+          "question": "Wie werden meine Daten bei der Anmeldung genutzt?",
+          "answer": "Deine Angaben dienen der Verwaltung der Zugangsliste und der Benachrichtigung über den Beta-Zugang. Werbliche Neuigkeiten erfordern deine ausdrückliche Zustimmung, optionale Analysen deine Einwilligung. Die Datenschutzerklärung beschreibt Zwecke, Dienstleister und deine Rechte."
         },
         {
-          question: 'Wie wird der Transport bezahlt?',
-          answer: 'Cojauny wickelt keine Transportzahlungen ab. Nutzer einigen sich auf die Teilung (Bar, Apps, etc.). Die App hilft beim fairen Split-Rechnen.'
+          "question": "Garantiert Cojauny eine pünktliche Ankunft?",
+          "answer": "Die App hilft, Zeiten und Treffpunkte abzusprechen. Sie betreibt keinen Transport und kontrolliert weder Verkehr noch Flüge oder die Verfügbarkeit der Gruppe. Plane genügend Zeit ein, bestätige die Details und halte bei wichtigen Terminen eine Alternative bereit."
         },
         {
-          question: 'Welche Art von Events gibt es?',
-          answer: 'Vom geteilten Taxi zum Flughafen bis zum Abendessen am Ziel. Premium-Nutzer können jede Art von eigenem Event erstellen.'
+          "question": "Was sehen andere von mir?",
+          "answer": "Dein Profil kann Alias, Foto, selbst ergänzte Informationen, Bewertungen und Heimatflughafen zeigen. Telefonnummer und Dokumente gehören nicht zu den öffentlichen Feldern. Nutze einen Alias, wenn du deinen echten Namen nicht zeigen möchtest, und teile keine sensiblen Angaben im Profil oder Chat."
         },
         {
-          question: 'Welche Flughäfen werden unterstützt?',
-          answer: 'Wir sind an 120+ internationalen Flughäfen. Ist deiner nicht dabei, kannst du ihn anfragen und wir fügen ihn nach Bedarf hinzu.'
+          "question": "Wie finde ich Mitreisende?",
+          "answer": "Füge Flugnummer und Datum hinzu. Die Verfügbarkeit hängt davon ab, wer sich angemeldet hat. Prüfe, ob Ziel und Zeiten der Gruppe zu deinen Plänen passen."
         },
         {
-          question: 'Wie schützt ihr meine Daten?',
-          answer: 'Wir halten uns strikt an die DSGVO. Wir zeigen nur das Nötigste. Deine privaten Kontaktdaten werden nie automatisch geteilt.'
+          "question": "Kann ich vor dem Flug planen?",
+          "answer": "Ja. Füge deinen Flug frühzeitig hinzu und besprecht die Details. Sende Nachrichten mit Internetverbindung und vereinbart den Treffpunkt vor dem Boarding."
         },
         {
-          question: 'Ist es in meiner Sprache?',
-          answer: 'Ja, Cojauny unterstützt 78 Sprachen und erkennt deine automatisch. Wir erleichtern die Kommunikation in internationalen Gruppen.'
+          "question": "Was passiert, wenn sich meine Pläne ändern?",
+          "answer": "Informiere die Gruppe frühzeitig und ändere die Details oder verlasse das Event in der App. Prüfe separat die Stornierungsbedingungen des gebuchten Transports."
         },
         {
-          question: 'Wie viel kann ich sparen?',
-          answer: 'Hängt von Route und Gruppe ab, aber im Schnitt ca. 50-75% im Vergleich zum Einzeltaxi.'
+          "question": "Bucht Cojauny den Transfer oder zieht den Fahrpreis ein?",
+          "answer": "Cojauny hilft bei der Gruppenplanung und Kostenaufteilung, wickelt aber keine Transferzahlungen ab. Vereinbart vor der Reise, wie ihr den Transport bucht und bezahlt."
         },
         {
-          question: 'Gibt es Jahresrabatt?',
-          answer: 'Ja, der Jahresplan kostet 49€, das sind 17% Ersparnis gegenüber monatlich. Er zahlt sich nach sehr wenigen Reisen aus.'
+          "question": "Wie viel kann ich sparen?",
+          "answer": "Das hängt vom Endpreis und der Gruppengröße ab. Kostet das Taxi unverändert 40 €, zahlen zwei Personen je 20 € und vier je 10 €. Prüft Zuschläge, Gepäck, Kapazität und Umwege."
         },
         {
-          question: 'Was wenn mein Flug Verspätung hat?',
-          answer: 'Wir erhalten Echtzeit-Updates. Wir benachrichtigen die ganze Gruppe bei Änderungen, damit ihr umplanen oder stornieren könnt.'
+          "question": "Ist mein Flughafen dabei?",
+          "answer": "Sieh dir die Flughafenseiten an und gib deinen Flughafen bei der Anmeldung an. Eine Flughafenseite garantiert keine verfügbare Gruppe für deinen Flug."
         },
         {
-          question: 'Wozu dienen Bewertungen?',
-          answer: 'Sie schaffen Vertrauen. Nach der Reise bewertest du Pünktlichkeit und Freundlichkeit. Eine gute Reputation erleichtert es, künftig Begleiter zu finden.'
+          "question": "Wozu dient mein Einladungslink?",
+          "answer": "Nach der Anmeldung kannst du über deinen persönlichen Link andere Reisende einladen. Besuche und Anmeldungen helfen, deinen Zugang zu priorisieren. Wir informieren dich per E-Mail, sobald du teilnehmen kannst."
         }
-      ]
+      ,
+        {
+          question: 'Was unterscheidet Free und Premium?',
+          answer:
+            'Free erlaubt einen aktiven Flug und ein aktives Event gleichzeitig. Premium erweitert die Möglichkeiten für Vielreisende. Prüfe die verfügbaren Tarife und Bedingungen bei deinem Zugang; die Beta kann sich ändern.',
+        }
+      ],
     },
     forms: {
       beta: {
-        heading: 'Werde Teil der Reise-Revolution',
-        subheading: 'Früher Zugang für Early Adopters. Exklusive Raten und direkter Draht zum Team.',
-        title: 'Beta-Zugang anfordern',
+        heading: "Der erste Schritt zu einer besser geplanten Ankunft",
+        subheading:
+          "Melde dich für den Beta-Zugang an und entdecke eine Möglichkeit, mit mehr Vertrauen gemeinsam zu reisen. Wir informieren dich, sobald du die App testen kannst.",
+        title: 'Für die Beta anmelden',
         description:
-          '🌟 Prio-Zugang · 💰 Spezialpreis · 🏆 Gründer-Badge · 🚀 Direkter Support',
+          "Gib deinen Namen und deine E-Mail für die Verwaltung des Zugangs an. Reiseangaben sind optional; werbliche Neuigkeiten wählst du selbst.",
         success:
-          'Du bist dabei! Wir benachrichtigen dich per E-Mail, wenn dein Zugang bereit ist.',
-        error: 'Fehler bei der Registrierung. Bitte versuche es erneut.',
+          'Du stehst auf der Liste! Wir schreiben dir, sobald dein Zugang bereit ist.',
+        error: 'Auf unserer Seite ist etwas schiefgelaufen — versuch es gleich noch mal.',
         duplicateError:
-          'Du bist bereits auf der Liste. Wir melden uns bald.',
-        submit: 'Anfrage senden',
-        checkboxLabel: 'Ich akzeptiere Cojaunys {privacyLink}.',
+          'Sieht so aus, als wärst du schon auf der Liste. Wir melden uns bald.',
+        submit: 'Für die Beta anmelden',
+        checkboxLabel: 'Ich habe Cojaunys {privacyLink} gelesen und akzeptiere sie.',
         privacyLinkLabel: 'Datenschutzrichtlinie',
         referralNotice:
-          'ℹ️ Du erhältst einen Link zum Einladen. Wir zählen nur Besuche und Anmeldungen für deine Priorität, ohne Daten Dritter zu speichern.',
+          "Dein Link ordnet Einladungen zu und hilft bei der Priorisierung des Zugangs. Deine Daten werden gemäß der Datenschutzerklärung verarbeitet, die die Dienstleister nennt.",
         optionalLabel: '(optional)',
-        optionalHint: 'Felder mit "(optional)" sind nicht Pflicht.',
+        optionalHint: 'Alles mit "(optional)" kannst du einfach überspringen.',
         fields: {
           fullName: 'Vollständiger Name',
           email: 'E-Mail-Adresse',
-          country: 'Wohnsitzland',
-          homeAirport: 'Stadt oder Flughafen',
-          flightFrequency: 'Flugfrequenz',
-          useCase: 'Was interessiert dich an Cojauny?',
-          updatesOptIn: 'Produkt-Updates erhalten',
-          privacyAcceptance: 'Ich akzeptiere die Datenverarbeitung für die Beta.'
+          country: 'Land',
+          homeAirport: 'Heimatstadt oder -flughafen',
+          flightFrequency: 'Wie oft fliegst du?',
+          useCase: 'Wofür möchtest du Cojauny nutzen?',
+          updatesOptIn: 'Halte mich über Neuigkeiten auf dem Laufenden',
+          privacyAcceptance:
+            'Ich bin einverstanden, dass meine Daten für die Cojauny-Beta gespeichert werden.',
         },
         placeholders: {
-          homeAirport: 'Z.B. Berlin (BER), MUC',
-          useCase: 'Ersparnis, Networking, Nachhaltigkeit...'
+          homeAirport: 'z. B. Berlin (BER), München',
+          useCase: 'Erzähl uns kurz, wofür du es nutzen würdest',
         },
         countryOptions: [
           { value: '', label: 'Wähle dein Land' },
@@ -1656,500 +1775,537 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           { value: 'ar', label: 'Argentinien' },
           { value: 'co', label: 'Kolumbien' },
           { value: 'cl', label: 'Chile' },
-          { value: 'other', label: 'Anderes Land' }
+          { value: 'other', label: 'Anderes Land' },
         ],
         flightFrequencyOptions: [
-          { value: 'once', label: '1x im Jahr', description: 'Urlaub oder gelegentlich' },
+          {
+            value: 'once',
+            label: '1x im Jahr',
+            description: 'Urlaub oder ab und zu mal',
+          },
           {
             value: 'two_to_five',
             label: '2–5x im Jahr',
-            description: 'Vielflieger oder regelmäßiger Urlaub'
+            description: 'Du fliegst öfter mal',
           },
           {
             value: 'six_to_ten',
             label: '6–10x im Jahr',
-            description: 'Profis oder Pendler'
+            description: 'Der Flughafen ist dir schon vertraut',
           },
           {
             value: 'more_than_ten',
             label: '10+x im Jahr',
-            description: 'Crews und Heavy User'
-          }
-        ]
+            description: 'Du lebst quasi aus dem Koffer',
+          },
+        ],
       },
       feedback: {
-        heading: 'Deine Meinung zählt',
-        subheading: 'Ideen, Vorschläge? Wir wollen von dir hören, um Cojauny zu verbessern.',
-        title: 'Sende uns eine Nachricht',
+        heading: 'Hilf uns, deine nächste Reise zu verbessern',
+        subheading:
+          'Teile eine Idee, eine Frage oder einen Vorschlag zur Zusammenarbeit.',
+        title: 'Schreib uns',
         description:
-          'Hast du einen Geschäftsvorschlag oder Feedback? Schreib uns.',
-        success: 'Nachricht erhalten. Danke für deine Hilfe.',
-        error: "Nachricht muss mindestens 10 Zeichen lang sein.",
-        submit: 'Senden',
+          'Was würde deinen Transfer einfacher machen? Schreib uns hier oder an feedback@cojauny.com.',
+        success: 'Danke, ist angekommen! Wir melden uns, falls wir noch etwas brauchen.',
+        error: 'Bitte überprüfe deine Nachricht und versuch es erneut.',
+        submit: 'Nachricht senden',
         optionalLabel: '(optional)',
-        optionalHint: 'Felder sind Pflicht, außer anders angegeben.',
+        optionalHint: 'Alle Felder sind Pflicht, außer bei "(optional)".',
         fields: {
           fullName: 'Name',
           email: 'E-Mail',
-          message: 'Deine Nachricht',
+          message: 'Was möchtest du uns sagen?',
           useCase: 'Art der Anfrage',
-          selectPlaceholder: 'Wähle eine Option'
+          selectPlaceholder: 'Wähle eine Option',
         },
         caseOptions: [
           { value: 'feedback', label: 'Produkt-Feedback' },
           { value: 'idea', label: 'Neue Idee' },
-          { value: 'business_proposal', label: 'Geschäftsvorschlag' }
-        ]
-      }
+          { value: 'business_proposal', label: 'Geschäftsvorschlag' },
+        ],
+      },
     },
     referralPanel: {
-      title: 'Rücke in der Liste nach oben',
-      subtitle: 'Teile Cojauny und erhalte bevorzugten Zugang.',
+      title: 'Wir schreiben dir, sobald die Beta startet',
+      subtitle:
+        'Teile in der Zwischenzeit deinen Link und rutsche in der Liste nach vorne.',
       yourLink: 'Dein Einladungslink',
       copyButton: 'Link kopieren',
-      copiedButton: 'Kopiert',
+      copiedButton: 'Kopiert!',
       stats: {
         visits: 'Besuche',
-        signups: 'Anmeldungen'
+        signups: 'Anmeldungen',
       },
       instructions: {
-        title: 'Wie es funktioniert',
-        step1: 'Teile deinen Link.',
-        step2: 'Wir zählen anonyme Besuche.',
-        step3: 'Wir geben Punkte bei Anmeldung.'
+        title: "So funktioniert's",
+        step1: 'Teile deinen Link mit Freunden, Kollegen oder in sozialen Netzwerken.',
+        step2: 'Jeder Besuch über deinen Link zählt, anonym.',
+        step3: 'Jede Anmeldung bringt dich in der Warteliste weiter nach vorne.',
       },
       privacy:
-        '100% anonymes System. Wir speichern keine Daten deiner Eingeladenen.'
+        'Wir zählen nur Besuche und Anmeldungen — von Leuten, die auf deinen Link klicken, erfassen wir keine persönlichen Daten.',
+      privacyLabel: 'Gut zu wissen:',
     },
     cookie: {
       message:
-        'Wir nutzen Cookies für dein Erlebnis. Du entscheidest, welche du akzeptierst.',
+        'Wir nutzen ein paar essenzielle Cookies, damit die Seite läuft, und optionale Analyse-Cookies, um sie zu verbessern. Deine Wahl bleibt 12 Monate gespeichert.',
       acceptAll: 'Alle akzeptieren',
-      reject: 'Nur notwendige',
-      moreInfo: 'Mehr Info'
+      reject: 'Nur essenzielle',
+      customize: 'Anpassen',
+      savePreferences: 'Einstellungen speichern',
+      essentialLabel: 'Essenziell',
+      essentialDescription:
+        'Nötig für Grundlegendes wie Sicherheit und deine Sprachwahl.',
+      analyticsLabel: 'Analyse',
+      analyticsDescription:
+        'Hilft uns zu verstehen, was funktioniert, und die Beta zu verbessern.',
+      alwaysOn: 'Immer aktiv',
+      moreInfo: 'Mehr erfahren',
     },
     footer: {
-      description: 'Cojauny verbindet Reisende zum Teilen von Transport, Kosten und Emissionen. Deine smarte Reise-Community.',
+      description:
+        "Teile den Flughafentransfer mit mehr Vertrauen: Du wählst deine Mitreisenden, deine öffentlichen Angaben und den Plan für die Ankunft.",
       rights: 'Alle Rechte vorbehalten.',
       appStoreSoon: 'App Store (bald)',
       playStoreSoon: 'Google Play (bald)',
-      privacy: 'Datenschutz',
-      cookies: 'Cookies',
-      terms: 'AGB',
-      acceptableUse: 'Nutzung',
-      faq: 'FAQ',
+      privacy: 'Datenschutzrichtlinie',
+      cookies: 'Cookie-Richtlinie',
+      terms: 'Nutzungsbedingungen',
+      accountDeletion: 'Konto löschen',
+      acceptableUse: 'Zulässige Nutzung',
+      faq: 'Häufige Fragen',
       subprocessors: 'Subprozessoren',
       contact: 'Kontakt',
       blog: 'Blog',
-      languageLabel: 'Sprache'
-    }
+      languageLabel: 'Sprache',
+      madeInEurope: 'Made in Europe.',
+    },
   },
   fr: {
+    trustDetails: {
+      "title": "La confidentialité fait aussi partie du voyage",
+      "description": "L’inscription rapide demande votre email ; le formulaire complet demande aussi votre nom. Les détails du voyage et les actualités commerciales sont facultatifs. Les analyses facultatives nécessitent votre consentement, modifiable en bas de page. Consultez les usages des données, les prestataires concernés et la procédure de suppression."
+    },
     skipLink: 'Aller au contenu principal',
     header: {
       home: 'Accueil',
-      features: 'Fonctionnalités',
+      features: "Confiance",
       demo: 'App',
       pricing: 'Tarifs',
       beta: 'Accès Bêta',
+      contact: 'Contact',
       blog: 'Blog',
       benefits: 'Avantages',
-      impact: 'Impact',
+      impact: 'Économies',
       workflow: 'Fonctionnement',
       faq: 'FAQ',
-      feedback: 'Feedback'
+      feedback: 'Feedback',
     },
     seo: {
-      title: 'Cojauny : Partagez votre trajet aéroport et économisez jusqu\'à 75%',
+      title: "Cojauny | Confiance et confidentialité pour votre transfert",
       description:
-        'Connectez-vous avec les passagers de votre vol pour partager taxis, navettes ou VTC. Matching automatique, profils vérifiés et économies réelles. Disponible dans 120+ aéroports.',
+        "Organisez votre transfert avec les voyageurs de votre vol. Choisissez en connaissance de cause, préservez votre vie privée et partagez les frais. Rejoignez la bêta.",
       keywords: [
-        'partage trajet aéroport',
-        'covoiturage aéroport',
-        'partager frais taxi',
-        'transport aéroport économique',
-        'alternative navette aéroport',
-        'application partage trajet',
-        'covoiturage avion',
+        'partager transport aéroport',
         'transfert aéroport partagé',
-        'voyage durable'
+        'voyageurs même vol',
+        'partager frais transfert aéroport',
       ],
-      ogTitle: 'Cojauny : Votre transfert aéroport à moitié prix',
+      ogTitle: "Votre arrivée, avec confiance et un plan.",
       ogDescription:
-        'Trouvez des co-voyageurs vérifiés sur votre vol. Chat sécurisé, partage de frais automatique et économies mesurables.'
+        "Vous décidez avec qui voyager et quoi partager. Préparez le transfert avec une marge de temps et répartissez les frais. Inscrivez-vous à la bêta Cojauny.",
     },
     hero: {
-      eyebrow: 'Vous voyagez bientôt ? Voyagez plus intelligemment.',
-      title: 'Partagez le trajet avec les passagers de votre vol',
+      eyebrow: "Confiance, confidentialité et arrivée organisée · Bêta",
+      title: "Voyagez avec plus de confiance. Arrivez avec un plan.",
       subtitle:
-        'Cojauny vous connecte automatiquement avec des voyageurs du même vol pour partager taxi, van ou VTC. Économisez jusqu\'à 75%, réduisez votre empreinte carbone et voyagez en sécurité avec des profils vérifiés.',
-      primaryCta: 'Essayer gratuitement',
-      secondaryCta: 'Comment ça marche',
-      imageAlt: 'Interface Cojauny montrant le matching de vol et les économies'
+        "Partagez votre transfert à l’aéroport avec les voyageurs de votre vol : consultez les profils, choisissez vos compagnons et préparez votre arrivée à l’avance. Vous gardez le contrôle de ce que vous partagez. Répartir les frais peut aussi vous faire économiser.",
+      primaryCta: 'M’inscrire à la bêta',
+      secondaryCta: 'Comment fonctionne Cojauny',
+      imageAlt: 'Aperçu de la recherche de compagnons de vol dans Cojauny',
+      trustSignals: [
+        "Vous choisissez vos compagnons",
+        "Votre vie privée compte",
+        "Horaires et rendez-vous convenus"
+      ],
     },
+    heroVariants: {
+      savings: {
+        "title": "Choisissez en confiance. Partagez plus sereinement.",
+        "subtitle": "Consultez les profils et les avis, puis convenez des détails avant le transfert. Prévoyez une marge à l’arrivée, gardez le contrôle de vos informations et partagez aussi les frais."
+      },
+    },
+    heroQuickSignup: {
+      ariaLabel: 'M’inscrire sur la liste d’accès à la bêta Cojauny',
+      label: "Votre prochaine arrivée commence par un plan. Rejoignez la bêta.",
+      emailPlaceholder: 'vous@email.fr',
+      submit: 'M’inscrire à la bêta',
+      submitting: 'Envoi…',
+      privacyNote:
+        'En vous inscrivant, vous acceptez nos conditions et notre politique de confidentialité. Nous vous informerons par email de votre accès.',
+      success:
+        'Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera disponible.',
+    },
+    airportsHubTitle: 'Aéroports populaires',
+    airportsHubAll: 'Voir tous les aéroports',
+    betaReferralBanner:
+      'Invitez d’autres voyageurs avec votre lien personnel pour les aider à trouver des compagnons de vol.',
     features: {
-      title: 'Tout pour un voyage optimisé',
+      title: "Des outils pour partager avec plus de confiance",
       subtitle:
-        'Fini l\'incertitude. Cojauny allie technologie de vol, sécurité et communauté pour un transfert sans accroc.',
+        "Vie privée, décisions éclairées et contrôle de vos interactions, dans une expérience conçue pour organiser votre voyage.",
       items: [
         {
-          title: 'Matching Intelligent',
-          description:
-            'Nous identifions qui partage votre vol ou votre route et suggérons le groupe idéal pour diviser les frais et aligner les horaires.',
-          iconName: 'bolt'
+          "title": "Un profil que vous choisissez",
+          "description": "Utilisez un pseudo et choisissez votre photo et vos informations publiques. Le téléphone et les documents ne font pas partie des champs du profil public.",
+          "iconName": "lock"
         },
         {
-          title: 'Événements avec Places',
-          description:
-            'Créez ou rejoignez des transferts, repas ou activités. Gérez la capacité, les lieux de rendez-vous et les participants en temps réel.',
-          iconName: 'users'
+          "title": "Une vérification au sens précis",
+          "description": "Consultez les informations et le niveau de vérification affiché. La confirmation de l’email vérifie l’accès à une boîte mail, pas l’identité d’une personne.",
+          "iconName": "shield"
         },
         {
-          title: 'Chat Sécurisé 48h',
-          description:
-            'Communiquez via un canal chiffré qui s\'active avant le vol et disparaît après 48h. Confidentialité totale, sans échange de numéros.',
-          iconName: 'chat'
+          "title": "Le contrôle de vos interactions",
+          "description": "Bloquez un utilisateur ou signalez une interaction dans l’app. Si vous êtes mal à l’aise, vous pouvez choisir de ne pas partager le trajet.",
+          "iconName": "flag"
         },
         {
-          title: 'Confiance Vérifiée',
-          description:
-            'Sachez avec qui vous voyagez. Tous les profils disposent d\'une vérification d\'identité, de photos et d\'un système de notation.',
-          iconName: 'shield'
+          "title": "Des expériences pour éclairer votre choix",
+          "description": "Utilisez les avis disponibles comme un repère supplémentaire, avec le profil et les échanges avant d’accepter.",
+          "iconName": "users"
         },
         {
-          title: 'Support Linguistique Mondial',
-          description:
-            'L\'application s\'adapte à 78 langues, traduction automatique incluse. Coordonnez-vous sans barrière linguistique.',
-          iconName: 'globe'
+          "title": "Coordonner sans publier votre téléphone",
+          "description": "Discutez de la destination, des horaires et du rendez-vous dans le chat. Partagez les détails du voyage et gardez les informations sensibles pour vous.",
+          "iconName": "chat"
         },
         {
-          title: 'Alertes Voyage',
-          description:
-            'Recevez des notifications prioritaires pour les changements de vol, rappels de rendez-vous et l\'arrivée du chauffeur.',
-          iconName: 'sparkles'
+          "title": "Un vol en commun",
+          "description": "Ajoutez le numéro et la date du vol, puis vérifiez que la destination et les horaires des voyageurs correspondent aux vôtres.",
+          "iconName": "bolt"
         },
         {
-          title: 'Tableau de Bord Impact',
-          description:
-            'Visualisez vos économies cumulées et le CO₂ évité pour chaque trajet. Des données réelles à partager avec votre communauté.',
-          iconName: 'bolt'
+          "title": "Un rendez-vous et un départ clairs",
+          "description": "Choisissez un lieu facile à identifier. Convenez du départ, du temps d’attente et de la marche à suivre en cas de retard.",
+          "iconName": "pin"
         },
         {
-          title: 'Trajets Récurrents',
-          description:
-            'Vous faites souvent la même route ? Configurez des alertes auto et trouvez des compagnons pour vos déplacements réguliers.',
-          iconName: 'users'
+          "title": "Profitez des conseils locaux",
+          "description": "Le badge local identifie les voyageurs qui rentrent chez eux et peuvent partager des conseils.",
+          "iconName": "globe"
+        },
+        {
+          "title": "Des frais clairs avant le départ",
+          "description": "Consultez la répartition estimée et convenez de la réservation et du paiement. Cojauny ne traite pas ce paiement.",
+          "iconName": "sparkles"
         }
-      ]
+      ],
     },
     value: {
-      title: 'Pourquoi choisir Cojauny',
-      subtitle:
-        'Nous résolvons le problème des transferts individuels coûteux et de la coordination chaotique. Une expérience de voyage partagée, sûre et efficace.',
-      items: [
+      "eyebrow": "La confiance avant tout",
+      "title": "Plus de contrôle sur votre voyage, vos données et vos décisions.",
+      "subtitle": "Connaître le plan avant de partir aide à partager plus sereinement. Les économies sont un avantage supplémentaire.",
+      "items": [
         {
-          title: '💸 Économies Réelles',
-          description:
-            'Accédez à des transferts premium ou taxis directs pour une fraction du prix. L\'économie du partage, maintenant à l\'aéroport.'
+          "title": "Choisir en connaissance de cause",
+          "description": "Consultez les profils et les avis, échangez avant d’accepter et choisissez vos compagnons. Vous pouvez bloquer ou signaler une interaction qui vous met mal à l’aise."
         },
         {
-          title: '🌱 Durabilité Concrète',
-          description:
-            'Moins de voitures signifie moins d\'émissions. Nous suivons votre impact positif à chaque trajet partagé.'
+          "title": "Partager seulement le nécessaire",
+          "description": "Utilisez un pseudo et le chat de l’app sans publier votre téléphone. Choisissez les informations de votre profil et gardez vos données sensibles pour vous."
         },
         {
-          title: '🤝 Networking en Vol',
-          description:
-            'Connectez-vous avec des professionnels et des personnes partageant vos intérêts en route vers votre destination.'
+          "title": "Prévoir une marge à l’arrivée",
+          "description": "Convenez de la destination, du départ et du rendez-vous. Prévoyez bagages, circulation et retards, ainsi qu’une solution de remplacement."
         },
         {
-          title: '⏱️ Coordination Sans Stress',
-          description:
-            'Agenda intégré et alertes auto. Tout le groupe sait quand et où, sans des centaines de messages.'
-        },
-        {
-          title: '🛡️ Sécurité Avant Tout',
-          description:
-            'Système robuste de réputation et vérification. Voyagez l\'esprit tranquille, la sécurité est notre priorité.'
-        },
-        {
-          title: '📱 Tout au Même Endroit',
-          description:
-            'Vol, chat, paiements et détails du transfert centralisés dans une app. Votre voyage, organisé de A à Z.'
+          "title": "Économiser aussi",
+          "description": "Répartissez les frais d’un transfert adapté à vos horaires et à vos préférences. L’économie dépend du tarif, du trajet et du groupe."
         }
       ]
     },
     savings: {
-      title: 'L\'impact de vos voyages avec Cojauny',
-      caption: 'Ensemble, nous atteignons des objectifs ambitieux. Voyez ce que nous construisons.',
+      title: "Un plan qui vous convient. Des frais à partager.",
+      caption:
+        'Exemple illustratif : un taxi à 40 €, pour un tarif et un trajet identiques, partagé à parts égales. Il ne s’agit ni de prix réels ni d’économies garanties. Vérifiez suppléments, bagages et capacité du véhicule.',
       metrics: [
         {
-          value: '50 000+',
-          label: 'Passagers Connectés',
-          description: 'Notre objectif annuel pour un réseau de transport mondial et efficace.'
+          value: '40 €',
+          label: 'En solo',
+          description: 'Une personne paie la totalité du trajet dans cet exemple.',
         },
         {
-          value: '50-75%',
-          label: 'Économie Moyenne',
-          description: 'Ce que vous pouvez économiser par transfert en partageant taxi ou VTC.'
+          value: '20 €',
+          label: 'À deux',
+          description: 'Chacun paie la moitié : 20 € de moins qu’en solo.',
         },
         {
-          value: '1 000+ t',
-          label: 'CO₂ Évité',
-          description: 'Tonnes d\'émissions que nous visons à économiser la première année.'
+          value: '10 €',
+          label: 'À quatre',
+          description: 'Chacun paie un quart : 75 % de moins dans cet exemple.',
         },
         {
-          value: '120+',
-          label: 'Aéroports',
-          description: 'Présence dans les grands hubs en Europe et Amérique dès le premier jour.'
-        }
-      ]
+          value: 'Votre choix',
+          label: 'Avec qui voyager',
+          description: 'Convenez du trajet et du partage des frais avant de confirmer.',
+        },
+      ],
     },
     workflow: {
-      title: 'Votre trajet partagé en 5 étapes',
-      intro: 'Simple, rapide et sûr. Voici comment fonctionne Cojauny.',
-      steps: [
+      "title": "D’abord la confiance. Puis un plan partagé.",
+      "intro": "Du choix des compagnons à l’heure de départ : convenez des détails essentiels avant le transfert. La disponibilité dépend des voyageurs de votre vol.",
+      "steps": [
         {
-          title: '1. Profil Vérifié',
-          description: 'Créez votre compte et vérifiez votre identité pour accéder à la communauté.'
+          "title": "1. Préparez votre profil",
+          "description": "Confirmez votre email et choisissez un pseudo et les informations que vous souhaitez afficher."
         },
         {
-          title: '2. Ajouter un Vol',
-          description: 'Entrez votre numéro de vol. Nous récupérons les horaires et trouvons des compagnons compatibles.'
+          "title": "2. Trouvez les voyageurs de votre vol",
+          "description": "Ajoutez le numéro et la date. Vérifiez les destinations et les horaires avant de prendre contact."
         },
         {
-          title: '3. Rejoindre ou Créer',
-          description: 'Parcourez les événements ou proposez-en un nouveau avec heure et lieu de rendez-vous.'
+          "title": "3. Choisissez vos compagnons",
+          "description": "Consultez les profils et les avis, puis échangez avec les voyageurs. Vous décidez si le plan vous convient."
         },
         {
-          title: '4. Coordonner',
-          description: 'Utilisez le chat sécurisé pour les détails. Il se synchronise à l\'atterrissage.'
+          "title": "4. Prévoyez une marge à l’arrivée",
+          "description": "Convenez du rendez-vous, du départ, des bagages, de la destination et des frais. Préparez une alternative si le vol change."
         },
         {
-          title: '5. Rouler & Économiser',
-          description: 'Partagez le trajet, divisez les frais et enregistrez votre impact positif.'
+          "title": "5. Voyagez et partagez votre expérience",
+          "description": "Vérifiez les détails avant le départ et laissez un avis après le trajet."
         }
       ]
     },
     mockups: {
-      heading: 'Découvrez l\'expérience Cojauny',
+      heading: "Des décisions claires, du profil au rendez-vous",
       description:
-        'Une interface conçue pour la rapidité et la clarté. Gérez vos transferts sans complications.',
+        "Découvrez comment consulter les profils et convenir du transfert avant de le partager. Ces écrans illustrent l’expérience prévue pour la bêta.",
       screens: [
         {
           id: 'flight-search',
-          badge: 'Recherche',
-          title: 'Trouvez votre vol',
+          badge: 'Votre vol',
+          title: 'Commencez par votre vol',
           description:
-            'Entrez simplement votre numéro de vol. Le système fait le reste pour trouver des correspondances.',
-          image: '/images/mockups/fr/mockup-flight-search.svg'
-        },
-        {
-          id: 'events-list',
-          badge: 'Événements',
-          title: 'Options Disponibles',
-          description:
-            'Voyez les transferts, dîners ou rencontres pour votre vol. Places et statut en temps réel.',
-          image: '/images/mockups/fr/mockup-events-list.svg'
-        },
-        {
-          id: 'event-detail',
-          badge: 'Détail',
-          title: 'Informations Claires',
-          description:
-            'Qui organise, qui vient, coûts et lieu. Tout est clair avant de rejoindre.',
-          image: '/images/mockups/fr/mockup-event-detail.svg'
-        },
-        {
-          id: 'chat',
-          badge: 'Chat',
-          title: 'Communication Fluide',
-          description:
-            'Chattez avec l\'organisateur ou le groupe. Partagez localisation et dépenses sans quitter l\'app.',
-          image: '/images/mockups/fr/mockup-chat.svg'
+            'Ajoutez numéro et date pour trouver des voyageurs avec qui partager le transfert.',
+          image: '/images/mockups/fr/mockup-flight-search.svg',
         },
         {
           id: 'profile',
           badge: 'Profil',
-          title: 'Communauté Sûre',
+          title: 'Consultez le profil avant de choisir',
+          description: 'Vérifiez les informations publiques et les avis disponibles.',
+          image: '/images/mockups/fr/mockup-profile.svg',
+        },
+        {
+          id: 'event-detail',
+          badge: 'Transfert',
+          title: 'Les détails au même endroit',
+          description: 'Consultez participants, lieu de rencontre et coût estimé.',
+          image: '/images/mockups/fr/mockup-event-detail.svg',
+        },
+        {
+          id: 'chat',
+          badge: 'Chat',
+          title: 'Échangez avant l’arrivée',
+          description: 'Organisez-vous sans publier votre numéro de téléphone.',
+          image: '/images/mockups/fr/mockup-chat.svg',
+        },
+        {
+          id: 'events-list',
+          badge: 'Plans',
+          title: 'Choisissez le plan qui vous convient',
           description:
-            'Connaissez vos compagnons de voyage. Réputation et vérification visibles pour tous.',
-          image: '/images/mockups/fr/mockup-profile.svg'
+            'Comparez les événements disponibles pour votre vol avant de rejoindre le groupe.',
+          image: '/images/mockups/fr/mockup-events-list.svg',
         },
         {
           id: 'impact',
-          badge: 'Impact',
-          title: 'Votre Empreinte Positive',
-          description:
-            'Suivez vos statistiques d\'économies et de durabilité. Votre contribution compte.',
-          image: '/images/mockups/fr/mockup-impact.svg'
-        }
-      ]
+          badge: 'Économies',
+          title: 'Consultez vos économies',
+          description: 'Retrouvez les économies enregistrées sur vos trajets partagés.',
+          image: '/images/mockups/fr/mockup-impact.svg',
+        },
+      ],
     },
     ctaStrip: {
-      heading: 'Devenez un pionnier du voyage intelligent',
-      body: 'Obtenez un accès bêta privé. Profitez de tarifs de lancement et façonnez l\'avenir de Cojauny. Places limitées.',
+      heading: "Préparez votre arrivée avec plus de confiance",
+      body: "Choisissez vos compagnons en connaissance de cause, contrôlez ce que vous partagez et anticipez le transfert. Inscrivez-vous à la bêta : nous vous informerons dès que votre accès sera disponible.",
       link: '#beta',
-      linkLabel: 'Demander l\'accès Bêta'
+      linkLabel: 'M’inscrire à la bêta',
     },
     pricing: {
-      title: 'Des plans flexibles pour vous',
-      subtitle: 'Commencez gratuitement et évoluez selon vos besoins de voyage.',
+      title: 'Des tarifs simples, quand vous serez prêt',
+      subtitle:
+        'Commencez gratuitement. Passez à Premium seulement si vous en avez vraiment besoin.',
       plans: {
         free: {
           name: 'Free',
           price: 'Gratuit',
-          description: 'Parfait pour les voyageurs occasionnels. Gérez un voyage actif à la fois sans frais.',
-          cta: 'Compte Gratuit'
+          description:
+            'Gérez un vol et un événement à la fois, sans limite sur le nombre total de trajets.',
+          cta: 'Commencer gratuitement',
         },
         premium: {
           name: 'Premium',
-          price: '4,99€/mois',
-          description: 'Pour les grands voyageurs. Gestion illimitée, chat de groupe et support prioritaire. 49€/an.',
-          cta: 'Passer Premium'
-        }
+          price: '4,99 €/mois',
+          description:
+            "Gérez plusieurs vols et événements en même temps, avec chat de groupe, statistiques détaillées et support prioritaire. 49 €/an (17% d'économie).",
+          cta: 'Passer à Premium',
+        },
       },
       comparison: {
-        title: 'Comparatif des plans',
+        title: 'Ce qui est inclus',
         features: [
           {
             feature: 'Vols actifs simultanés',
             free: '1',
-            premium: 'Illimités'
+            premium: 'Illimités',
           },
           {
             feature: 'Événements actifs simultanés',
             free: '1',
-            premium: 'Illimités'
+            premium: 'Illimités',
           },
           {
             feature: 'Créer de nouveaux événements',
             free: false,
-            premium: true
+            premium: true,
           },
           {
-            feature: 'Chat avec l\'organisateur',
+            feature: "Chat avec l'organisateur",
             free: true,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Chat de groupe complet',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Événements récurrents',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Statistiques détaillées',
             free: 'Basique',
-            premium: 'Avancé'
+            premium: 'Avancé',
           },
           {
             feature: 'Support prioritaire',
             free: false,
-            premium: true
+            premium: true,
           },
           {
             feature: 'Badge Premium',
             free: false,
-            premium: true
-          }
-        ]
-      }
+            premium: true,
+          },
+        ],
+      },
     },
     faq: {
-      title: 'Questions Fréquentes',
-      subtitle: 'Nous répondons à vos doutes sur Cojauny',
+      title: "Partager en étant bien informé",
+      subtitle:
+        "Ce que vous partagez, comment choisir vos compagnons et comment préparer votre arrivée.",
       items: [
         {
-          question: 'Comment fonctionne le matching ?',
-          answer: 'Entrez vol et date. Nous croisons cela avec notre base mondiale et vous montrons les voyageurs sur votre vol ou avec des horaires compatibles pour partager.'
+          "question": "Qu’est-ce que Cojauny ?",
+          "answer": "Une app pour rencontrer des voyageurs de votre vol et organiser des plans comme un transport partagé à l’aéroport. Les participants conviennent du transfert et du paiement. Cojauny n’est pas un transporteur."
         },
         {
-          question: 'Est-ce sûr de voyager avec des inconnus ?',
-          answer: 'La sécurité est prioritaire. Nous vérifions les profils avec pièce d\'identité et photo. Le système de notation et le chat préalable vous permettent de connaître vos compagnons.'
+          "question": "Puis-je utiliser l’app dès mon inscription ?",
+          "answer": "L’inscription vous ajoute à la liste d’accès à la bêta. Nous vous écrirons lorsque votre accès sera disponible. Elle ne garantit ni accès immédiat ni compagnons pour un vol donné."
         },
         {
-          question: 'Puis-je annuler ma participation ?',
-          answer: 'Oui, vous pouvez quitter un événement dans l\'app. En tant qu\'organisateur, prévenez tôt. Les annulations fréquentes peuvent affecter votre réputation.'
+          "question": "Comment Cojauny aide-t-elle à partager plus sereinement ?",
+          "answer": "Vous pouvez consulter les profils et les avis, échanger avant d’accepter, bloquer ou signaler. Ces outils aident à décider en connaissance de cause ; ils ne garantissent pas l’identité d’une personne ni un voyage sans risque. Si quelque chose vous met mal à l’aise, ne poursuivez pas."
         },
         {
-          question: 'Que propose le plan Premium ?',
-          answer: 'Premium supprime les limites de voyages simultanés, active le chat de groupe complet, offre des stats avancées et un support prioritaire. Idéal si vous volez souvent.'
+          "question": "Comment mes données sont-elles utilisées à l’inscription ?",
+          "answer": "Vos informations servent à gérer la liste d’accès et à vous informer de votre entrée dans la bêta. Les actualités commerciales nécessitent votre accord et les analyses facultatives votre consentement. La politique de confidentialité explique les finalités, les prestataires et vos droits."
         },
         {
-          question: 'Comment payer le transport ?',
-          answer: 'Cojauny ne gère pas le paiement du transport. Les utilisateurs s\'arrangent pour le partage (espèces, apps, etc.). L\'app aide au calcul équitable.'
+          "question": "Cojauny garantit-elle une arrivée à l’heure ?",
+          "answer": "L’app aide à convenir des horaires et du rendez-vous. Elle n’opère pas le transport et ne contrôle ni circulation, ni vols, ni disponibilité du groupe. Prévoyez une marge, confirmez les détails et gardez une alternative si l’horaire est essentiel."
         },
         {
-          question: 'Quels types d\'événements existent ?',
-          answer: 'Du taxi partagé vers l\'aéroport au dîner à destination. Les utilisateurs Premium peuvent créer tout type d\'événement personnalisé.'
+          "question": "Que voient les autres voyageurs ?",
+          "answer": "Votre profil peut afficher votre pseudo, photo, informations ajoutées, avis et aéroport habituel. Le téléphone et les documents ne font pas partie de ses champs publics. Utilisez un pseudo pour ne pas afficher votre nom réel et évitez les données sensibles dans le profil ou le chat."
         },
         {
-          question: 'Quels aéroports sont supportés ?',
-          answer: 'Nous sommes dans 120+ aéroports internationaux. Si le vôtre manque, demandez-le et nous l\'ajouterons selon la demande.'
+          "question": "Comment trouver des compagnons ?",
+          "answer": "Ajoutez le numéro et la date de votre vol. La disponibilité dépend des voyageurs inscrits. Vérifiez que la destination et les horaires du groupe vous conviennent."
         },
         {
-          question: 'Comment protégez-vous mes données ?',
-          answer: 'Nous respectons strictement le RGPD. Nous n\'affichons que le nécessaire. Vos coordonnées privées ne sont jamais partagées automatiquement.'
+          "question": "Puis-je m’organiser avant le vol ?",
+          "answer": "Oui. Ajoutez le vol et convenez des détails à l’avance. Envoyez les messages lorsque vous êtes connecté et fixez le lieu de rencontre avant l’embarquement."
         },
         {
-          question: 'Est-ce dans ma langue ?',
-          answer: 'Oui, Cojauny supporte 78 langues et détecte la vôtre automatiquement. Nous facilitons la communication dans les groupes internationaux.'
+          "question": "Et si mes plans changent ?",
+          "answer": "Prévenez le groupe au plus tôt, modifiez les détails ou quittez l’événement dans l’app. Vérifiez séparément les conditions d’annulation du transport réservé."
         },
         {
-          question: 'Combien puis-je économiser ?',
-          answer: 'Cela dépend du trajet et du groupe, mais en moyenne environ 50-75% par rapport à un taxi individuel.'
+          "question": "Cojauny réserve-t-il le transport ou encaisse-t-il le paiement ?",
+          "answer": "Cojauny aide à organiser le groupe et à répartir les frais. L’app ne traite pas les paiements du transfert. Convenez de la réservation et du règlement avant le voyage."
         },
         {
-          question: 'Y a-t-il une réduction annuelle ?',
-          answer: 'Oui, le plan annuel coûte 49€, soit 17% d\'économie par rapport au mensuel. Il est rentabilisé après très peu de voyages.'
+          "question": "Combien puis-je économiser ?",
+          "answer": "Cela dépend du prix final et du groupe. Si un taxi coûte toujours 40 €, deux personnes paient 20 € chacune et quatre paient 10 €. Vérifiez suppléments, bagages, capacité et détours."
         },
         {
-          question: 'Et si mon vol a du retard ?',
-          answer: 'Nous recevons des mises à jour en temps réel. Nous notifions tout le groupe en cas de changement pour que vous puissiez vous réorganiser ou annuler.'
+          "question": "Mon aéroport est-il disponible ?",
+          "answer": "Consultez les pages aéroports et indiquez le vôtre à l’inscription. Une page aéroport ne garantit pas un groupe disponible pour votre vol."
         },
         {
-          question: 'À quoi servent les évaluations ?',
-          answer: 'Elles créent la confiance. Après le voyage, vous notez ponctualité et amabilité. Une bonne réputation facilite la recherche de futurs compagnons.'
+          "question": "À quoi sert mon lien d’invitation ?",
+          "answer": "Après l’inscription, votre lien personnel permet d’inviter d’autres voyageurs. Leurs visites et inscriptions contribuent à prioriser votre accès. Nous vous écrirons lorsque vous pourrez participer."
         }
-      ]
+      ,
+        {
+          question: 'Quelle différence entre Free et Premium ?',
+          answer:
+            'Free permet un vol et un événement actifs à la fois. Premium élargit les possibilités pour les voyageurs fréquents. Consultez les offres et conditions lors de votre accès ; la bêta peut évoluer.',
+        }
+      ],
     },
     forms: {
       beta: {
-        heading: 'Rejoignez la révolution du voyage',
-        subheading: 'Accès anticipé pour les Early Adopters. Tarifs exclusifs et lien direct avec l\'équipe.',
-        title: 'Demander l\'accès Bêta',
+        heading: "Le premier pas vers une arrivée mieux organisée",
+        subheading:
+          "Rejoignez la liste d’accès à la bêta et découvrez une façon de partager avec plus de confiance. Nous vous préviendrons quand vous pourrez l’essayer.",
+        title: 'M’inscrire à la bêta',
         description:
-          '🌟 Accès Prio · 💰 Prix Spécial · 🏆 Badge Fondateur · 🚀 Support Direct',
+          "Indiquez votre nom et votre email pour gérer votre accès. Les détails du voyage sont facultatifs ; les actualités commerciales restent votre choix.",
         success:
-          'Vous êtes inscrit ! Nous vous informerons par e-mail dès que votre accès sera prêt.',
-        error: 'Erreur lors de l\'inscription. Veuillez réessayer.',
+          'Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera prêt.',
+        error: 'Un problème est survenu de notre côté — réessayez dans un instant.',
         duplicateError:
-          'Vous êtes déjà sur la liste. Nous vous contactons bientôt.',
-        submit: 'Envoyer la demande',
-        checkboxLabel: 'J\'accepte la {privacyLink} de Cojauny.',
-        privacyLinkLabel: 'Politique de Confidentialité',
+          'Il semble que vous soyez déjà sur la liste. Nous vous recontactons bientôt.',
+        submit: 'M’inscrire à la bêta',
+        checkboxLabel: "J'ai lu et j'accepte la {privacyLink} de Cojauny.",
+        privacyLinkLabel: 'politique de confidentialité',
         referralNotice:
-          'ℹ️ Vous recevrez un lien d\'invitation. Nous comptons uniquement les visites et inscriptions pour votre priorité, sans stocker de données tierces.',
-        optionalLabel: '(optionnel)',
-        optionalHint: 'Les champs avec "(optionnel)" ne sont pas obligatoires.',
+          "Votre lien permet d’attribuer les invitations et de prioriser l’accès. Vos données sont traitées selon la politique de confidentialité, qui identifie les prestataires du service.",
+        optionalLabel: '(facultatif)',
+        optionalHint: 'Tout ce qui est marqué "(facultatif)" peut être laissé vide.',
         fields: {
-          fullName: 'Nom Complet',
-          email: 'Adresse E-mail',
-          country: 'Pays de Résidence',
-          homeAirport: 'Ville ou Aéroport',
-          flightFrequency: 'Fréquence de Vol',
-          useCase: 'Qu\'est-ce qui vous intéresse chez Cojauny ?',
-          updatesOptIn: 'Recevoir les mises à jour produit',
-          privacyAcceptance: 'J\'accepte le traitement des données pour la Bêta.'
+          fullName: 'Nom complet',
+          email: 'Adresse e-mail',
+          country: 'Pays',
+          homeAirport: 'Ville ou aéroport habituel',
+          flightFrequency: "À quelle fréquence prenez-vous l'avion ?",
+          useCase: "Qu'aimeriez-vous faire avec Cojauny ?",
+          updatesOptIn: 'Tenez-moi informé des nouveautés',
+          privacyAcceptance:
+            "J'accepte que mes données soient conservées pour participer à la bêta de Cojauny.",
         },
         placeholders: {
-          homeAirport: 'Ex. Paris (CDG), ORY',
-          useCase: 'Économies, Networking, Durabilité...'
+          homeAirport: 'Ex. Paris (CDG), Lyon',
+          useCase: "Dites-nous en quelques mots comment vous l'utiliseriez",
         },
         countryOptions: [
           { value: '', label: 'Choisissez votre pays' },
@@ -2162,98 +2318,114 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           { value: 'ar', label: 'Argentine' },
           { value: 'co', label: 'Colombie' },
           { value: 'cl', label: 'Chili' },
-          { value: 'other', label: 'Autre pays' }
+          { value: 'other', label: 'Autre pays' },
         ],
         flightFrequencyOptions: [
-          { value: 'once', label: '1x par an', description: 'Vacances ou occasionnel' },
+          {
+            value: 'once',
+            label: '1x par an',
+            description: 'Vacances ou trajet occasionnel',
+          },
           {
             value: 'two_to_five',
             label: '2–5x par an',
-            description: 'Voyageur fréquent ou vacances régulières'
+            description: 'Vous voyagez assez régulièrement',
           },
           {
             value: 'six_to_ten',
             label: '6–10x par an',
-            description: 'Professionnels ou navetteurs'
+            description: "L'aéroport, vous connaissez",
           },
           {
             value: 'more_than_ten',
             label: '10+x par an',
-            description: 'Équipages et Heavy Users'
-          }
-        ]
+            description: 'Vous vivez presque avec une valise à la main',
+          },
+        ],
       },
       feedback: {
-        heading: 'Votre avis compte',
-        subheading: 'Idées, suggestions ? Nous voulons vous entendre pour améliorer Cojauny.',
+        heading: 'Aidez-nous à améliorer votre prochain voyage',
+        subheading: 'Partagez une idée, une question ou une proposition de partenariat.',
         title: 'Envoyez-nous un message',
         description:
-          'Avez-vous une proposition commerciale ou un retour ? Écrivez-nous.',
-        success: 'Message reçu. Merci pour votre aide.',
-        error: "Le message doit contenir au moins 10 caractères.",
-        submit: 'Envoyer',
-        optionalLabel: '(optionnel)',
-        optionalHint: 'Champs obligatoires sauf indication contraire.',
+          'Qu’est-ce qui faciliterait votre transfert ? Écrivez-nous ici ou à feedback@cojauny.com.',
+        success: 'Bien reçu, merci ! Nous revenons vers vous si besoin.',
+        error: 'Vérifiez votre message et réessayez.',
+        submit: 'Envoyer le message',
+        optionalLabel: '(facultatif)',
+        optionalHint: 'Tous les champs sont obligatoires sauf mention "(facultatif)".',
         fields: {
           fullName: 'Nom',
           email: 'E-mail',
           message: 'Votre message',
-          useCase: 'Type de demande',
-          selectPlaceholder: 'Choisissez une option'
+          useCase: 'Type',
+          selectPlaceholder: 'Choisissez une option',
         },
         caseOptions: [
           { value: 'feedback', label: 'Retour Produit' },
           { value: 'idea', label: 'Nouvelle Idée' },
-          { value: 'business_proposal', label: 'Proposition Commerciale' }
-        ]
-      }
+          { value: 'business_proposal', label: 'Proposition Commerciale' },
+        ],
+      },
     },
     referralPanel: {
-      title: 'Montez dans la liste',
-      subtitle: 'Partagez Cojauny et obtenez un accès privilégié.',
-      yourLink: 'Votre lien d\'invitation',
+      title: "Nous vous écrirons dès l'ouverture de la bêta",
+      subtitle: 'En attendant, partagez votre lien pour avancer dans la liste.',
+      yourLink: "Votre lien d'invitation",
       copyButton: 'Copier le lien',
-      copiedButton: 'Copié',
+      copiedButton: 'Copié !',
       stats: {
         visits: 'Visites',
-        signups: 'Inscriptions'
+        signups: 'Inscriptions',
       },
       instructions: {
         title: 'Comment ça marche',
-        step1: 'Partagez votre lien.',
-        step2: 'Nous comptons les visites anonymes.',
-        step3: 'Nous donnons des points à l\'inscription.'
+        step1:
+          'Partagez votre lien avec vos amis, collègues, ou sur les réseaux sociaux.',
+        step2: 'Chaque visite via votre lien compte, de façon anonyme.',
+        step3: "Chaque inscription vous fait avancer dans la file d'attente.",
       },
       privacy:
-        'Système 100% anonyme. Nous ne stockons pas les données de vos invités.'
+        "Nous comptons uniquement les visites et inscriptions — aucune donnée personnelle n'est collectée sur les personnes qui cliquent sur votre lien.",
+      privacyLabel: 'À savoir :',
     },
     cookie: {
       message:
-        'Nous utilisons des cookies pour votre expérience. Vous décidez lesquels accepter.',
+        "Nous utilisons quelques cookies essentiels pour faire fonctionner le site, et des cookies analytiques optionnels pour l'améliorer. Votre choix est conservé 12 mois.",
       acceptAll: 'Tout accepter',
-      reject: 'Nécessaires seulement',
-      moreInfo: 'Plus d\'infos'
+      reject: 'Essentiels uniquement',
+      customize: 'Personnaliser',
+      savePreferences: 'Enregistrer les préférences',
+      essentialLabel: 'Essentiels',
+      essentialDescription:
+        'Nécessaires pour des choses simples comme la sécurité et la mémorisation de votre langue.',
+      analyticsLabel: 'Analytiques',
+      analyticsDescription:
+        'Nous aident à comprendre ce qui fonctionne et à améliorer la bêta.',
+      alwaysOn: 'Toujours actifs',
+      moreInfo: 'En savoir plus',
     },
     footer: {
-      description: 'Cojauny connecte les voyageurs pour partager transport, coûts et émissions. Votre communauté de voyage intelligente.',
+      description:
+        "Partagez votre transfert à l’aéroport avec plus de confiance : choisissez vos compagnons, vos informations publiques et votre plan pour l’arrivée.",
       rights: 'Tous droits réservés.',
       appStoreSoon: 'App Store (bientôt)',
       playStoreSoon: 'Google Play (bientôt)',
-      privacy: 'Confidentialité',
-      cookies: 'Cookies',
-      terms: 'CGU',
-      acceptableUse: 'Utilisation',
-      faq: 'FAQ',
+      privacy: 'Politique de confidentialité',
+      cookies: 'Politique de cookies',
+      terms: "Conditions d'utilisation",
+      accountDeletion: 'Supprimer mon compte',
+      acceptableUse: 'Utilisation acceptable',
+      faq: 'Questions fréquentes',
       subprocessors: 'Sous-traitants',
       contact: 'Contact',
       blog: 'Blog',
-      languageLabel: 'Langue'
-    }
-  }
+      languageLabel: 'Langue',
+      madeInEurope: 'Fabriqué en Europe.',
+    },
+  },
 };
 
 export function getLandingCopy(locale: Locale): LandingCopy {
   return landingCopy[locale] ?? landingCopy[defaultLocale];
 }
-
-

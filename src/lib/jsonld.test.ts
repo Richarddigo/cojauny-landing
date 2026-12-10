@@ -20,7 +20,9 @@ describe('jsonld utilities', () => {
 
         it('construye URL canónica con path', () => {
             const url = buildCanonicalUrl('en', '/blog/test-article');
-            expect(url).toContain('/en/blog/test-article');
+            // Default locale (en) has no prefix with localePrefix: 'as-needed'
+            expect(url).toContain('/blog/test-article');
+            expect(url).not.toContain('/en/');
         });
 
         it('normaliza paths con barras extras', () => {
@@ -32,7 +34,7 @@ describe('jsonld utilities', () => {
 
     describe('buildLocaleAlternates', () => {
         it('devuelve objeto con canonical y languages', () => {
-            const alternates = buildLocaleAlternates('es', '/contact');
+            const alternates = buildLocaleAlternates('es', '/blog');
             expect(alternates).toHaveProperty('canonical');
             expect(alternates).toHaveProperty('languages');
             expect(alternates?.languages).toHaveProperty('x-default');
@@ -81,8 +83,7 @@ describe('jsonld utilities', () => {
         it('genera JSON-LD para WebSite con locale', () => {
             const website = buildWebsiteJsonLd('es');
             expect(website['@type']).toBe('WebSite');
-            expect(website).toHaveProperty('potentialAction');
-            expect(website.potentialAction['@type']).toBe('SearchAction');
+            expect(website).not.toHaveProperty('potentialAction');
         });
 
         it('usa idioma correcto según locale', () => {
@@ -99,8 +100,10 @@ describe('jsonld utilities', () => {
             expect(app['@type']).toBe('SoftwareApplication');
             expect(app.operatingSystem).toBe('iOS, Android');
             expect(app.applicationCategory).toBe('TravelApplication');
-            expect(app).toHaveProperty('offers');
-            expect(app).toHaveProperty('aggregateRating');
+            expect(app).not.toHaveProperty('offers');
+            expect(app).not.toHaveProperty('downloadUrl');
+            expect(app).not.toHaveProperty('installUrl');
+            expect(app).not.toHaveProperty('aggregateRating');
         });
     });
 

@@ -5,15 +5,6 @@ import { render, screen } from '@testing-library/react';
 import Features from './Features';
 import type { LandingCopy, IconName } from '@/locales/copy';
 
-// Mock framer-motion
-jest.mock('framer-motion', () => ({
-    motion: {
-        article: ({ children, className, ...props }: any) => (
-            <article className={className} {...props}>{children}</article>
-        )
-    }
-}));
-
 // Mock SectionIntro
 jest.mock('@/components/SectionIntro', () => ({
     __esModule: true,
@@ -79,10 +70,10 @@ describe('Features', () => {
         expect(articles).toHaveLength(mockCopy.items.length);
     });
 
-    it('aplica clases de gradiente al fondo', () => {
+    it('aplica las clases de fondo actuales', () => {
         const { container } = render(<Features copy={mockCopy} />);
         // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
         const section = container.querySelector('#features');
-        expect(section).toHaveClass('bg-gradient-to-b');
+        expect(section).toHaveClass('bg-studio-bg');
     });
 });

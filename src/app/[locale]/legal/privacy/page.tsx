@@ -1,9 +1,10 @@
+import { buildLocaleAlternates } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import LegalArticle from '@/components/LegalArticle';
+import { getAppMessages } from '@/lib/i18nMessages';
 import { locales, type Locale } from '@/locales/config';
-import { getLegalCopy } from '@/locales/legal';
 
 interface PrivacyPageProps {
     params: Promise<{ locale: string }>;
@@ -20,9 +21,10 @@ export async function generateMetadata({ params }: PrivacyPageProps): Promise<Me
         notFound();
     }
 
-    const copy = getLegalCopy(locale).privacy;
+    const copy = (await getAppMessages(locale)).legal.privacy;
 
     return {
+        alternates: buildLocaleAlternates(locale, '/legal/privacy'),
         title: copy.title,
         description: copy.intro
     };
@@ -35,7 +37,7 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
         notFound();
     }
 
-    const copy = getLegalCopy(locale).privacy;
+    const copy = (await getAppMessages(locale)).legal.privacy;
 
     return <LegalArticle copy={copy} />;
 };

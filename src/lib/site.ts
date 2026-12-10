@@ -3,18 +3,19 @@
 export const siteMetadata = {
   name: 'Cojauny',
   shortName: 'Cojauny',
-  legalName: 'Equipo fundador de Cojauny',
-  description: 'Plataforma para coordinar pasajeros del mismo vuelo, compartir transporte o vans y medir ahorro y CO₂ evitado en cada trayecto.',
+  legalName: 'Cojauny Studio - Richard Díaz González',
+  description: 'Conecta con la gente de tu vuelo en cuanto reservas: habla con ellos durante semanas, organizad el viaje juntos y compartid traslado al aterrizar.',
   url: 'https://cojauny.com',
   currentSiteUrl: env.CURRENT_SITE_URL ?? 'https://ejemplo.com',
-  locale: 'es_ES',
-  author: 'Equipo Cojauny',
+  locale: 'es_ES', // canonical locale for structured data; per-page locale is set dynamically
+  author: 'Cojauny Studio - Richard Díaz González',
   twitter: '@cojauny',
-  primaryColor: '#5a67f2',
-  secondaryColor: '#121754',
+  primaryColor: '#5B7BFF',
+  secondaryColor: '#3A59D9',
   appStoreUrl: 'https://cojauny.com/app-store',
   playStoreUrl: 'https://cojauny.com/google-play',
   contactEmail: 'support@cojauny.com',
+  appSupportEmail: 'support@cojauny.com',
   socialProfiles: [
     'https://www.linkedin.com/company/cojauny',
     'https://twitter.com/cojauny',
@@ -32,7 +33,7 @@ export const ogImages = [
     url: `${siteMetadata.url}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: 'Cojauny - movilidad colaborativa',
+    alt: 'Cojauny - conecta con la gente de tu vuelo',
     type: 'image/png'
   }
 ];

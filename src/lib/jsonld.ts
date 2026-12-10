@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { getLandingCopy } from '@/locales/copy';
 
 import { siteMetadata, hreflangByLocale } from './site';
-import { locales, type Locale } from '@/locales/config';
+import { locales, defaultLocale, type Locale } from '@/locales/config';
 
 interface BreadcrumbItem {
   name: string;
@@ -14,14 +15,17 @@ const hrefLangFallback = 'en-US';
 export const buildCanonicalUrl = (locale: Locale, path = '') => {
   const normalized = path.replace(/^\/+/g, '').replace(/\/$/, '');
   const suffix = normalized ? `/${normalized}` : '';
-  return `${siteMetadata.url}/${locale}${suffix}`;
+  // Default locale (en) has no prefix — localePrefix: 'as-needed'
+  return locale === defaultLocale
+    ? `${siteMetadata.url}${suffix}`
+    : `${siteMetadata.url}/${locale}${suffix}`;
 };
 
 export const buildLocaleAlternates = (locale: Locale, path = ''): Metadata['alternates'] => ({
   canonical: buildCanonicalUrl(locale, path),
   languages: {
     ...Object.fromEntries(locales.map((value) => [value, buildCanonicalUrl(value, path)])),
-    'x-default': siteMetadata.url
+    'x-default': buildCanonicalUrl(defaultLocale, path)
   }
 });
 
@@ -52,35 +56,18 @@ export const buildWebsiteJsonLd = (locale: Locale) => ({
   '@type': 'WebSite',
   name: siteMetadata.name,
   url: siteMetadata.url,
-  description: siteMetadata.description,
-  inLanguage: hreflangByLocale[locale] ?? hrefLangFallback,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${siteMetadata.url}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string'
-  }
+  description: getLandingCopy(locale).seo.description,
+  inLanguage: hreflangByLocale[locale] ?? hrefLangFallback
 });
 
 export const buildSoftwareAppJsonLd = (locale: Locale) => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: siteMetadata.name,
-  description: siteMetadata.description,
+  description: getLandingCopy(locale).seo.description,
   operatingSystem: 'iOS, Android',
   applicationCategory: 'TravelApplication',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'EUR'
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '127'
-  },
   inLanguage: hreflangByLocale[locale] ?? hrefLangFallback,
-  downloadUrl: siteMetadata.playStoreUrl,
-  installUrl: siteMetadata.appStoreUrl,
   creator: {
     '@type': 'Organization',
     name: siteMetadata.name

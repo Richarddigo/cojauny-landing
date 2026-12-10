@@ -1,30 +1,17 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-
-type ConsentState = 'unknown' | 'accepted' | 'rejected';
-
-const STORAGE_KEY = 'cojauny-consent';
+import { useSyncExternalStore } from 'react';
+import { buildConsent, hasAnalyticsConsent, type ConsentState } from '@/lib/consent';
+import { readConsent, saveConsent, subscribeConsent } from '@/lib/consent-store';
 
 export function useConsent() {
-  const [consent, setConsent] = useState<ConsentState>('unknown');
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'accepted' || stored === 'rejected') {
-      setConsent(stored);
-    }
-  }, []);
-
-  const accept = () => {
-    window.localStorage.setItem(STORAGE_KEY, 'accepted');
-    setConsent('accepted');
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, (): ConsentState => 'unknown');
+  return {
+    consent,
+    analyticsAllowed: hasAnalyticsConsent(consent),
+    acceptAll: () => saveConsent(buildConsent(true)),
+    rejectAnalytics: () => saveConsent(buildConsent(false)),
+    savePreferences: (analytics: boolean) => saveConsent(buildConsent(analytics)),
+    isConfigured: consent !== 'unknown',
   };
-
-  const reject = () => {
-    window.localStorage.setItem(STORAGE_KEY, 'rejected');
-    setConsent('rejected');
-  };
-
-  return { consent, accept, reject };
 }

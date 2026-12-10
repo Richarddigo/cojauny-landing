@@ -1,9 +1,9 @@
-import { ContactInput, FeedbackInput, BetaSignupInput } from '@/lib/validation';
+import { FeedbackInput, BetaSignupInput } from '@/lib/validation';
 
 export class ApiError extends Error {
   code?: string;
-  details?: any;
-  constructor(message: string, code?: string, details?: any) {
+  details?: unknown;
+  constructor(message: string, code?: string, details?: unknown) {
     super(message);
     this.code = code;
     this.details = details;
@@ -13,7 +13,7 @@ export class ApiError extends Error {
 /**
  * Generic helper for making API requests.
  */
-async function apiRequest<T>(endpoint: string, data: any): Promise<T> {
+async function apiRequest<T>(endpoint: string, data: unknown): Promise<T> {
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
@@ -24,10 +24,15 @@ async function apiRequest<T>(endpoint: string, data: any): Promise<T> {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
+    const normalizedError =
+      errorData && typeof errorData === 'object'
+        ? (errorData as Record<string, unknown>)
+        : {};
+
     throw new ApiError(
-      errorData.error || `API Error: ${response.status}`,
-      errorData.errorCode,
-      errorData.details
+      typeof normalizedError.error === 'string' ? normalizedError.error : `API Error: ${response.status}`,
+      typeof normalizedError.errorCode === 'string' ? normalizedError.errorCode : undefined,
+      normalizedError.details
     );
   }
 
@@ -35,18 +40,26 @@ async function apiRequest<T>(endpoint: string, data: any): Promise<T> {
 }
 
 export const apiClient = {
-  contact: {
-    submit: (data: ContactInput) => apiRequest<{ success: boolean }>('/api/contact', data),
-  },
   feedback: {
     submit: (data: FeedbackInput) => apiRequest<{ success: boolean }>('/api/feedback', data),
   },
   beta: {
-    signup: (data: BetaSignupInput) => apiRequest<{ success: boolean; id: string; confirmationToken: string; referralLink?: string }>('/api/beta-signups', data),
-
+    signup: async (data: BetaSignupInput) => {
+      const result = await apiRequest<{
+        success: boolean;
+        duplicate?: boolean;
+        errorCode?: string;
+        confirmationToken: string;
+        referralLink?: string;
+      }>('/api/beta-signups', data);
+      if (result.duplicate || result.errorCode === 'beta_duplicate_email') {
+        throw new ApiError('Duplicate email', 'beta_duplicate_email', result);
+      }
+      return result;
+    },
   },
   referral: {
     visit: (referralCode: string) => apiRequest<{ success: boolean }>('/api/referral/visit', { referralCode }),
-    stats: (email: string) => fetch(`/api/referral/stats?email=${encodeURIComponent(email)}`).then(res => res.json()),
+    stats: () => fetch('/api/referral/stats', { cache: 'no-store' }).then(res => res.json()),
   }
 };
