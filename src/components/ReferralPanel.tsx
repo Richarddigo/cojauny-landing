@@ -8,6 +8,7 @@ interface ReferralPanelProps {
   copy: ReferralPanelCopy;
   email: string;
   referralLink?: string;
+  unavailableMessage?: string;
 }
 
 interface ReferralStats {
@@ -17,7 +18,7 @@ interface ReferralStats {
   signups: number;
 }
 
-const ReferralPanel = ({ copy, referralLink: propReferralLink }: ReferralPanelProps) => {
+const ReferralPanel = ({ copy, referralLink: propReferralLink, unavailableMessage }: ReferralPanelProps) => {
   const [stats, setStats] = useState<ReferralStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +75,7 @@ const ReferralPanel = ({ copy, referralLink: propReferralLink }: ReferralPanelPr
   }
 
   if ((error || !stats) && !propReferralLink) {
-    return null;
+    return unavailableMessage ? <p role="alert">{unavailableMessage}</p> : null;
   }
 
   const displayLink = propReferralLink || stats?.referral_link || '';

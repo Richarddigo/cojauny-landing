@@ -60,6 +60,12 @@ Si el navegador impide guardar la preferencia, la elección en memoria sólo se
 garantiza para el documento actual. No se promete persistencia entre recargas
 en ese caso, ni cancelar solicitudes emitidas antes de revocar.
 
+## Recuperar estadísticas de referidos
+
+La lista de espera enlaza a `/referral-recovery/{en,es,de,fr}`. La página usa el correo de inscripción y un código de un solo uso con 15 minutos de vigencia. El código solo viaja en el cuerpo de la solicitud y en el texto del correo. La página carece de analítica y el enlace del correo carece de identificadores. Una vez validado el código se emite la misma cookie firmada que ya autoriza la consulta de estadísticas. Una sesión activa de otro propietario se conserva.
+
+Antes de desplegar esta ruta, aplicar `database/migrations/20261210-referral-recovery.sql` después de la migración de la cola de correo. La ruta reutiliza las variables existentes de Neon, Resend, Upstash, Turnstile y de firma de sesión. El procesamiento de la cola usa el límite y la política operativa vigentes. La aplicación genera el código al entregar el correo y la cola solo conserva el identificador aleatorio de la solicitud y el idioma. La revocación por cambio o anonimización de correo invalida la solicitud pendiente.
+
 ## Entrega
 
 El recibo vigente en `tareas/evidence/landing-brand-restoration-local-20261116.json` registra los
