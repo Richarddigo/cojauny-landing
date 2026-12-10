@@ -2,6 +2,8 @@
 
 Fecha: 09/10/2026. Rama: `task/025-app-support`, desde `origin/main` (`24c9605`).
 
+El soporte de Landing se publicó en los cuatro idiomas y se integró en main mediante la PR19. Consulta el [acta de publicación y aceptación](support-publication-security-20261106.md) para el estado vigente. El registro siguiente conserva la evidencia histórica de esta rama.
+
 ## Petición y criterio
 
 El usuario pide investigar landing y studio; si falta soporte, crear `https://www.cojauny.com/support` con contenido útil y publicar el código. Preservar los trabajos ajenos y documentar evidencia real. La tarea 025 de la app conserva sus criterios y no se considera completada por este cambio.
