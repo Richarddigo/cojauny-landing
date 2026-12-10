@@ -1,5 +1,6 @@
 ---
 title: "{{PLACEHOLDER_TITLE}}"
+postId: "{{PLACEHOLDER_POST_ID}}"
 slug: "{{PLACEHOLDER_SLUG}}"
 locale: es
 summary: "{{PLACEHOLDER_SUMMARY}}"
@@ -14,22 +15,34 @@ tags:
 publishedAt: "{{PLACEHOLDER_PUBLISHED_ISO}}"
 updatedAt: "{{PLACEHOLDER_UPDATED_ISO}}"
 author: "{{PLACEHOLDER_AUTHOR}}"
-readingTimeMinutes: {{PLACEHOLDER_READING_TIME}}
+readingTimeMinutes: "{{PLACEHOLDER_READING_TIME}}"
 ---
 
-## Introducción
-Describe el contexto del vuelo, el reto operativo y el objetivo principal del traslado compartido.
+> Plantilla de redacción. Para publicar el borrador, pasa sus datos y el cuerpo
+> a una entrada de tipo `BlogPost` y comparte `postId` entre las traducciones.
+> Expresa el tiempo de lectura como un número de minutos en la entrada TypeScript.
+> [Catálogo de artículos](../posts.ts) · [Guía de contenido](../../../../docs/content.md).
 
-## Checklist accionable
-1. Paso clave #1 con métrica {{PLACEHOLDER_METRIC_SOURCE}}.
-2. Paso clave #2 y responsable.
-3. Riesgos comunes y cómo mitigarlos.
+## Introducción
+
+Explica qué situación afronta la persona que llega al aeropuerto y qué podrá
+decidir o preparar después de leer la guía.
+
+## Pasos para preparar el traslado
+
+1. Indica qué confirmar antes de salir, como la terminal, el punto de encuentro
+   o las condiciones del equipaje.
+2. Explica qué acuerdo debe tomar el grupo y en qué momento.
+3. Incluye una alternativa para el caso de que cambie el horario o falle el plan.
 
 ## Caso práctico
-Cuenta cómo un equipo {{PLACEHOLDER_CUSTOMER}} coordinó su shuttle, qué datos recopiló y resultados obtenidos.
 
-## Recursos descargables
-- [Documento editable](https://{{PLACEHOLDER_DOC_URL}})
-- [Tablero en vivo](https://{{PLACEHOLDER_PROJECT_URL}})
+Describe un caso con permiso y fuentes verificables, o identifica claramente
+un ejemplo hipotético. Distingue la coordinación del grupo de la contratación
+de transporte.
 
-> Nota: sustituye los marcadores {{PLACEHOLDER_*}} con cifras reales de Google Keyword Planner, SAP Concur o la autoridad local antes de publicar.
+## Fuentes
+
+Enlaza las reglas, tarifas u horarios al aeropuerto, al operador o a la
+autoridad que los publicó. Añade la fecha de consulta a los datos que cambien.
+Sustituye los marcadores por datos del artículo antes de preparar la entrada.

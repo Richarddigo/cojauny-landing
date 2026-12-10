@@ -1,0 +1,67 @@
+# Operación de Landing
+
+## Preparar el entorno
+
+1. Para una base nueva, prepara el [esquema de base](../schema.sql) y aplica la
+   [migración de la cola de correo](../database/migrations/20260930-mail-outbox.sql).
+   En una base existente, confirma el respaldo y el historial de migraciones
+   antes de aplicar cambios. Comprueba la tabla `mail_outbox` y la función de
+   anonimización antes de habilitar los formularios en el entorno.
+2. Configura Neon, Resend, Redis, Turnstile y el destino del feedback en el
+   entorno aislado. Usa secretos independientes para sesión y cola. Si allí
+   se comprueban los avisos internos de la lista de espera o el alta de
+   contactos con consentimiento, configura `BETA_TO_EMAIL` o
+   `RESEND_SEGMENT_BETA` según el recorrido. Define las variables
+   `NEXT_PUBLIC_*` de ese entorno antes de compilar.
+   [Variables requeridas](../scripts/production-preflight.mjs) ·
+   [Configuración del alta](../src/app/api/beta-signups/route.ts).
+3. Si el entorno usa un dominio propio, autoriza sus orígenes HTTPS exactos
+   en `SUBMISSION_ALLOWED_ORIGINS` y sus nombres de host en
+   `TURNSTILE_ALLOWED_HOSTNAMES`. Configura esos nombres también en Turnstile.
+   [Control de origen](../src/app/api/feedback/route.ts) ·
+   [Verificación de Turnstile](../src/lib/verify-bot.ts).
+4. Ejecuta `npm run production:preflight` con las variables de ese entorno
+   disponibles para el proceso. Comprueba su presencia y los requisitos de
+   longitud declarados. La verificación de proveedores, remitente, migraciones
+   y permisos se hace en el entorno correspondiente.
+
+## Validar formularios y consentimiento
+
+- Verifica una alta y un envío de feedback con datos de prueba. Confirma la
+  persistencia, el estado de la cola y la recepción cuando esté autorizada la
+  prueba externa. Un resultado exitoso del formulario acredita el guardado de
+  la solicitud. Comprueba la entrega de correo por separado.
+- Comprueba el manejo de duplicados, referidos y fallos de proveedores.
+  Las [altas](../src/app/api/beta-signups/route.ts), el
+  [feedback](../src/app/api/feedback/route.ts) y las
+  [estadísticas de referido](../src/app/api/referral/stats/route.ts) definen
+  esos contratos. Usa registros propios del entorno de prueba.
+- Revisa que se pueda aceptar, rechazar y reabrir el aviso de cookies y que la
+  revocación se aplique a Google Analytics y Vercel Analytics. El
+  [almacén de consentimiento](../src/lib/consent-store.ts) conserva en memoria
+  la elección del documento actual si el almacenamiento del navegador falla.
+  Las [pruebas de accesibilidad](../e2e/tests/accessibility.spec.ts) comprueban
+  el aviso de primera visita y la reapertura de preferencias.
+
+## Operar la cola de correo
+
+Los despliegues Git de Vercel están deshabilitados en
+[`vercel.json`](../vercel.json). El [workflow de correo](../.github/workflows/mail-outbox.yml)
+conserva únicamente el disparador manual. Cualquier ejecución alojada requiere
+permiso expreso para ese repositorio, trabajo, revisión y alcance. Consulta la
+[política del propietario](../AGENTS.md) antes de usarlo. La instrucción de
+programar reintentos que aparece en el preflight y el runbook histórico quedó
+sustituida por esa política.
+
+La [ruta interna de correo](../src/app/api/internal/mail-outbox/route.ts) permite
+consultar el estado con `GET` y solicitar reintentos con `POST`. La consulta
+devuelve el número de pendientes, la antigüedad del más antiguo y el máximo de
+intentos. El [script operativo](../scripts/retry-mail-outbox.mjs) se dirige a
+producción y puede enviar correos pendientes. Se reserva para intervenciones
+autorizadas. Revisa por separado el estado de la cola y el del proveedor antes
+de reintentar un envío que ya podría haberse entregado.
+
+Si una publicación falla, conserva la cola y las solicitudes registradas.
+Evalúa la reversión de la versión desplegada con el responsable del entorno.
+La [guía de octubre de 2026](../tareas/tareas-06.md) conserva el procedimiento
+y la evidencia de aquella revisión.
