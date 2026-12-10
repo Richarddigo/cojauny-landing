@@ -182,6 +182,7 @@ const BetaSignupForm = ({ copy, referralPanelCopy, locale }: BetaSignupFormProps
                 <p className="mt-4 text-lg text-studio-muted mx-auto max-w-2xl">{resolvedCopy.subheading}</p>
             </div>
             <form
+                method="dialog"
                 onSubmit={handleSubmit}
                 onFocus={() => { if (!interacted) setInteracted(true); if (!startedTracking.current) { startedTracking.current = true; trackSignupStep('start', 'full_form'); } }}
                 className="space-y-6 rounded-3xl border border-white/8 bg-studio-surface p-8 shadow-xl"
