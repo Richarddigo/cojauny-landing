@@ -47,6 +47,19 @@ test('cookie preferences can be reopened and analytics revoked', async ({ page }
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cojauny-consent-v2') ?? '{}').analytics)).toBe(false);
 });
 
+test('brand links announce Cojauny once at compact and wide widths', async ({ page }) => {
+  await page.goto('/es');
+
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const role of ['banner', 'contentinfo'] as const) {
+      await expect(
+        page.getByRole(role).getByRole('link', { name: 'Cojauny', exact: true })
+      ).toHaveAttribute('href', '/es');
+    }
+  }
+});
+
 const transferLocales = ['en', 'es', 'de', 'fr'];
 const transferPath = (locale: string) => `${locale === 'en' ? '' : `/${locale}`}/blog/airport-transfer-options`;
 
