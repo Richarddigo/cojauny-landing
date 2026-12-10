@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Profitez des conseils locaux",
-          "description": "Le badge local identifie les voyageurs qui rentrent chez eux et peuvent partager des conseils.",
+          "title": "Aéroport habituel et destination",
+          "description": "Le badge Local indique que le code de l’aéroport habituel renseigné dans le profil correspond à celui de l’aéroport de destination du vol.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Trouvez les voyageurs de votre vol",
-          "description": "Ajoutez le numéro et la date. Vérifiez les destinations et les horaires avant de prendre contact."
+          "description": "Ajoutez le numéro et la date du vol, puis vérifiez la destination et les horaires. Un Jaunt est un projet de trajet partagé depuis l’aéroport d’arrivée avec des passagers de votre vol."
         },
         {
           "title": "3. Choisissez vos compagnons",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Plans",
-          "title": "Choisissez le plan qui vous convient",
-          "description": "Comparez les événements disponibles pour votre vol avant de rejoindre le groupe.",
+          "badge": "Jaunts",
+          "title": "Découvrez les Jaunts de votre vol",
+          "description": "La démo montre comment comparer les Jaunts pour le transfert depuis l’aéroport.",
           "image": "/images/mockups/fr/mockup-events-list.svg"
         },
         {

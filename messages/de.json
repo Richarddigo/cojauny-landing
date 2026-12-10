@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Ortskenntnis nutzen",
-          "description": "Das Local-Abzeichen kennzeichnet Reisende, die nach Hause zurückkehren und Tipps geben können.",
+          "title": "Heimat- und Zielflughafen",
+          "description": "Das Local-Abzeichen zeigt, dass der im Profil angegebene Code des Heimatflughafens mit dem Code des Zielflughafens übereinstimmt.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Reisende deines Flugs finden",
-          "description": "Füge Flugnummer und Datum hinzu. Prüfe Ziel und Zeiten, bevor du Kontakt aufnimmst."
+          "description": "Füge Flugnummer und Datum hinzu und prüfe Ziel und Flugzeiten. Ein Jaunt ist ein Plan für einen gemeinsamen Transfer vom Zielflughafen mit anderen Reisenden auf deinem Flug."
         },
         {
           "title": "3. Deine Mitreisenden auswählen",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Pläne",
-          "title": "Den passenden Plan wählen",
-          "description": "Vergleiche verfügbare Events für deinen Flug, bevor du dich anschließt.",
+          "badge": "Jaunts",
+          "title": "Entdecke Jaunts für deinen Flug",
+          "description": "Die Demo zeigt, wie Reisende Jaunts für ihren Flughafentransfer vergleichen.",
           "image": "/images/mockups/de/mockup-events-list.svg"
         },
         {
