@@ -1,76 +1,70 @@
-# Cojauny · guía de llegada
+# Cojauny Landing
 
-Landing multilingüe de Cojauny: información del viaje, acceso beta, soporte y
-documentos legales en español, inglés, alemán y francés.
+Sitio público de Cojauny. Presenta la aplicación para coordinar el transporte
+terrestre con pasajeros del mismo vuelo y reúne la lista de espera, el soporte,
+las guías de llegada y las políticas del producto. Está escrito con Next.js,
+next-intl y Tailwind CSS. [Dependencias y comandos](package.json).
 
-La composición editorial conserva los colores y la iconografía originales de
-Cojauny: navy, azul y sus superficies de producción. Utiliza titulares serif del
-sistema y un itinerario con los cinco pasos reales del producto. Las ventajas
-son notas numeradas, las funciones un índice abierto y las preguntas una lista
-de consulta. Los mockups permanecen en la demostración. No se inventan vuelos,
-testimonios, disponibilidad o métricas para decorar la portada.
+## Desarrollo local
 
-`src/styles/travel-guide.css` contiene esta composición. Los nombres históricos
-de utilidades `studio` conservan los valores de la versión publicada original.
-El menú, los formularios, las traducciones y los enlaces de
-soporte y privacidad conservan sus contratos. Los desplazamientos respetan
-`prefers-reduced-motion` y los destinos quedan debajo del encabezado fijo.
-
-## Desarrollo y validación local
-
-Validado con Node 24.22.3 y el lockfile versionado. La base de este trabajo es la
-fuente publicada `f7722511c3a0fa9b46c8e228dc8ff46e97507d00`, que contiene
-correcciones de soporte y seguridad todavía ausentes del antiguo `main`.
+Usa la última actualización de Node.js 22 LTS (como mínimo 22.13) e instala las
+dependencias del lockfile. [Workflow de calidad](.github/workflows/quality.yml) ·
+[Lockfile](package-lock.json).
 
 ```sh
 npm ci
+npm run dev
+```
+
+Abre `http://localhost:3000/es`. Las rutas canónicas de la portada son `/` en
+inglés y `/es`, `/de` y `/fr` en español, alemán y francés. La detección de idioma
+está activada, por lo que la raíz puede redirigir según la preferencia del
+navegador. El mismo patrón se aplica a `/support` y a sus variantes localizadas.
+[Configuración de idiomas](src/i18n/routing.ts).
+
+## Validación local
+
+```sh
 npm run lint
 npm run type-check
 npm run test:ci -- --runInBand
+```
+
+Para verificar la navegación y la accesibilidad sobre el build optimizado,
+instala Chromium para Playwright y arranca el servidor local de producción.
+Usa `localhost` en el servidor y en Playwright para que las reescrituras de
+idioma mantengan el mismo origen.
+
+```sh
+npx playwright install chromium
 npm run build
 npm run start -- --hostname localhost --port 3000
 ```
 
-Abrir `http://localhost:3000/es`. Usar el mismo hostname en el servidor y en las
-pruebas para que las reescrituras de idiomas se resuelvan correctamente.
-`src/proxy.ts` conserva la detección y las URL canónicas de next-intl.
-
-La prueba de accesibilidad existente comprueba también que el aviso de primera
-visita, su texto y sus acciones quedan dentro del viewport en escritorio y
-móvil sobre el build optimizado. No basta con ocultar el aviso para capturarlo.
+Con el servidor en marcha, ejecuta en otra terminal las pruebas de portada y
+soporte. La selección usa los proyectos `chromium` y `mobile` definidos en la
+configuración de Playwright.
 
 ```sh
-npm run test:e2e -- --workers=1 --project=chromium accessibility.spec.ts menu.focus.spec.ts menu.spec.ts language.switcher.spec.ts support.spec.ts
+PLAYWRIGHT_BASE_URL=http://localhost:3000 npm run test:e2e -- --workers=1 landing.locales.spec.ts accessibility.spec.ts menu.focus.spec.ts menu.spec.ts language.switcher.spec.ts support.spec.ts
 ```
 
-## Consentimiento
+La entrega de correo y la disponibilidad de los proveedores se comprueban en
+el entorno correspondiente. [Configuración de Playwright](e2e/playwright.config.ts).
 
-El aviso mantiene las categorías, el periodo de doce meses y la posibilidad de
-cambiar la elección. Una escritura fallida no permite que el permiso anterior
-prevalezca sobre la nueva elección del documento. Las lecturas que observan una
-retirada, un dato inválido o una denegación retiran también el fallback anterior.
+## Guías del repositorio
 
-Google Analytics sólo se prepara tras aceptar. La revocación aplica el opt-out
-oficial y actualiza Consent Mode de forma síncrona; una inicialización diferida
-revalida el estado actual. Las regresiones usan un ID ficticio y una cola local,
-sin cargar el SDK de Google ni enviar datos. Vercel conserva su comprobación de
-consentimiento antes de cada envío.
+- [Contenido y traducciones](docs/content.md). Fuentes del texto público,
+  rutas, blog y comprobaciones editoriales.
+- [Operación y validación externa](docs/operations.md). Preparación del entorno,
+  formularios, consentimiento y cola de correo.
+- [Reglas de ejecución alojada](AGENTS.md). Política del propietario para
+  GitHub Actions y cambios remotos.
+- [Avisos de seguridad](SECURITY.md). Cómo comunicar un problema de forma privada.
 
-Si el navegador impide guardar la preferencia, la elección en memoria sólo se
-garantiza para el documento actual. No se promete persistencia entre recargas
-en ese caso, ni cancelar solicitudes emitidas antes de revocar.
+## Historial y evidencias
 
-## Entrega
-
-El recibo vigente en `tareas/evidence/landing-brand-restoration-local-20261116.json` registra los
-gates, hashes y límites. Las capturas y logs quedan en `reports/`, fuera de Git.
-Los formularios del recorrido local usan respuestas interceptadas: no prueban
-la entrega real de correo ni el backend de producción.
-
-El recibo editorial anterior documenta el primer candidato. La instrucción del
-propietario de conservar la marca original sustituye su propuesta de color;
-se mantienen la composición y sus correcciones funcionales.
-
-Esta entrega es local. No incluye despliegue, cambios de Vercel, activación de
-tags, push, PR, merge o ejecución de automatizaciones alojadas. Se conserva
-`AGENTS.md` y `vercel.json` con el despliegue Git deshabilitado.
+- [Publicación del soporte y validación de seguridad de noviembre de 2026](tareas/support-publication-security-20261106.md).
+- [Validación local del primer candidato editorial](tareas/evidence/landing-editorial-local-20261116.json).
+- [Validación local del diseño con la marca original](tareas/evidence/landing-brand-restoration-local-20261116.json).
+- [Auditoría de septiembre de 2026 e índice del primer lote del blog](tareas/tareas-00.md).
