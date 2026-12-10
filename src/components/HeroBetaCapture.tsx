@@ -68,7 +68,9 @@ export default function HeroBetaCapture({ locale, copy, betaCopy }: HeroBetaCapt
 
   return (
     <div className="hero-capture mx-auto mt-8 max-w-lg sm:mt-10">
+      {/* The native dialog method keeps form data off the network before hydration. */}
       <form
+        method="dialog"
         onSubmit={handleSubmit}
         onFocus={() => {
           if (!interacted) { setInteracted(true); trackSignupStep('start', 'hero'); }

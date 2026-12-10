@@ -131,6 +131,7 @@ const FeedbackForm = ({ copy, locale }: FeedbackFormProps) => {
 
     return (
         <form
+            method="dialog"
             onSubmit={handleSubmit}
             onFocus={() => { if (!interacted) setInteracted(true); }}
             className="space-y-6 rounded-3xl border border-white/12 bg-studio-surface/80 p-8 shadow-soft-glow backdrop-blur-xl transition-all hover:shadow-2xl"
