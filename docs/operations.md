@@ -4,9 +4,15 @@
 
 1. Para una base nueva, prepara el [esquema de base](../schema.sql) y aplica la
    [migración de la cola de correo](../database/migrations/20260930-mail-outbox.sql).
-   En una base existente, confirma el respaldo y el historial de migraciones
-   antes de aplicar cambios. Comprueba la tabla `mail_outbox` y la función de
-   anonimización antes de habilitar los formularios en el entorno.
+   El esquema actual ya incluye la deduplicación.
+   En una base existente, confirma el respaldo y el historial de migraciones.
+   Aplica las migraciones pendientes en orden de fecha: primero la de la cola
+   de correo y luego la
+   [migración de deduplicación de feedback y visitas referidas](../database/migrations/20261210-submission-deduplication.sql).
+   Antes de desplegar los cambios en las API de feedback y referidos, verifica
+   la columna `feedback.submission_id`, su índice único y la tabla
+   `referral_visit_requests`. Comprueba también la tabla `mail_outbox` y la
+   función de anonimización antes de habilitar los formularios en el entorno.
 2. Configura Neon, Resend, Redis, Turnstile y el destino del feedback en el
    entorno aislado. Usa secretos independientes para sesión y cola. Si allí
    se comprueban los avisos internos de la lista de espera o el alta de
