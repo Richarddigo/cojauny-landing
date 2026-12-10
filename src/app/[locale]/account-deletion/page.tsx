@@ -1,4 +1,4 @@
-import { buildLocaleAlternates } from '@/lib/jsonld';
+import { buildLocalizedPageMetadata } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -25,11 +25,10 @@ export async function generateMetadata({ params }: AccountDeletionPageProps): Pr
 
     const copy = (await getAppMessages(locale)).legal.accountDeletion;
 
-    return {
+    return buildLocalizedPageMetadata(locale, '/account-deletion', {
         title: copy.title,
-        description: copy.intro,
-        alternates: buildLocaleAlternates(locale, '/account-deletion')
-    };
+        description: copy.intro
+    });
 }
 
 const relatedLinksLabel: Record<Locale, { privacy: string; terms: string; support: string }> = {

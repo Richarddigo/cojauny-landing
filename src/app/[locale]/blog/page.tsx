@@ -8,7 +8,7 @@ import { getPostsByLocale } from '@/content/blog/posts';
 import { locales, type Locale } from '@/locales/config';
 import { getBlogCopy } from '@/locales/blog';
 import { siteMetadata, ogImages } from '@/lib/site';
-import { buildBreadcrumbJsonLd, buildLocaleAlternates } from '@/lib/jsonld';
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildLocaleAlternates } from '@/lib/jsonld';
 import StructuredData from '@/components/StructuredData';
 
 interface BlogIndexProps {
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: BlogIndexProps): Promise<Meta
         openGraph: {
             title: copy.meta.ogTitle,
             description: copy.meta.ogDescription,
-            url: `${siteMetadata.url}/${locale}/blog`,
+            url: buildCanonicalUrl(locale, '/blog'),
             type: 'website',
             siteName: siteMetadata.name,
             images: ogImages,

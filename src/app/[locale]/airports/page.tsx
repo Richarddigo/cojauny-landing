@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 
 import StructuredData from '@/components/StructuredData';
 import { featuredAirports } from '@/content/airports';
-import { buildBreadcrumbJsonLd, buildLocaleAlternates } from '@/lib/jsonld';
+import { buildBreadcrumbJsonLd, buildLocalizedPageMetadata } from '@/lib/jsonld';
 import { siteMetadata } from '@/lib/site';
 import { getAirportPageCopy } from '@/locales/airports';
 import { locales, type Locale } from '@/locales/config';
@@ -27,11 +27,10 @@ export async function generateMetadata({ params }: AirportsIndexProps): Promise<
 
   const copy = getAirportPageCopy(locale);
 
-  return {
+  return buildLocalizedPageMetadata(locale, '/airports', {
     title: copy.otherAirportsTitle,
-    description: copy.intro(featuredAirports[0].airportName[locale], featuredAirports[0].city[locale]),
-    alternates: buildLocaleAlternates(locale, '/airports'),
-  };
+    description: copy.intro(featuredAirports[0].airportName[locale], featuredAirports[0].city[locale])
+  });
 }
 
 export default async function AirportsIndexPage({ params }: AirportsIndexProps) {
