@@ -62,7 +62,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text2">Eventos IB3456</text>
+     id="text2">Jaunts IB3456</text>
   <!-- Flight Info Banner -->
   <rect
      x="20"
@@ -87,7 +87,7 @@
      font-family="system-ui, -apple-system, sans-serif"
      font-size="12"
      fill="#64748B"
-     id="text4">Hoy 15:30 • 8 eventos disponibles</text>
+     id="text4">Hoy 15:30 • 8 Jaunts disponibles</text>
   <!-- Event Card 1 -->
   <g
      transform="translate(20, 155)"

@@ -376,8 +376,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Conecta con quien conoce la zona",
-          "description": "La insignia de local ayuda a identificar viajeros que vuelven a su ciudad y pueden compartir consejos.",
+          "title": "Aeropuerto habitual y destino",
+          "description": "La insignia Local indica que el código del aeropuerto habitual declarado en el perfil coincide con el del aeropuerto de destino del vuelo.",
           "iconName": "globe"
         },
         {
@@ -448,7 +448,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Encuentra viajeros de tu vuelo",
-          "description": "Añade número y fecha. Comprueba destino y horarios antes de conectar."
+          "description": "Añade el número y la fecha del vuelo y comprueba el destino y el horario. Un Jaunt es un plan para compartir el traslado desde el aeropuerto de llegada con pasajeros de tu mismo vuelo."
         },
         {
           "title": "3. Decide con quién compartir",
@@ -501,9 +501,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Planes',
-          title: 'Elige el plan que encaja contigo',
-          description: 'Compara los eventos disponibles para tu vuelo antes de unirte.',
+          badge: 'Jaunts',
+          title: 'Explora los Jaunts de tu vuelo',
+          description: 'La demo muestra cómo comparar Jaunts para el traslado desde el aeropuerto.',
           image: '/images/mockups/es/mockup-events-list.svg',
         },
         {
@@ -916,8 +916,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Connect with local knowledge",
-          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "title": "Home airport and destination",
+          "description": "The Local badge shows that the home airport code listed in a traveller’s profile matches the code of the flight’s destination airport.",
           "iconName": "globe"
         },
         {
@@ -987,7 +987,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Find people on your flight",
-          "description": "Add the flight number and date. Check destinations and timing before connecting."
+          "description": "Add your flight number and date, then check the destination and timing. A Jaunt is a plan to share ground transport from the arrival airport with passengers on your flight."
         },
         {
           "title": "3. Choose your travel companions",
@@ -1039,9 +1039,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Plans',
-          title: 'Choose a plan that suits you',
-          description: 'Compare available events for your flight before joining.',
+          badge: 'Jaunts',
+          title: 'Explore Jaunts for your flight',
+          description: 'The demo shows how passengers compare Jaunts for their airport transfer.',
           image: '/images/mockups/en/mockup-events-list.svg',
         },
         {
@@ -1450,8 +1450,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Ortskenntnis nutzen",
-          "description": "Das Local-Abzeichen kennzeichnet Reisende, die nach Hause zurückkehren und Tipps geben können.",
+          "title": "Heimat- und Zielflughafen",
+          "description": "Das Local-Abzeichen zeigt, dass der im Profil angegebene Code des Heimatflughafens mit dem Code des Zielflughafens übereinstimmt.",
           "iconName": "globe"
         },
         {
@@ -1521,7 +1521,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Reisende deines Flugs finden",
-          "description": "Füge Flugnummer und Datum hinzu. Prüfe Ziel und Zeiten, bevor du Kontakt aufnimmst."
+          "description": "Füge Flugnummer und Datum hinzu und prüfe Ziel und Flugzeiten. Ein Jaunt ist ein Plan für einen gemeinsamen Transfer vom Zielflughafen mit anderen Reisenden auf deinem Flug."
         },
         {
           "title": "3. Deine Mitreisenden auswählen",
@@ -1573,10 +1573,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Pläne',
-          title: 'Den passenden Plan wählen',
+          badge: 'Jaunts',
+          title: 'Entdecke Jaunts für deinen Flug',
           description:
-            'Vergleiche verfügbare Events für deinen Flug, bevor du dich anschließt.',
+            'Die Demo zeigt, wie Reisende Jaunts für ihren Flughafentransfer vergleichen.',
           image: '/images/mockups/de/mockup-events-list.svg',
         },
         {
@@ -1992,8 +1992,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Profitez des conseils locaux",
-          "description": "Le badge local identifie les voyageurs qui rentrent chez eux et peuvent partager des conseils.",
+          "title": "Aéroport habituel et destination",
+          "description": "Le badge Local indique que le code de l’aéroport habituel renseigné dans le profil correspond à celui de l’aéroport de destination du vol.",
           "iconName": "globe"
         },
         {
@@ -2063,7 +2063,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Trouvez les voyageurs de votre vol",
-          "description": "Ajoutez le numéro et la date. Vérifiez les destinations et les horaires avant de prendre contact."
+          "description": "Ajoutez le numéro et la date du vol, puis vérifiez la destination et les horaires. Un Jaunt est un projet de trajet partagé depuis l’aéroport d’arrivée avec des passagers de votre vol."
         },
         {
           "title": "3. Choisissez vos compagnons",
@@ -2115,10 +2115,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Plans',
-          title: 'Choisissez le plan qui vous convient',
+          badge: 'Jaunts',
+          title: 'Découvrez les Jaunts de votre vol',
           description:
-            'Comparez les événements disponibles pour votre vol avant de rejoindre le groupe.',
+            'La démo montre comment comparer les Jaunts pour le transfert depuis l’aéroport.',
           image: '/images/mockups/fr/mockup-events-list.svg',
         },
         {
