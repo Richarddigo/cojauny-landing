@@ -24,6 +24,10 @@ navegador. El mismo patrón se aplica a `/support` y a sus variantes localizadas
 
 ## Validación local
 
+Ejecuta `npm run docs:check` para comprobar los enlaces y anclas de las guías
+vigentes, las referencias a scripts y la configuración versionada de GitHub
+y Vercel.
+
 ```sh
 npm run lint
 npm run type-check

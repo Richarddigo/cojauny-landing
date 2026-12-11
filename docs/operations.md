@@ -64,21 +64,28 @@ npm run test:ci -- --runInBand --runTestsByPath __tests__/submission-idempotency
 
 ## Operar la cola de correo
 
-Los despliegues Git de Vercel están deshabilitados en
-[`vercel.json`](../vercel.json). El [workflow de correo](../.github/workflows/mail-outbox.yml)
-conserva únicamente el disparador manual. Cualquier ejecución alojada requiere
-permiso expreso para ese repositorio, trabajo, revisión y alcance. Consulta la
-[política del propietario](../AGENTS.md) antes de usarlo. La instrucción de
-programar reintentos que aparece en el preflight y el runbook histórico quedó
-sustituida por esa política.
+GitHub Actions permanece deshabilitado. El workflow de correo conserva
+únicamente el disparador manual y Vercel tiene deshabilitados los despliegues
+desde Git. [Política del propietario](../AGENTS.md) ·
+[Workflow de correo](../.github/workflows/mail-outbox.yml) ·
+[Configuración de Vercel](../vercel.json).
 
-La [ruta interna de correo](../src/app/api/internal/mail-outbox/route.ts) permite
-consultar el estado con `GET` y solicitar reintentos con `POST`. La consulta
-devuelve el número de pendientes, la antigüedad del más antiguo y el máximo de
-intentos. El [script operativo](../scripts/retry-mail-outbox.mjs) se dirige a
-producción y puede enviar correos pendientes. Se reserva para intervenciones
-autorizadas. Revisa por separado el estado de la cola y el del proveedor antes
-de reintentar un envío que ya podría haberse entregado.
+La ruta interna de correo permite consultar el número de pendientes, la
+antigüedad del más antiguo y el máximo de intentos mediante un `GET`
+autenticado. Revisa ese estado y el del proveedor antes de reintentar un
+correo que ya podría haberse entregado.
+[Ruta interna de correo](../src/app/api/internal/mail-outbox/route.ts).
+
+Para un reintento manual, obtén autorización expresa para esa intervención en
+producción. Desde la raíz del repositorio, ejecuta el script local con
+`MAIL_OUTBOX_SECRET` disponible en el entorno del proceso. El script envía
+un `POST` autenticado al endpoint de producción, que puede enviar correos
+pendientes, y consulta el estado posterior con `GET`.
+[Script operativo](../scripts/retry-mail-outbox.mjs).
+
+```sh
+node scripts/retry-mail-outbox.mjs
+```
 
 Si una publicación falla, conserva la cola y las solicitudes registradas.
 Evalúa la reversión de la versión desplegada con el responsable del entorno.
