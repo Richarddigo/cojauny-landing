@@ -41,16 +41,23 @@ npm run build
 npm run start -- --hostname localhost --port 3000
 ```
 
-Con el servidor en marcha, ejecuta en otra terminal las pruebas de portada y
-soporte. La selección usa los proyectos `chromium` y `mobile` definidos en la
-configuración de Playwright.
+Con el servidor en marcha, ejecuta en otra terminal las pruebas de portada,
+soporte y formularios. Playwright usa los perfiles `chromium` (Chrome de
+escritorio) y `mobile` (Pixel 5).
 
 ```sh
-PLAYWRIGHT_BASE_URL=http://localhost:3000 npm run test:e2e -- --workers=1 landing.locales.spec.ts accessibility.spec.ts menu.focus.spec.ts menu.spec.ts language.switcher.spec.ts support.spec.ts
+PLAYWRIGHT_BASE_URL=http://localhost:3000 npm run test:e2e -- --workers=1 \
+  landing.locales.spec.ts accessibility.spec.ts menu.focus.spec.ts \
+  menu.spec.ts language.switcher.spec.ts support.spec.ts forms.native-submission.spec.ts
 ```
 
-La entrega de correo y la disponibilidad de los proveedores se comprueban en
-el entorno correspondiente. [Configuración de Playwright](e2e/playwright.config.ts).
+Las pruebas de formularios usan datos sintéticos. Antes de que React active los
+formularios, comprueban que el navegador bloquea el envío y conserva la URL.
+Después, revisan la validación y verifican un único `POST` interceptado por
+formulario. La entrega de correo y la disponibilidad de los proveedores se
+comprueban en el entorno correspondiente.
+[Configuración de Playwright](e2e/playwright.config.ts) ·
+[Pruebas de formularios](e2e/tests/forms.native-submission.spec.ts).
 
 ## Guías del repositorio
 
