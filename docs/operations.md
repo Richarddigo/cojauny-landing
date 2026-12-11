@@ -62,6 +62,24 @@ desde la raíz del repositorio.
 npm run test:ci -- --runInBand --runTestsByPath __tests__/submission-idempotency.test.ts
 ```
 
+## Recuperar estadísticas de referidos
+
+La lista de espera enlaza a `/referral-recovery/{en,es,de,fr}`. La página usa el
+correo de inscripción y un código de un solo uso con 15 minutos de vigencia. El
+código viaja en el cuerpo de la solicitud y en el texto del correo. La página
+carece de analítica y el enlace del correo carece de identificadores. Una vez
+validado el código se emite la misma cookie firmada que ya autoriza la consulta
+de estadísticas. Una sesión activa de otro propietario se conserva.
+
+Antes de desplegar esta ruta, aplica la
+[migración de recuperación](../database/migrations/20261210-referral-recovery.sql)
+después de la cola de correo y la deduplicación, en el entorno autorizado. La
+ruta reutiliza Neon, Resend, Upstash, Turnstile y la firma de sesión. El
+procesamiento de la cola conserva la política operativa vigente. La aplicación
+genera el código al entregar el correo y la cola conserva el identificador de
+la solicitud y el idioma. Cambiar o anonimizar el correo invalida la solicitud
+pendiente.
+
 ## Operar la cola de correo
 
 GitHub Actions permanece deshabilitado. El workflow de correo conserva
