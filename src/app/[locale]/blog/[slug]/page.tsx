@@ -3,7 +3,6 @@ import { buildBlogAlternates } from '@/lib/blogAlternates';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -74,7 +73,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
     const post = getPost(locale, slug);
     const copy = getBlogCopy(locale);
-    const common = await getTranslations({ locale, namespace: 'common' });
 
     if (!post) {
         notFound();
@@ -123,11 +121,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                         className="relative h-22 w-22 opacity-90 drop-shadow-sm"
                         priority={true}
                     />
-                    <div className="mt-4 text-sm text-studio-muted">
-                        <strong>
-                            {common('airportSavingsBadge')}
-                        </strong>
-                    </div>
                 </div>
             </div>
             <div className="prose prose-invert prose-lg mt-10 max-w-none prose-headings:font-bold prose-headings:text-white prose-h1:text-3xl prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-xl prose-p:text-studio-muted prose-p:leading-relaxed prose-a:text-studio-accent prose-a:no-underline hover:prose-a:text-white hover:prose-a:underline prose-ul:list-disc prose-ol:list-decimal prose-li:text-studio-muted">
