@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
 import { routing } from './i18n/routing';
 
@@ -23,6 +23,10 @@ function assignHeroVariant(request: NextRequest): 'trust' | 'savings' {
 }
 
 export default function proxy(request: NextRequest) {
+  // The root association must bypass locale routing and experiment cookies.
+  if (request.nextUrl.pathname === '/apple-app-site-association') {
+    return NextResponse.next();
+  }
   const response = intlMiddleware(request);
 
   if (request.cookies.get('cojauny_analytics_consent')?.value !== 'granted') return response;
