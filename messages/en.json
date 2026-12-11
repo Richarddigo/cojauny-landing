@@ -599,20 +599,20 @@
   },
   "docs": {
     "sdkPlan": {
-      "title": "SDK Integration Guide",
-      "intro": "Follow this roadmap to connect Cojauny with your apps and systems using our SDK and serverless functions.",
+      "title": "SDK roadmap",
+      "intro": "This roadmap describes planned integrations. A public SDK and its integration documentation are still pending.",
       "steps": [
         {
-          "title": "Prepare deep links",
-          "description": "Define universal schemes (iOS/Android) and reserve paths for Cojauny invitations."
+          "title": "Coordination in v1",
+          "description": "Cojauny helps passengers on the same flight coordinate a Jaunt for their airport transfer. Participants agree and settle costs outside Cojauny."
         },
         {
-          "title": "Configure the database",
-          "description": "Create tables, enable per-project RLS, and deploy `send-beta-email` with your credentials."
+          "title": "Integrations deferred to v2",
+          "description": "Bookings, Jaunt payments and operator-linked Enterprise, API and white-label offerings are deferred to v2. Availability and timing are still to be decided."
         },
         {
-          "title": "Implement listeners",
-          "description": "Use edge functions or webhooks to notify your apps about approvals or capacity changes."
+          "title": "Integration documentation",
+          "description": "Specifications and access requirements will be defined before an integration is offered."
         }
       ]
     }
@@ -620,12 +620,12 @@
   "legal": {
     "privacy": {
       "title": "Privacy and Data Protection Policy",
-      "intro": "At Cojauny, we take your privacy seriously. This policy details how we collect, use, protect, and manage your personal data in compliance with GDPR and other applicable regulations.",
+      "intro": "This notice describes how Cojauny handles personal data. The operational details of the policy are under review.",
       "updatedAt": "Last updated: May 25, 2026",
       "sections": [
         {
           "heading": "1. Data Controller",
-          "body": "The data controller is Cojauny Studio - Richard Díaz González (\"Cojauny\"), operating from Spain. You can contact our Data Protection Officer (DPO) at support@cojauny.com."
+          "body": "The data controller is Richard Díaz González, the operator of Cojauny in Karlsruhe, Germany. For privacy enquiries, email cojauny@cojauny.com."
         },
         {
           "heading": "2. Categories of Data Collected",
@@ -645,7 +645,7 @@
         },
         {
           "heading": "6. User Rights",
-          "body": "You can access, rectify, erase, restrict, object, and port your data by writing to support@cojauny.com. You have the right to lodge a complaint with the AEPD (www.aepd.es)."
+          "body": "To exercise your rights of access, rectification, erasure, restriction, objection or portability, email cojauny@cojauny.com. You may contact the competent data protection authority."
         },
         {
           "heading": "7. Security",
@@ -656,7 +656,7 @@
           "body": "The app may request access to: Camera/Gallery (uploading photos), Location (coordination), and Notifications. You can revoke these permissions in your device settings."
         }
       ],
-      "contact": "DPO: support@cojauny.com | Response within 24h"
+      "contact": "Privacy: cojauny@cojauny.com"
     },
     "cookies": {
       "title": "Cookie Policy",
@@ -720,16 +720,16 @@
     },
     "accountDeletion": {
       "title": "Account and data deletion",
-      "intro": "How to request deletion of your Cojauny account and what data is removed. This page meets Google Play and GDPR erasure requirements.",
+      "intro": "You can request deletion of your Cojauny account in the app or by email if you have lost access.",
       "updatedAt": "Last updated: June 1, 2026",
       "sections": [
         {
           "heading": "1. Delete your account in the app (recommended)",
-          "body": "Open the Cojauny app and sign in. Go to Settings → Account → Delete account, then confirm in the dialog. If you use Google Sign-In, you may need to re-authenticate (Firebase security requirement). Deletion is permanent and cannot be undone."
+          "body": "Sign in to the app and go to Settings → Account → Delete account. Read the notice, confirm, then type the word shown in the second dialog. If the app asks you to sign in again, do so before continuing. Completed deletion is permanent."
         },
         {
           "heading": "2. Request without app access",
-          "body": "If you cannot use the app, email support@cojauny.com from the address linked to your account with the subject “Account deletion”. Include your registered email or username. We will respond within 30 days and verify your identity before processing the request."
+          "body": "If you cannot use the app, email support@cojauny.com from the address linked to your account with the subject “Account deletion”. Include your registered email or username. We may ask you to verify that the account is yours."
         },
         {
           "heading": "3. Data that is deleted",
@@ -737,11 +737,11 @@
         },
         {
           "heading": "4. Data that may be kept temporarily",
-          "body": "We may retain for a limited period: technical and security logs (up to 12 months), encrypted backup copies until the next purge cycle, and data required by law (up to 5 years under applicable Spanish law). Aggregated or anonymized data that cannot identify you may be kept for statistics."
+          "body": "Some technical and security records, backups and data subject to retention obligations may remain after account deletion. Ask the privacy contact about the scope of retention."
         },
         {
-          "heading": "5. Timeline and confirmation",
-          "body": "In-app deletion usually completes within minutes. Email requests are processed within 30 days. You will receive email confirmation when deletion is complete, unless the address is no longer reachable."
+          "heading": "5. Request status",
+          "body": "The app distinguishes between an accepted request and a deleted account. If the request has been accepted, deletion may still be in progress. For updates on a request sent by email, reply in the same thread."
         }
       ],
       "contact": "Need help? support@cojauny.com · Privacy policy: /legal/privacy · Terms: /legal/terms"
@@ -802,7 +802,7 @@
     },
     "subprocessors": {
       "title": "Subprocessors",
-      "intro": "External providers.",
+      "intro": "Historical list of external providers. The current inventory, processing regions and provider terms are under review.",
       "updatedAt": "May 25, 2026",
       "fieldLabels": {
         "purpose": "Purpose",
