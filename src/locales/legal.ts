@@ -62,12 +62,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
   es: {
     privacy: {
       title: 'Política de Privacidad y Protección de Datos',
-      intro: 'En Cojauny, nos tomamos su privacidad muy en serio. Esta política detalla cómo recopilamos, utilizamos, protegemos y gestionamos sus datos personales de conformidad con el RGPD y otras normativas aplicables.',
+      intro: 'Este aviso describe el tratamiento de datos personales en Cojauny. Los detalles operativos de la política están en revisión.',
       updatedAt: 'Última actualización: 25 de mayo de 2026',
       sections: [
         {
           heading: '1. Responsable del Tratamiento',
-          body: 'El responsable del tratamiento de sus datos es Cojauny Studio - Richard Díaz González ("Cojauny"), con operaciones en España. Puede contactar con nuestro Delegado de Protección de Datos (DPO) en support@cojauny.com.'
+          body: 'Richard Díaz González, operador de Cojauny en Karlsruhe (Alemania), es el responsable del tratamiento. Para consultas de privacidad, escriba a cojauny@cojauny.com.'
         },
         {
           heading: '2. Categorías de Datos Recopilados',
@@ -87,7 +87,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         },
         {
           heading: '6. Derechos del Usuario',
-          body: 'Puede acceder, rectificar, suprimir, limitar, oponerse y portar sus datos escribiendo a support@cojauny.com. Tiene derecho a reclamar ante la AEPD (www.aepd.es).'
+          body: 'Para ejercer sus derechos de acceso, rectificación, supresión, limitación, oposición o portabilidad, escriba a cojauny@cojauny.com. Puede dirigirse a la autoridad de protección de datos competente.'
         },
         {
           heading: '7. Seguridad',
@@ -98,7 +98,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
           body: 'La app puede solicitar acceso a: Cámara/Galería (para subir fotos), Ubicación (coordinación), y Notificaciones. Puede revocar estos permisos en los ajustes de su móvil.'
         }
       ],
-      contact: 'DPO: support@cojauny.com | Respuesta en 24h'
+      contact: 'Privacidad: cojauny@cojauny.com'
     },
     cookies: {
       title: 'Política de Cookies',
@@ -163,18 +163,18 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     accountDeletion: {
       title: 'Eliminación de cuenta y datos',
       intro:
-        'Esta página describe cómo solicitar la eliminación de su cuenta de Cojauny y qué datos se borran. Cumple con los requisitos de Google Play y del RGPD para el derecho de supresión.',
+        'Puede solicitar la eliminación de su cuenta de Cojauny desde la app o por correo si ha perdido el acceso.',
       updatedAt: 'Última actualización: 1 de junio de 2026',
       sections: [
         {
           heading: '1. Eliminar la cuenta desde la app (recomendado)',
           body:
-            'Abra la app Cojauny e inicie sesión. Vaya a Ajustes → Cuenta → Eliminar cuenta. Confirme en el diálogo. Si usa inicio de sesión con Google, puede que deba volver a autenticarse (requisito de seguridad de Firebase). La eliminación es definitiva y no se puede deshacer.'
+            'Inicie sesión en la app y vaya a Ajustes → Cuenta → Eliminar cuenta. Lea el aviso, confirme y escriba la palabra que muestra el segundo diálogo. Si la app le pide volver a iniciar sesión, hágalo antes de continuar. La eliminación completada es definitiva.'
         },
         {
           heading: '2. Solicitud sin acceso a la app',
           body:
-            'Si no puede acceder a la app, envíe un correo desde la dirección asociada a su cuenta a support@cojauny.com con el asunto «Eliminación de cuenta». Incluya su nombre de usuario o email registrado. Responderemos en un plazo máximo de 30 días y verificaremos su identidad antes de procesar la solicitud.'
+            'Si no puede acceder a la app, escriba desde la dirección asociada a su cuenta a support@cojauny.com con el asunto «Eliminación de cuenta». Incluya su nombre de usuario o el correo registrado. Es posible que le pidamos que verifique que la cuenta es suya.'
         },
         {
           heading: '3. Datos que se eliminan',
@@ -184,12 +184,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         {
           heading: '4. Datos que pueden conservarse temporalmente',
           body:
-            'Podemos conservar durante un periodo limitado: registros técnicos y de seguridad (hasta 12 meses), copias de respaldo cifradas hasta el siguiente ciclo de purga, y datos bloqueados por obligación legal (hasta 5 años según la normativa aplicable en España). Los datos agregados o anonimizados que no permitan identificarle pueden conservarse con fines estadísticos.'
+            'Ciertos registros técnicos y de seguridad, copias de seguridad y datos sujetos a obligaciones de conservación pueden permanecer después de eliminar la cuenta. Para consultar el alcance de la conservación, escriba al contacto de privacidad.'
         },
         {
-          heading: '5. Plazo y confirmación',
+          heading: '5. Estado de la solicitud',
           body:
-            'La eliminación en la app suele completarse en pocos minutos. Las solicitudes por correo se procesan en un máximo de 30 días. Recibirá confirmación por email cuando la eliminación haya finalizado, salvo que la dirección ya no esté operativa.'
+            'La app distingue entre «solicitud aceptada» y «cuenta eliminada». Si la solicitud está aceptada, el borrado puede seguir en curso. Para consultar el estado de una solicitud hecha por correo, continúe en el mismo hilo.'
         }
       ],
       contact:
@@ -251,7 +251,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     },
     subprocessors: {
       title: 'Subprocesadores',
-      intro: 'Proveedores externos.',
+      intro: 'Listado histórico de proveedores externos. El inventario vigente, las regiones de tratamiento y las condiciones de cada proveedor están en revisión.',
       updatedAt: '25 de mayo de 2026',
       fieldLabels: {
         purpose: 'Finalidad',
@@ -290,12 +290,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
   en: {
     privacy: {
       title: 'Privacy and Data Protection Policy',
-      intro: 'At Cojauny, we take your privacy seriously. This policy details how we collect, use, protect, and manage your personal data in compliance with GDPR and other applicable regulations.',
+      intro: 'This notice describes how Cojauny handles personal data. The operational details of the policy are under review.',
       updatedAt: 'Last updated: May 25, 2026',
       sections: [
         {
           heading: '1. Data Controller',
-          body: 'The data controller is Cojauny Studio - Richard Díaz González ("Cojauny"), operating from Spain. You can contact our Data Protection Officer (DPO) at support@cojauny.com.'
+          body: 'The data controller is Richard Díaz González, the operator of Cojauny in Karlsruhe, Germany. For privacy enquiries, email cojauny@cojauny.com.'
         },
         {
           heading: '2. Categories of Data Collected',
@@ -315,7 +315,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         },
         {
           heading: '6. User Rights',
-          body: 'You can access, rectify, erase, restrict, object, and port your data by writing to support@cojauny.com. You have the right to lodge a complaint with the AEPD (www.aepd.es).'
+          body: 'To exercise your rights of access, rectification, erasure, restriction, objection or portability, email cojauny@cojauny.com. You may contact the competent data protection authority.'
         },
         {
           heading: '7. Security',
@@ -326,7 +326,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
           body: 'The app may request access to: Camera/Gallery (uploading photos), Location (coordination), and Notifications. You can revoke these permissions in your device settings.'
         }
       ],
-      contact: 'DPO: support@cojauny.com | Response within 24h'
+      contact: 'Privacy: cojauny@cojauny.com'
     },
     cookies: {
       title: 'Cookie Policy',
@@ -391,18 +391,18 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     accountDeletion: {
       title: 'Account and data deletion',
       intro:
-        'How to request deletion of your Cojauny account and what data is removed. This page meets Google Play and GDPR erasure requirements.',
+        'You can request deletion of your Cojauny account in the app or by email if you have lost access.',
       updatedAt: 'Last updated: June 1, 2026',
       sections: [
         {
           heading: '1. Delete your account in the app (recommended)',
           body:
-            'Open the Cojauny app and sign in. Go to Settings → Account → Delete account, then confirm in the dialog. If you use Google Sign-In, you may need to re-authenticate (Firebase security requirement). Deletion is permanent and cannot be undone.'
+            'Sign in to the app and go to Settings → Account → Delete account. Read the notice, confirm, then type the word shown in the second dialog. If the app asks you to sign in again, do so before continuing. Completed deletion is permanent.'
         },
         {
           heading: '2. Request without app access',
           body:
-            'If you cannot use the app, email support@cojauny.com from the address linked to your account with the subject “Account deletion”. Include your registered email or username. We will respond within 30 days and verify your identity before processing the request.'
+            'If you cannot use the app, email support@cojauny.com from the address linked to your account with the subject “Account deletion”. Include your registered email or username. We may ask you to verify that the account is yours.'
         },
         {
           heading: '3. Data that is deleted',
@@ -412,12 +412,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         {
           heading: '4. Data that may be kept temporarily',
           body:
-            'We may retain for a limited period: technical and security logs (up to 12 months), encrypted backup copies until the next purge cycle, and data required by law (up to 5 years under applicable Spanish law). Aggregated or anonymized data that cannot identify you may be kept for statistics.'
+            'Some technical and security records, backups and data subject to retention obligations may remain after account deletion. Ask the privacy contact about the scope of retention.'
         },
         {
-          heading: '5. Timeline and confirmation',
+          heading: '5. Request status',
           body:
-            'In-app deletion usually completes within minutes. Email requests are processed within 30 days. You will receive email confirmation when deletion is complete, unless the address is no longer reachable.'
+            'The app distinguishes between an accepted request and a deleted account. If the request has been accepted, deletion may still be in progress. For updates on a request sent by email, reply in the same thread.'
         }
       ],
       contact:
@@ -479,7 +479,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     },
     subprocessors: {
       title: 'Subprocessors',
-      intro: 'External providers.',
+      intro: 'Historical list of external providers. The current inventory, processing regions and provider terms are under review.',
       updatedAt: 'May 25, 2026',
       fieldLabels: {
         purpose: 'Purpose',
@@ -518,12 +518,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
   de: {
     privacy: {
       title: 'Datenschutz- und Datensicherheitsrichtlinie',
-      intro: 'Bei Cojauny nehmen wir Ihre Privatsphäre sehr ernst. Diese Richtlinie erläutert, wie wir Ihre personenbezogenen Daten gemäß DSGVO verwalten.',
+      intro: 'Dieser Hinweis beschreibt den Umgang von Cojauny mit personenbezogenen Daten. Die betrieblichen Einzelheiten der Richtlinie werden derzeit überprüft.',
       updatedAt: 'Letzte Aktualisierung: 25. Mai 2026',
       sections: [
         {
           heading: '1. Verantwortlicher',
-          body: 'Verantwortlicher ist Cojauny Studio - Richard Díaz González ("Cojauny"), Spanien. Kontakt DSB: support@cojauny.com.'
+          body: 'Verantwortlich ist Richard Díaz González, Betreiber von Cojauny in Karlsruhe, Deutschland. Fragen zum Datenschutz richten Sie an cojauny@cojauny.com.'
         },
         {
           heading: '2. Erfasste Datenkategorien',
@@ -543,7 +543,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         },
         {
           heading: '6. Nutzerrechte',
-          body: 'Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Übertragbarkeit via support@cojauny.com. Beschwerderecht bei der AEPD.'
+          body: 'Für Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Datenübertragbarkeit schreiben Sie an cojauny@cojauny.com. Sie können sich an die zuständige Datenschutzaufsichtsbehörde wenden.'
         },
         {
           heading: '7. Sicherheit',
@@ -554,7 +554,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
           body: 'App fragt nach: Kamera/Galerie (Fotos), Standort (Koordination), Benachrichtigungen. Widerruf in Geräteeinstellungen möglich.'
         }
       ],
-      contact: 'DSB: support@cojauny.com | Antwort in 24h'
+      contact: 'Datenschutz: cojauny@cojauny.com'
     },
     cookies: {
       title: 'Cookie-Richtlinie',
@@ -619,18 +619,18 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     accountDeletion: {
       title: 'Kontolöschung und Daten',
       intro:
-        'So fordern Sie die Löschung Ihres Cojauny-Kontos an und welche Daten entfernt werden. Diese Seite erfüllt die Anforderungen von Google Play und die DSGVO (Recht auf Löschung).',
+        'Die Löschung Ihres Cojauny-Kontos können Sie in der App oder bei fehlendem Zugang per E-Mail beantragen.',
       updatedAt: 'Zuletzt aktualisiert: 1. Juni 2026',
       sections: [
         {
           heading: '1. Konto in der App löschen (empfohlen)',
           body:
-            'Öffnen Sie die Cojauny-App und melden Sie sich an. Gehen Sie zu Einstellungen → Konto → Konto löschen und bestätigen Sie im Dialog. Bei Google-Anmeldung kann eine erneute Authentifizierung nötig sein. Die Löschung ist endgültig.'
+            'Melden Sie sich in der App an und öffnen Sie Einstellungen → Konto → Konto löschen. Lesen und bestätigen Sie den Hinweis und geben Sie anschließend das im zweiten Dialog angezeigte Wort ein. Melden Sie sich erneut an, wenn die App Sie dazu auffordert. Eine abgeschlossene Löschung ist endgültig.'
         },
         {
           heading: '2. Anfrage ohne App-Zugang',
           body:
-            'Senden Sie eine E-Mail von der mit dem Konto verknüpften Adresse an support@cojauny.com mit dem Betreff „Kontolöschung“. Wir antworten innerhalb von 30 Tagen und prüfen Ihre Identität vor der Bearbeitung.'
+            'Schreiben Sie von der mit dem Konto verknüpften Adresse an support@cojauny.com. Verwenden Sie den Betreff „Kontolöschung“ und nennen Sie Ihre registrierte E-Mail-Adresse oder Ihren Benutzernamen. Gegebenenfalls bitten wir Sie, zu bestätigen, dass das Konto Ihnen gehört.'
         },
         {
           heading: '3. Gelöschte Daten',
@@ -640,12 +640,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         {
           heading: '4. Vorübergehend aufbewahrte Daten',
           body:
-            'Begrenzt können bleiben: technische und Sicherheitsprotokolle (bis 12 Monate), verschlüsselte Backups bis zur nächsten Bereinigung und gesetzlich erforderliche Daten (bis 5 Jahre nach spanischem Recht). Anonymisierte Statistiken ohne Identifizierung können bleiben.'
+            'Einige technische und sicherheitsbezogene Protokolle, Sicherungskopien und Daten mit Aufbewahrungspflichten können nach der Kontolöschung bestehen bleiben. Wenden Sie sich bei Fragen zur Aufbewahrung an den Datenschutzkontakt.'
         },
         {
-          heading: '5. Frist und Bestätigung',
+          heading: '5. Status des Antrags',
           body:
-            'Die Löschung in der App dauert in der Regel wenige Minuten. E-Mail-Anfragen innerhalb von 30 Tagen. Sie erhalten eine Bestätigung per E-Mail, sofern die Adresse erreichbar ist.'
+            'Die App unterscheidet zwischen einem angenommenen Antrag und einem gelöschten Konto. Bei einem angenommenen Antrag kann die Löschung noch laufen. Wenn Sie den Antrag per E-Mail gestellt haben, fragen Sie im selben E-Mail-Verlauf nach dem Status.'
         }
       ],
       contact:
@@ -707,7 +707,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     },
     subprocessors: {
       title: 'Unterauftragsverarbeiter',
-      intro: 'Externe Anbieter.',
+      intro: 'Historische Liste externer Anbieter. Das aktuelle Verzeichnis, die Verarbeitungsregionen und die Bedingungen der Anbieter werden derzeit überprüft.',
       updatedAt: '25. Mai 2026',
       fieldLabels: {
         purpose: 'Zweck',
@@ -746,12 +746,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
   fr: {
     privacy: {
       title: 'Politique de Confidentialité',
-      intro: 'Chez Cojauny, nous prenons votre vie privée au sérieux. Cette politique détaille la gestion de vos données selon le RGPD.',
+      intro: 'Cette notice présente le traitement des données personnelles par Cojauny. Les modalités opérationnelles de cette politique sont en cours de vérification.',
       updatedAt: 'Dernière mise à jour : 25 mai 2026',
       sections: [
         {
           heading: '1. Responsable du Traitement',
-          body: 'Responsable : Cojauny Studio - Richard Díaz González ("Cojauny"), Espagne. Contact DPO : support@cojauny.com.'
+          body: 'Le responsable du traitement est Richard Díaz González, exploitant de Cojauny à Karlsruhe, en Allemagne. Pour toute question de confidentialité, écrivez à cojauny@cojauny.com.'
         },
         {
           heading: '2. Données Collectées',
@@ -771,7 +771,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         },
         {
           heading: '6. Droits',
-          body: 'Accès, rectification, suppression, limitation, opposition, portabilité via support@cojauny.com. Réclamation auprès de l\'AEPD.'
+          body: 'Pour exercer vos droits d’accès, de rectification, d’effacement, de limitation, d’opposition ou de portabilité, écrivez à cojauny@cojauny.com. Vous pouvez vous adresser à l’autorité de protection des données compétente.'
         },
         {
           heading: '7. Sécurité',
@@ -782,7 +782,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
           body: 'L\'app demande : Caméra/Galerie (photos), Localisation (coordination), Notifications. Révocable dans les réglages.'
         }
       ],
-      contact: 'DPO : support@cojauny.com | Réponse sous 24h'
+      contact: 'Confidentialité : cojauny@cojauny.com'
     },
     cookies: {
       title: 'Politique de Cookies',
@@ -847,18 +847,18 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     accountDeletion: {
       title: 'Suppression du compte et des données',
       intro:
-        'Comment demander la suppression de votre compte Cojauny et quelles données sont effacées. Cette page répond aux exigences Google Play et au RGPD (droit à l\'effacement).',
+        'Demandez la suppression de votre compte Cojauny dans l’application ou par e-mail si vous avez perdu l’accès.',
       updatedAt: 'Dernière mise à jour : 1 juin 2026',
       sections: [
         {
           heading: '1. Supprimer le compte dans l\'app (recommandé)',
           body:
-            'Ouvrez l\'app Cojauny et connectez-vous. Allez dans Réglages → Compte → Supprimer le compte, puis confirmez. Avec Google Sign-In, une ré-authentification peut être requise. La suppression est définitive.'
+            'Connectez-vous dans l’application et ouvrez Réglages → Compte → Supprimer le compte. Lisez et confirmez l’avertissement, puis saisissez le mot affiché dans la seconde boîte de dialogue. Si l’application vous invite à vous reconnecter, faites-le avant de continuer. Une suppression terminée est définitive.'
         },
         {
           heading: '2. Demande sans accès à l\'app',
           body:
-            'Envoyez un e-mail depuis l\'adresse liée au compte à support@cojauny.com avec l\'objet « Suppression de compte ». Réponse sous 30 jours après vérification d\'identité.'
+            'Écrivez à support@cojauny.com depuis l’adresse associée au compte, avec l’objet « Suppression de compte ». Indiquez votre adresse enregistrée ou votre nom d’utilisateur. Nous pourrons vous demander de vérifier que le compte vous appartient.'
         },
         {
           heading: '3. Données supprimées',
@@ -868,12 +868,12 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
         {
           heading: '4. Données conservées temporairement',
           body:
-            'Peuvent être conservées : journaux techniques et de sécurité (jusqu\'à 12 mois), sauvegardes chiffrées jusqu\'au prochain cycle de purge, et données exigées par la loi (jusqu\'à 5 ans selon le droit espagnol). Les données agrégées anonymisées peuvent être conservées à des fins statistiques.'
+            'Certains journaux techniques et de sécurité, sauvegardes et données soumises à des obligations de conservation peuvent subsister après la suppression du compte. Pour connaître le périmètre de conservation, contactez le service chargé de la confidentialité.'
         },
         {
-          heading: '5. Délai et confirmation',
+          heading: '5. État de la demande',
           body:
-            'La suppression dans l\'app prend généralement quelques minutes. Les demandes par e-mail sous 30 jours. Confirmation par e-mail lorsque c\'est terminé, sauf adresse injoignable.'
+            'L’application distingue une demande acceptée d’un compte supprimé. Si la demande est acceptée, la suppression peut encore être en cours. Pour suivre une demande envoyée par e-mail, répondez dans le même fil.'
         }
       ],
       contact:
@@ -935,7 +935,7 @@ const legalCopy: Record<Locale, ExtendedLegalCopy> = {
     },
     subprocessors: {
       title: 'Sous-traitants',
-      intro: 'Fournisseurs externes.',
+      intro: 'Liste historique des fournisseurs externes. L’inventaire actuel, les régions de traitement et les conditions des fournisseurs sont en cours de vérification.',
       updatedAt: '25 mai 2026',
       fieldLabels: {
         purpose: 'Finalité',

@@ -599,20 +599,20 @@
   },
   "docs": {
     "sdkPlan": {
-      "title": "Guide d’intégration SDK",
-      "intro": "Suivez cette feuille de route pour connecter Cojauny à vos apps et systèmes via notre SDK et fonctions serverless.",
+      "title": "Feuille de route du SDK",
+      "intro": "Cette feuille de route décrit les intégrations prévues. Le SDK public et sa documentation d’intégration sont encore en attente.",
       "steps": [
         {
-          "title": "Préparer les deep links",
-          "description": "Définissez des schémas universels (iOS/Android) et réservez des routes pour les invitations Cojauny."
+          "title": "Coordination en v1",
+          "description": "Cojauny aide les passagers d’un même vol à organiser leur transfert aéroport dans un Jaunt. Les participants conviennent des frais et les règlent en dehors de Cojauny."
         },
         {
-          "title": "Configurer la base de données",
-          "description": "Créez les tables, activez RLS par projet et déployez `send-beta-email` avec vos identifiants."
+          "title": "Intégrations reportées à la v2",
+          "description": "Les réservations, les paiements des Jaunts et les offres Enterprise, API et en marque blanche liées aux transporteurs sont reportés à la v2. Leur disponibilité et leur calendrier restent à définir."
         },
         {
-          "title": "Implémenter les listeners",
-          "description": "Utilisez des edge functions ou webhooks pour notifier vos apps des approbations ou changements."
+          "title": "Documentation d’intégration",
+          "description": "Les spécifications et les conditions d’accès seront définies avant de proposer une intégration."
         }
       ]
     }
@@ -620,12 +620,12 @@
   "legal": {
     "privacy": {
       "title": "Politique de Confidentialité",
-      "intro": "Chez Cojauny, nous prenons votre vie privée au sérieux. Cette politique détaille la gestion de vos données selon le RGPD.",
+      "intro": "Cette notice présente le traitement des données personnelles par Cojauny. Les modalités opérationnelles de cette politique sont en cours de vérification.",
       "updatedAt": "Dernière mise à jour : 25 mai 2026",
       "sections": [
         {
           "heading": "1. Responsable du Traitement",
-          "body": "Responsable : Cojauny Studio - Richard Díaz González (\"Cojauny\"), Espagne. Contact DPO : support@cojauny.com."
+          "body": "Le responsable du traitement est Richard Díaz González, exploitant de Cojauny à Karlsruhe, en Allemagne. Pour toute question de confidentialité, écrivez à cojauny@cojauny.com."
         },
         {
           "heading": "2. Données Collectées",
@@ -645,7 +645,7 @@
         },
         {
           "heading": "6. Droits",
-          "body": "Accès, rectification, suppression, limitation, opposition, portabilité via support@cojauny.com. Réclamation auprès de l'AEPD."
+          "body": "Pour exercer vos droits d’accès, de rectification, d’effacement, de limitation, d’opposition ou de portabilité, écrivez à cojauny@cojauny.com. Vous pouvez vous adresser à l’autorité de protection des données compétente."
         },
         {
           "heading": "7. Sécurité",
@@ -656,7 +656,7 @@
           "body": "L'app demande : Caméra/Galerie (photos), Localisation (coordination), Notifications. Révocable dans les réglages."
         }
       ],
-      "contact": "DPO : support@cojauny.com | Réponse sous 24h"
+      "contact": "Confidentialité : cojauny@cojauny.com"
     },
     "cookies": {
       "title": "Politique de Cookies",
@@ -720,16 +720,16 @@
     },
     "accountDeletion": {
       "title": "Suppression du compte et des données",
-      "intro": "Comment demander la suppression de votre compte Cojauny et quelles données sont effacées. Cette page répond aux exigences Google Play et au RGPD (droit à l'effacement).",
+      "intro": "Demandez la suppression de votre compte Cojauny dans l’application ou par e-mail si vous avez perdu l’accès.",
       "updatedAt": "Dernière mise à jour : 1 juin 2026",
       "sections": [
         {
           "heading": "1. Supprimer le compte dans l'app (recommandé)",
-          "body": "Ouvrez l'app Cojauny et connectez-vous. Allez dans Réglages → Compte → Supprimer le compte, puis confirmez. Avec Google Sign-In, une ré-authentification peut être requise. La suppression est définitive."
+          "body": "Connectez-vous dans l’application et ouvrez Réglages → Compte → Supprimer le compte. Lisez et confirmez l’avertissement, puis saisissez le mot affiché dans la seconde boîte de dialogue. Si l’application vous invite à vous reconnecter, faites-le avant de continuer. Une suppression terminée est définitive."
         },
         {
           "heading": "2. Demande sans accès à l'app",
-          "body": "Envoyez un e-mail depuis l'adresse liée au compte à support@cojauny.com avec l'objet « Suppression de compte ». Réponse sous 30 jours après vérification d'identité."
+          "body": "Écrivez à support@cojauny.com depuis l’adresse associée au compte, avec l’objet « Suppression de compte ». Indiquez votre adresse enregistrée ou votre nom d’utilisateur. Nous pourrons vous demander de vérifier que le compte vous appartient."
         },
         {
           "heading": "3. Données supprimées",
@@ -737,11 +737,11 @@
         },
         {
           "heading": "4. Données conservées temporairement",
-          "body": "Peuvent être conservées : journaux techniques et de sécurité (jusqu'à 12 mois), sauvegardes chiffrées jusqu'au prochain cycle de purge, et données exigées par la loi (jusqu'à 5 ans selon le droit espagnol). Les données agrégées anonymisées peuvent être conservées à des fins statistiques."
+          "body": "Certains journaux techniques et de sécurité, sauvegardes et données soumises à des obligations de conservation peuvent subsister après la suppression du compte. Pour connaître le périmètre de conservation, contactez le service chargé de la confidentialité."
         },
         {
-          "heading": "5. Délai et confirmation",
-          "body": "La suppression dans l'app prend généralement quelques minutes. Les demandes par e-mail sous 30 jours. Confirmation par e-mail lorsque c'est terminé, sauf adresse injoignable."
+          "heading": "5. État de la demande",
+          "body": "L’application distingue une demande acceptée d’un compte supprimé. Si la demande est acceptée, la suppression peut encore être en cours. Pour suivre une demande envoyée par e-mail, répondez dans le même fil."
         }
       ],
       "contact": "Aide : support@cojauny.com · Confidentialité : /legal/privacy · Conditions : /legal/terms"
@@ -802,7 +802,7 @@
     },
     "subprocessors": {
       "title": "Sous-traitants",
-      "intro": "Fournisseurs externes.",
+      "intro": "Liste historique des fournisseurs externes. L’inventaire actuel, les régions de traitement et les conditions des fournisseurs sont en cours de vérification.",
       "updatedAt": "25 mai 2026",
       "fieldLabels": {
         "purpose": "Finalité",
