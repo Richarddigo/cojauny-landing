@@ -24,9 +24,17 @@ navegador. El mismo patrón se aplica a `/support` y a sus variantes localizadas
 
 ## Validación local
 
-Ejecuta `npm run docs:check` para comprobar los enlaces y anclas de las guías
-vigentes, las referencias a scripts y la configuración versionada de GitHub
-y Vercel.
+Ejecuta `npm run docs:check` para comprobar enlaces y anclas locales en
+`README.md`, `AGENTS.md`, `SECURITY.md`, las guías activas de `docs/` y
+la plantilla editorial del blog. El comando comprueba también los nombres
+usados con `npm run`, las rutas a scripts Node y tsx, el disparador
+`workflow_dispatch` como único evento en los workflows versionados y
+`git.deploymentEnabled: false` en `vercel.json`.
+[Verificador local](scripts/check-docs.mjs).
+
+Si editas una traducción, compara el texto TypeScript con el bloque
+correspondiente del catálogo JSON y abre la página local en los idiomas
+afectados. [Cómo revisar una edición](docs/content.md#revisar-una-edición).
 
 ```sh
 npm run lint
