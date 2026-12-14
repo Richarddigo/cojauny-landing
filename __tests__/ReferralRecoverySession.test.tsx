@@ -76,11 +76,33 @@ it.each(['503', 'offline'])('retries only the stats read after redeeming the cod
   ]);
 });
 
-it.each([401, 404])('returns to recovery when the stats endpoint reports %i', async status => {
-  fetchMock.mockResolvedValueOnce(reply(status));
+it('returns to recovery when the stats endpoint reports an expired session', async () => {
+  fetchMock.mockResolvedValueOnce(reply(401));
   render(await openPage('es', createReferralSession(ownerId)));
   expect(await screen.findByRole('alert')).toBeInTheDocument();
   expect(screen.getByLabelText(referralRecoveryCopy.es.email)).toBeInTheDocument();
   expect(screen.queryByDisplayValue(shareLink)).not.toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ['en', 'private window'], ['es', 'ventana privada'], ['de', 'privaten Fenster'], ['fr', 'fenêtre de navigation privée'],
+] as const)('guides a missing owner into a fresh browser session in %s', async (locale, instruction) => {
+  fetchMock.mockResolvedValueOnce(reply(404));
+  const previousWindow = render(await openPage(locale, createReferralSession(ownerId)));
+  expect(await screen.findByRole('alert')).toHaveTextContent(instruction);
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  expect(fetchMock.mock.calls).toEqual([['/api/referral/stats', { cache: 'no-store' }]]);
+  previousWindow.unmount();
+
+  render(await openPage(locale));
+  const copy = referralRecoveryCopy[locale];
+  fireEvent.change(screen.getByLabelText(copy.email), { target: { value: 'owner@example.test' } });
+  fetchMock.mockResolvedValueOnce(reply(202));
+  const requestButton = screen.getByRole<HTMLButtonElement>('button', { name: copy.request });
+  // This version of JSDOM does not populate SubmitEvent.submitter after a click.
+  const submit = Object.assign(new Event('submit', { bubbles: true, cancelable: true }), { submitter: requestButton });
+  fireEvent(requestButton.form!, submit);
+  expect(await screen.findByRole('status')).toHaveTextContent(copy.requested);
+  expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body))).toMatchObject({ action: 'request', locale });
 });

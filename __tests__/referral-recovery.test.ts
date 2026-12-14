@@ -115,13 +115,20 @@ it('acknowledges known and unknown addresses alike and queues only one existing-
   expect((await pg.query('SELECT id FROM mail_outbox')).rows).toHaveLength(0);
 });
 
-it('keeps a missing owner response out of shared caches', async () => {
+it('recovers in a clean browser after a missing owner without replacing the old session', async () => {
   const missingOwner = '00000000-0000-4000-8000-000000000001';
   const response = await stats(new NextRequest(`${origin}/api/referral/stats`, {
     headers: { cookie: `${REFERRAL_COOKIE}=${createReferralSession(missingOwner)}` },
   }));
   expect(response.status).toBe(404);
   expect(response.headers.get('cache-control')).toBe('no-store');
+  expect(response.headers.get('set-cookie')).toBeNull();
+  await ask();
+  const code = await activeCode();
+  expect(await responseDetails(await redeem(first, code, missingOwner))).toEqual([400, { success: false }, 'no-store', null]);
+  const accepted = await redeem(first, code);
+  expect(accepted.status).toBe(200);
+  expect(verifyReferralSession(accepted.cookies.get(REFERRAL_COOKIE)?.value)).toBe(firstOwner);
 });
 
 it('creates the existing signed owner session and keeps anonymous and other-owner stats private', async () => {

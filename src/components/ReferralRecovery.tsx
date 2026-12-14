@@ -21,14 +21,15 @@ export default function ReferralRecovery({ locale, panelCopy, hasOwnerSession }:
   const [code, setCode] = useState('');
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<'form' | 'requested' | 'open' | 'invalid' | 'error' | 'statsUnavailable' | 'sessionEnded'>(
+  const [result, setResult] = useState<'form' | 'requested' | 'open' | 'invalid' | 'error' | 'statsUnavailable' | 'sessionEnded' | 'ownerMissing'>(
     hasOwnerSession ? 'open' : 'form',
   );
   const botCheck = useRef<TurnstileInstance>(null);
   const submitting = useRef(false);
   const redeemButton = useRef<HTMLButtonElement>(null);
   const onStatsError = useCallback((status?: number) => {
-    setResult(status === 401 || status === 404 ? 'sessionEnded' : 'statsUnavailable');
+    if (status === 404) setResult('ownerMissing');
+    else setResult(status === 401 ? 'sessionEnded' : 'statsUnavailable');
   }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -67,6 +68,7 @@ export default function ReferralRecovery({ locale, panelCopy, hasOwnerSession }:
   }
 
   if (result === 'open') return <ReferralPanel email={email} copy={panelCopy} onLoadError={onStatsError} />;
+  if (result === 'ownerMissing') return <p role="alert">{copy.ownerMissing}</p>;
   if (result === 'statsUnavailable') {
     return (
       <div className="space-y-4">
