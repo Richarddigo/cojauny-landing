@@ -4,11 +4,13 @@
 
 1. Para una base nueva, prepara el [esquema de base](../schema.sql) y aplica la
    [migración de la cola de correo](../database/migrations/20260930-mail-outbox.sql).
-   El esquema actual ya incluye la deduplicación.
+   El esquema actual ya incluye la deduplicación y la recuperación de referidos.
    En una base existente, confirma el respaldo y el historial de migraciones.
    Aplica las migraciones pendientes en orden de fecha: primero la de la cola
    de correo y luego la
    [migración de deduplicación de feedback y visitas referidas](../database/migrations/20261210-submission-deduplication.sql).
+   Si se va a habilitar la recuperación, aplica a continuación la
+   [migración de recuperación](../database/migrations/20261210-referral-recovery.sql).
    Antes de desplegar los cambios en las API de feedback y referidos, verifica
    la columna `feedback.submission_id`, el índice único
    `feedback_submission_idx` y la clave `(waitlist_id, request_id)` de
@@ -120,10 +122,10 @@ y la evidencia de aquella revisión.
 
 ## Evidencia pendiente del entorno
 
-- **Migraciones.** En el entorno de destino, confirma la aplicación de ambas
-  migraciones y comprueba la cola, los índices y la función de anonimización
+- **Migraciones.** En el entorno de destino, confirma las migraciones de las
+  funciones que vayas a habilitar y comprueba la cola, los índices y la función de anonimización
   antes de habilitar los formularios. Conserva el resultado asociado al
-  entorno y a la revisión.
+  entorno y a la revisión. [Comprobación local de migraciones y concurrencia en PostgreSQL 17](../tareas/referral-migrations-postgres-20261214.md).
 - **Correo.** Usa una solicitud de prueba autorizada y constata la persistencia,
   el estado de la cola, la respuesta del proveedor y la recepción en el
   buzón de prueba. Las respuestas interceptadas del navegador solo acreditan
