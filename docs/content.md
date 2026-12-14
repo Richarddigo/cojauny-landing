@@ -56,7 +56,7 @@ testers internos. Las referencias a la App en esta tabla llevan a la revisión
 compilada, `1c6fbd34e`. Coinciden con las fuentes revisadas para las cinco guías
 en verificación de correo, Jaunts, valoraciones y acciones de seguridad.
 La disponibilidad para un viajero depende de su invitación, de la versión
-instalada y de los servicios habilitados. [Ejecución de Codemagic](https://codemagic.io/app/6a2326d7e3f811446e578edd/build/6b205b436ec480f3788ecf8b) · [Identidad de la IPA distribuida](https://github.com/Richarddigo/cojauny-app/blob/84c9f4eceaaddef537fb21e011a94bd12f862bfd/docs/evidence/task051-testflight-90-artifact-20261214.json).
+instalada y de los servicios habilitados. [Identidad de la IPA distribuida](https://github.com/Richarddigo/cojauny-app/blob/84c9f4eceaaddef537fb21e011a94bd12f862bfd/docs/evidence/task051-testflight-90-artifact-20261214.json).
 
 | Tema | Estado comprobado y alcance de la copia en los cuatro idiomas |
 | --- | --- |
@@ -68,7 +68,7 @@ instalada y de los servicios habilitados. [Ejecución de Codemagic](https://code
 | Avisos de vuelos y chat sin conexión | El refresco de vuelos dispone de pruebas de frescura con un proveedor simulado. La entrega de avisos y adjuntos entre dispositivos conserva criterios físicos pendientes. Describe el alcance de la versión y los dispositivos en que se ha comprobado antes de prometer tiempos o compatibilidad. [Validación de vuelos](https://github.com/Richarddigo/cojauny-app/pull/306) · [Entrega de adjuntos](https://github.com/Richarddigo/cojauny-app/pull/297) |
 | Premium y pagos | La configuración compilada en la beta interna 90 desactiva la monetización digital. Los pagos por traslado y los planes de operadores están aplazados a v2. Los ejemplos de reparto de gastos son cálculos ilustrativos de los viajeros. [Configuración y alcance comercial](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/config/v1_features.dart) |
 
-El chat de proximidad y el emparejamiento parten desactivados en el código de esta beta. Su disponibilidad efectiva depende de Remote Config y del dispositivo. [Flags de la beta 90](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/services/feature_flags_service.dart).
+El chat de proximidad y el emparejamiento parten desactivados en el código de esta beta. El 14 de diciembre se cotejaron esos controles con la configuración que Firebase servía al proyecto de la IPA. La conexión entre dispositivos y la entrega sin red requieren comprobar el recorrido en la beta instalada antes de anunciarlo. [Flags de la beta 90](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/services/feature_flags_service.dart).
 
 Para cerrar PROD-01 quedan la recepción real del correo de prueba, la
 confirmación del responsable sobre la admisión y la comprobación de los
