@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { load } from 'cheerio';
+import { textContent } from 'domutils';
+import { parseHtml } from './html-document';
 import { allBlogPosts } from '../src/content/blog/posts';
 import { featuredAirports } from '../src/content/airports';
 import { buildBlogAlternates } from '../src/lib/blogAlternates';
@@ -29,14 +30,16 @@ async function main() {
     try {
       const response = await fetch(localUrl, { headers: { 'Accept-Language': locale }, signal: AbortSignal.timeout(15000) });
       if (!response.ok) issues.push(`HTTP ${response.status}`);
-      const $ = load(await response.text());
-      if ($('html').attr('lang') !== locale) issues.push('Incorrect server-rendered language');
-      if ($('link[rel="canonical"]').attr('href') !== canonical) issues.push('Incorrect canonical');
-      const actual = Object.fromEntries($('link[rel="alternate"][hreflang]').toArray().map(el => [$(el).attr('hreflang'), $(el).attr('href')]));
+      const document = parseHtml(await response.text());
+      if (document.first('html')?.attribs.lang !== locale) issues.push('Incorrect server-rendered language');
+      if (document.first('link[rel="canonical"]')?.attribs.href !== canonical) issues.push('Incorrect canonical');
+      const actual = Object.fromEntries(document.all('link[rel="alternate"][hreflang]').map(el => [el.attribs.hreflang, el.attribs.href]));
       const wanted = expected?.languages ?? {};
       if (JSON.stringify(Object.entries(actual).sort()) !== JSON.stringify(Object.entries(wanted).sort())) issues.push('Incorrect hreflang set');
-      if ($('h1').length !== 1) issues.push('Expected one main heading');
-      $('script[type="application/ld+json"]').each((_, el) => { try { JSON.parse($(el).text()); } catch { issues.push('Invalid JSON-LD'); } });
+      if (document.all('h1').length !== 1) issues.push('Expected one main heading');
+      for (const script of document.all('script[type="application/ld+json"]')) {
+        try { JSON.parse(textContent(script)); } catch { issues.push('Invalid JSON-LD'); }
+      }
     } catch (error) { issues.push(error instanceof Error ? error.message : 'Request failed'); }
     results.push({ url: canonical, locale, issues });
   }
