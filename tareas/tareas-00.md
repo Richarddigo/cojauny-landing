@@ -36,7 +36,8 @@ Este bloque sustituye los estados pendientes de la auditoría inicial conservada
 
 ## P1 — tras activar el entorno
 
-- [ ] Confirmar flags y alcance de la app desplegada; revisión humana de textos ES/EN/DE/FR y del lenguaje legal.
+- [x] LANDING-04 C2, alcance de la beta interna. El 14 de diciembre se identificó la IPA 1.0.0 (90) distribuida en TestFlight y se cotejaron siete fuentes de producto con su revisión `1c6fbd34e`. La compilación desactiva la monetización digital y la recogida de documentos oficiales. La plantilla 10 de Firebase que corresponde a esa IPA habilita el chat de proximidad en las dos claves que lee la app y mantiene desactivado el emparejamiento. Las tres opciones carecen de condiciones por audiencia. La comprobación de entrega de mensajes sin red requiere dispositivos.
+- [ ] LANDING-04 C3, revisión humana de los textos ES/EN/DE/FR, del lenguaje legal y de las reglas de admisión por sus responsables. La tarea queda al **70 %** con 35 puntos por la revisión inicial y 35 por el alcance desplegado. Quedan los 30 puntos de C3. [Revisión editorial conjunta](https://github.com/Richarddigo/cojauny-landing/pull/43).
 - [ ] Comprobar URLs, canonical, RSS, sitemap y tarjetas sociales sobre el dominio público y remitir sitemap a Search Console.
 - [ ] Validar CSP con formularios, Turnstile, analítica y proveedor real antes de pasar de Report-Only a bloqueo.
 - [ ] Recoger p75 LCP/INP/CLS y conversiones por idioma/dispositivo, con consentimiento y volumen suficiente. Optimizar JS/CSS según datos; no declarar ganadores A/B sin tamaño de muestra.
