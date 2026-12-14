@@ -1,7 +1,9 @@
 import type { Config } from 'jest';
-import nextJest from 'next/jest';
+import nextJest from 'next/jest.js';
 
 const createJestConfig = nextJest({ dir: './' });
+// Use forward slashes before Jest converts its regexes to native path separators.
+const rootPattern = import.meta.dirname.replaceAll('\\', '/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const customJestConfig: Config = {
   clearMocks: true,
@@ -17,7 +19,7 @@ const customJestConfig: Config = {
     '@marsidev/react-turnstile': '<rootDir>/__mocks__/turnstileMock.ts'
   },
   testEnvironment: 'jest-environment-jsdom',
-  testPathIgnorePatterns: ['<rootDir>/__tests__/mocks/', '<rootDir>/e2e/']
+  testPathIgnorePatterns: [`^${rootPattern}/__tests__/mocks/`, `^${rootPattern}/e2e/`]
 };
 
 export default createJestConfig(customJestConfig);
