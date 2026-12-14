@@ -30,7 +30,6 @@ export interface CommonCopy {
   pricingNotIncludedLabel: string;
   // Blog
   blogEyebrow: string;
-  airportSavingsBadge: string;
   // OG / Social card alt text
   ogAlt: string;
   // Footer section labels (moved from Footer.tsx hardcoded Records)
@@ -68,7 +67,6 @@ const commonCopy: Record<Locale, CommonCopy> = {
     pricingIncludedLabel: 'Incluido',
     pricingNotIncludedLabel: 'No incluido',
     blogEyebrow: 'Blog',
-    airportSavingsBadge: 'Ahorra en cada viaje al aeropuerto',
     ogAlt: 'Cojauny — comparte tu taxi al aeropuerto',
     footerNavSectionLabel: 'Navegación',
     footerEcosystemSectionLabel: 'Ecosistema',
@@ -99,7 +97,6 @@ const commonCopy: Record<Locale, CommonCopy> = {
     pricingIncludedLabel: 'Included',
     pricingNotIncludedLabel: 'Not included',
     blogEyebrow: 'Blog',
-    airportSavingsBadge: 'Save on every trip to the airport',
     ogAlt: 'Cojauny — share your airport ride',
     footerNavSectionLabel: 'Navigation',
     footerEcosystemSectionLabel: 'Ecosystem',
@@ -130,7 +127,6 @@ const commonCopy: Record<Locale, CommonCopy> = {
     pricingIncludedLabel: 'Inklusive',
     pricingNotIncludedLabel: 'Nicht inklusive',
     blogEyebrow: 'Blog',
-    airportSavingsBadge: 'Spare bei jeder Fahrt zum Flughafen',
     ogAlt: 'Cojauny — teile deine Fahrt zum Flughafen',
     footerNavSectionLabel: 'Navigation',
     footerEcosystemSectionLabel: 'Ökosystem',
@@ -161,7 +157,6 @@ const commonCopy: Record<Locale, CommonCopy> = {
     pricingIncludedLabel: 'Inclus',
     pricingNotIncludedLabel: 'Non inclus',
     blogEyebrow: 'Blog',
-    airportSavingsBadge: 'Économisez à chaque trajet vers l\u2019aéroport',
     ogAlt: 'Cojauny — partagez votre trajet vers l\u2019aéroport',
     footerNavSectionLabel: 'Navigation',
     footerEcosystemSectionLabel: 'Écosystème',
