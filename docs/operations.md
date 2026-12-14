@@ -40,7 +40,10 @@
   persistencia, el estado de la cola y la recepción cuando esté autorizada la
   prueba externa. La [API de altas](../src/app/api/beta-signups/route.ts) indica
   con `duplicate` si el correo ya estaba registrado. Comprueba la entrega de
-  correo por separado.
+  correo por separado. El aviso `[beta-signups] segment membership unconfirmed`
+  indica que el alta quedó guardada y la incorporación al segmento de novedades
+  carece de confirmación. Sólo se intenta al registrar un alta nueva con
+  consentimiento y segmento configurado.
 - Verifica que un reintento de [feedback](../src/app/api/feedback/route.ts) con
   el mismo `submissionId` y los mismos datos conserve una fila y dos correos en
   la cola, uno para el equipo y otro para quien envió el feedback. Si se usa el

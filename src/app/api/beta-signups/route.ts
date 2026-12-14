@@ -123,15 +123,18 @@ export async function POST(req: NextRequest) {
 
   if (segmentId && updatesOptIn === true && !isDuplicate) {
     try {
-      await getResend().contacts.create({
+      const { data, error } = await getResend().contacts.create({
         email,
         firstName: fullName.split(' ')[0] ?? fullName,
         lastName: fullName.split(' ').slice(1).join(' ') || undefined,
         unsubscribed: false,
         segments: [{ id: segmentId }],
       });
-    } catch (err) {
-      console.error('[beta-signups] subscription pending', err instanceof Error ? err.name : 'unknown');
+      if (error || data?.object !== 'contact' || typeof data.id !== 'string' || !data.id.trim()) {
+        throw new Error('Unconfirmed contact');
+      }
+    } catch {
+      console.error('[beta-signups] segment membership unconfirmed');
     }
   }
 
