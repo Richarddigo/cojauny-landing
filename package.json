@@ -38,6 +38,11 @@
     "nextjs"
   ],
   "license": "MIT",
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser@6.0.10": "6.1.6"
+    }
+  },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.1.1",
