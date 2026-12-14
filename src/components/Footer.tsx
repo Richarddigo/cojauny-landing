@@ -28,7 +28,7 @@ const Footer = ({ copy, locale, common }: FooterProps) => {
                         <a href={`/${locale}`} className="flex items-center gap-2">
                             <Image
                                 src="/assets/logo/mountain_white.svg"
-                                alt="Cojauny"
+                                alt=""
                                 width={28}
                                 height={28}
                                 className="h-7 w-7"

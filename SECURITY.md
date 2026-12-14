@@ -1,21 +1,10 @@
-# Security Policy
+# Security reports
 
-## Supported Versions
+If the repository's Security tab offers **Report a vulnerability**, submit the
+report there. Otherwise, contact the repository maintainers privately to arrange
+a reporting channel. Share vulnerability details only through a private channel.
+[Repository Security tab](https://github.com/Richarddigo/cojauny-landing/security).
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Include the affected component, commit or version, expected and observed
+behavior, and potential impact. Use synthetic data and redact credentials,
+private records, and details that identify other users from any attachments.

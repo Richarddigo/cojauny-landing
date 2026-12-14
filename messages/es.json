@@ -599,20 +599,20 @@
   },
   "docs": {
     "sdkPlan": {
-      "title": "Guía de integración SDK",
-      "intro": "Sigue esta hoja de ruta para conectar Cojauny con tus apps y sistemas usando nuestro SDK y funciones serverless.",
+      "title": "Hoja de ruta del SDK",
+      "intro": "Esta hoja de ruta describe las integraciones previstas. El SDK público y la documentación para integrarlo siguen pendientes.",
       "steps": [
         {
-          "title": "Prepara los deep links",
-          "description": "Define esquemas universales (iOS/Android) y reserva rutas para las invitaciones de Cojauny."
+          "title": "Coordinación en v1",
+          "description": "Cojauny ayuda a pasajeros del mismo vuelo a coordinar un Jaunt para el traslado al aeropuerto. Los participantes acuerdan y liquidan los gastos fuera de Cojauny."
         },
         {
-          "title": "Configura la base de datos",
-          "description": "Crea las tablas, activa RLS por proyecto y despliega `send-beta-email` con tus credenciales."
+          "title": "Integraciones aplazadas a v2",
+          "description": "Las reservas, los cobros de Jaunts y las propuestas Enterprise, API y marca blanca ligadas a operadores siguen aplazados a v2. Su disponibilidad y fecha están por definir."
         },
         {
-          "title": "Implementa listeners",
-          "description": "Usa edge functions o webhooks para notificar a tus apps sobre aprobaciones o cambios de cupo."
+          "title": "Documentación de integración",
+          "description": "Las especificaciones y condiciones de acceso se definirán antes de ofrecer una integración."
         }
       ]
     }
@@ -620,12 +620,12 @@
   "legal": {
     "privacy": {
       "title": "Política de Privacidad y Protección de Datos",
-      "intro": "En Cojauny, nos tomamos su privacidad muy en serio. Esta política detalla cómo recopilamos, utilizamos, protegemos y gestionamos sus datos personales de conformidad con el RGPD y otras normativas aplicables.",
+      "intro": "Este aviso describe el tratamiento de datos personales en Cojauny. Los detalles operativos de la política están en revisión.",
       "updatedAt": "Última actualización: 25 de mayo de 2026",
       "sections": [
         {
           "heading": "1. Responsable del Tratamiento",
-          "body": "El responsable del tratamiento de sus datos es Cojauny Studio - Richard Díaz González (\"Cojauny\"), con operaciones en España. Puede contactar con nuestro Delegado de Protección de Datos (DPO) en support@cojauny.com."
+          "body": "Richard Díaz González, operador de Cojauny en Karlsruhe (Alemania), es el responsable del tratamiento. Para consultas de privacidad, escriba a cojauny@cojauny.com."
         },
         {
           "heading": "2. Categorías de Datos Recopilados",
@@ -645,7 +645,7 @@
         },
         {
           "heading": "6. Derechos del Usuario",
-          "body": "Puede acceder, rectificar, suprimir, limitar, oponerse y portar sus datos escribiendo a support@cojauny.com. Tiene derecho a reclamar ante la AEPD (www.aepd.es)."
+          "body": "Para ejercer sus derechos de acceso, rectificación, supresión, limitación, oposición o portabilidad, escriba a cojauny@cojauny.com. Puede dirigirse a la autoridad de protección de datos competente."
         },
         {
           "heading": "7. Seguridad",
@@ -656,7 +656,7 @@
           "body": "La app puede solicitar acceso a: Cámara/Galería (para subir fotos), Ubicación (coordinación), y Notificaciones. Puede revocar estos permisos en los ajustes de su móvil."
         }
       ],
-      "contact": "DPO: support@cojauny.com | Respuesta en 24h"
+      "contact": "Privacidad: cojauny@cojauny.com"
     },
     "cookies": {
       "title": "Política de Cookies",
@@ -720,16 +720,16 @@
     },
     "accountDeletion": {
       "title": "Eliminación de cuenta y datos",
-      "intro": "Esta página describe cómo solicitar la eliminación de su cuenta de Cojauny y qué datos se borran. Cumple con los requisitos de Google Play y del RGPD para el derecho de supresión.",
+      "intro": "Puede solicitar la eliminación de su cuenta de Cojauny desde la app o por correo si ha perdido el acceso.",
       "updatedAt": "Última actualización: 1 de junio de 2026",
       "sections": [
         {
           "heading": "1. Eliminar la cuenta desde la app (recomendado)",
-          "body": "Abra la app Cojauny e inicie sesión. Vaya a Ajustes → Cuenta → Eliminar cuenta. Confirme en el diálogo. Si usa inicio de sesión con Google, puede que deba volver a autenticarse (requisito de seguridad de Firebase). La eliminación es definitiva y no se puede deshacer."
+          "body": "Inicie sesión en la app y vaya a Ajustes → Cuenta → Eliminar cuenta. Lea el aviso, confirme y escriba la palabra que muestra el segundo diálogo. Si la app le pide volver a iniciar sesión, hágalo antes de continuar. La eliminación completada es definitiva."
         },
         {
           "heading": "2. Solicitud sin acceso a la app",
-          "body": "Si no puede acceder a la app, envíe un correo desde la dirección asociada a su cuenta a support@cojauny.com con el asunto «Eliminación de cuenta». Incluya su nombre de usuario o email registrado. Responderemos en un plazo máximo de 30 días y verificaremos su identidad antes de procesar la solicitud."
+          "body": "Si no puede acceder a la app, escriba desde la dirección asociada a su cuenta a support@cojauny.com con el asunto «Eliminación de cuenta». Incluya su nombre de usuario o el correo registrado. Es posible que le pidamos que verifique que la cuenta es suya."
         },
         {
           "heading": "3. Datos que se eliminan",
@@ -737,11 +737,11 @@
         },
         {
           "heading": "4. Datos que pueden conservarse temporalmente",
-          "body": "Podemos conservar durante un periodo limitado: registros técnicos y de seguridad (hasta 12 meses), copias de respaldo cifradas hasta el siguiente ciclo de purga, y datos bloqueados por obligación legal (hasta 5 años según la normativa aplicable en España). Los datos agregados o anonimizados que no permitan identificarle pueden conservarse con fines estadísticos."
+          "body": "Ciertos registros técnicos y de seguridad, copias de seguridad y datos sujetos a obligaciones de conservación pueden permanecer después de eliminar la cuenta. Para consultar el alcance de la conservación, escriba al contacto de privacidad."
         },
         {
-          "heading": "5. Plazo y confirmación",
-          "body": "La eliminación en la app suele completarse en pocos minutos. Las solicitudes por correo se procesan en un máximo de 30 días. Recibirá confirmación por email cuando la eliminación haya finalizado, salvo que la dirección ya no esté operativa."
+          "heading": "5. Estado de la solicitud",
+          "body": "La app distingue entre «solicitud aceptada» y «cuenta eliminada». Si la solicitud está aceptada, el borrado puede seguir en curso. Para consultar el estado de una solicitud hecha por correo, continúe en el mismo hilo."
         }
       ],
       "contact": "¿Necesita ayuda? support@cojauny.com · Política de privacidad: /legal/privacy · Términos: /legal/terms"
@@ -802,7 +802,7 @@
     },
     "subprocessors": {
       "title": "Subprocesadores",
-      "intro": "Proveedores externos.",
+      "intro": "Listado histórico de proveedores externos. El inventario vigente, las regiones de tratamiento y las condiciones de cada proveedor están en revisión.",
       "updatedAt": "25 de mayo de 2026",
       "fieldLabels": {
         "purpose": "Finalidad",

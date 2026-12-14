@@ -179,10 +179,10 @@ const Header = ({ locale, copy, common }: HeaderProps) => {
             <header className={`guide-header fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${headerStateClass}`}>
                 <nav className="container-studio flex items-center justify-between py-4" aria-label={resolvedCommon.navAriaLabel}>
                     <div className="flex lg:flex-1">
-                        <a href={`/${locale}`} className="group -m-1.5 flex items-center gap-2 p-1.5 sm:gap-3">
+                        <a href={`/${locale}`} aria-label="Cojauny" className="group -m-1.5 flex items-center gap-2 p-1.5 sm:gap-3">
                             <Image
                                 src="/assets/logo/mountain_white.svg"
-                                alt="Cojauny"
+                                alt=""
                                 width={32}
                                 height={32}
                                 className="h-7 w-7 transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.55)] min-[900px]:h-8 min-[900px]:w-8"

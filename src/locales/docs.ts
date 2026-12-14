@@ -19,88 +19,84 @@ export interface DocsCopy {
 const docsCopy: Record<Locale, DocsCopy> = {
   es: {
     sdkPlan: {
-      title: 'Guía de integración SDK',
+      title: 'Hoja de ruta del SDK',
       intro:
-        'Sigue esta hoja de ruta para conectar Cojauny con tus apps y sistemas usando nuestro SDK y funciones serverless.',
+        'Esta hoja de ruta describe las integraciones previstas. El SDK público y la documentación para integrarlo siguen pendientes.',
       steps: [
         {
-          title: 'Prepara los deep links',
-          description: 'Define esquemas universales (iOS/Android) y reserva rutas para las invitaciones de Cojauny.'
+          title: 'Coordinación en v1',
+          description: 'Cojauny ayuda a pasajeros del mismo vuelo a coordinar un Jaunt para el traslado al aeropuerto. Los participantes acuerdan y liquidan los gastos fuera de Cojauny.'
         },
         {
-          title: 'Configura la base de datos',
-          description:
-            'Crea las tablas, activa RLS por proyecto y despliega `send-beta-email` con tus credenciales.'
+          title: 'Integraciones aplazadas a v2',
+          description: 'Las reservas, los cobros de Jaunts y las propuestas Enterprise, API y marca blanca ligadas a operadores siguen aplazados a v2. Su disponibilidad y fecha están por definir.'
         },
         {
-          title: 'Implementa listeners',
-          description: 'Usa edge functions o webhooks para notificar a tus apps sobre aprobaciones o cambios de cupo.'
+          title: 'Documentación de integración',
+          description: 'Las especificaciones y condiciones de acceso se definirán antes de ofrecer una integración.'
         }
       ]
     }
   },
   en: {
     sdkPlan: {
-      title: 'SDK Integration Guide',
+      title: 'SDK roadmap',
       intro:
-        'Follow this roadmap to connect Cojauny with your apps and systems using our SDK and serverless functions.',
+        'This roadmap describes planned integrations. A public SDK and its integration documentation are still pending.',
       steps: [
         {
-          title: 'Prepare deep links',
-          description: 'Define universal schemes (iOS/Android) and reserve paths for Cojauny invitations.'
+          title: 'Coordination in v1',
+          description: 'Cojauny helps passengers on the same flight coordinate a Jaunt for their airport transfer. Participants agree and settle costs outside Cojauny.'
         },
         {
-          title: 'Configure the database',
-          description:
-            'Create tables, enable per-project RLS, and deploy `send-beta-email` with your credentials.'
+          title: 'Integrations deferred to v2',
+          description: 'Bookings, Jaunt payments and operator-linked Enterprise, API and white-label offerings are deferred to v2. Availability and timing are still to be decided.'
         },
         {
-          title: 'Implement listeners',
-          description: 'Use edge functions or webhooks to notify your apps about approvals or capacity changes.'
+          title: 'Integration documentation',
+          description: 'Specifications and access requirements will be defined before an integration is offered.'
         }
       ]
     }
   },
   de: {
     sdkPlan: {
-      title: 'SDK-Integrationsguide',
+      title: 'SDK-Roadmap',
       intro:
-        'Nutze diese Roadmap, um Cojauny mit deinen Apps und Systemen via SDK und Serverless Functions zu verbinden.',
+        'Diese Roadmap beschreibt geplante Integrationen. Ein öffentliches SDK und die zugehörige Integrationsdokumentation stehen noch aus.',
       steps: [
         {
-          title: 'Deep Links vorbereiten',
-          description: 'Definiere universelle Schemata (iOS/Android) und reserviere Pfade für Cojauny-Einladungen.'
+          title: 'Abstimmung in v1',
+          description: 'Cojauny hilft Reisenden desselben Flugs, einen Jaunt für ihren Flughafentransfer zu organisieren. Die Beteiligten vereinbaren und begleichen die Kosten außerhalb von Cojauny.'
         },
         {
-          title: 'Datenbank konfigurieren',
-          description:
-            'Erstelle Tabellen, aktiviere RLS pro Projekt und deploye `send-beta-email` mit deinen Zugangsdaten.'
+          title: 'Auf v2 verschobene Integrationen',
+          description: 'Buchungen, Zahlungen für Jaunts und an Beförderungsanbieter gebundene Enterprise-, API- und White-Label-Angebote sind auf v2 verschoben. Verfügbarkeit und Zeitpunkt stehen noch nicht fest.'
         },
         {
-          title: 'Listener implementieren',
-          description: 'Nutze Edge Functions oder Webhooks, um Apps über Freigaben oder Änderungen zu informieren.'
+          title: 'Integrationsdokumentation',
+          description: 'Spezifikationen und Zugangsvoraussetzungen werden vor dem Angebot einer Integration festgelegt.'
         }
       ]
     }
   },
   fr: {
     sdkPlan: {
-      title: 'Guide d’intégration SDK',
+      title: 'Feuille de route du SDK',
       intro:
-        'Suivez cette feuille de route pour connecter Cojauny à vos apps et systèmes via notre SDK et fonctions serverless.',
+        'Cette feuille de route décrit les intégrations prévues. Le SDK public et sa documentation d’intégration sont encore en attente.',
       steps: [
         {
-          title: 'Préparer les deep links',
-          description: 'Définissez des schémas universels (iOS/Android) et réservez des routes pour les invitations Cojauny.'
+          title: 'Coordination en v1',
+          description: 'Cojauny aide les passagers d’un même vol à organiser leur transfert aéroport dans un Jaunt. Les participants conviennent des frais et les règlent en dehors de Cojauny.'
         },
         {
-          title: 'Configurer la base de données',
-          description:
-            'Créez les tables, activez RLS par projet et déployez `send-beta-email` avec vos identifiants.'
+          title: 'Intégrations reportées à la v2',
+          description: 'Les réservations, les paiements des Jaunts et les offres Enterprise, API et en marque blanche liées aux transporteurs sont reportés à la v2. Leur disponibilité et leur calendrier restent à définir.'
         },
         {
-          title: 'Implémenter les listeners',
-          description: 'Utilisez des edge functions ou webhooks pour notifier vos apps des approbations ou changements.'
+          title: 'Documentation d’intégration',
+          description: 'Les spécifications et les conditions d’accès seront définies avant de proposer une intégration.'
         }
       ]
     }
