@@ -599,20 +599,20 @@
   },
   "docs": {
     "sdkPlan": {
-      "title": "SDK-Integrationsguide",
-      "intro": "Nutze diese Roadmap, um Cojauny mit deinen Apps und Systemen via SDK und Serverless Functions zu verbinden.",
+      "title": "SDK-Roadmap",
+      "intro": "Diese Roadmap beschreibt geplante Integrationen. Ein öffentliches SDK und die zugehörige Integrationsdokumentation stehen noch aus.",
       "steps": [
         {
-          "title": "Deep Links vorbereiten",
-          "description": "Definiere universelle Schemata (iOS/Android) und reserviere Pfade für Cojauny-Einladungen."
+          "title": "Abstimmung in v1",
+          "description": "Cojauny hilft Reisenden desselben Flugs, einen Jaunt für ihren Flughafentransfer zu organisieren. Die Beteiligten vereinbaren und begleichen die Kosten außerhalb von Cojauny."
         },
         {
-          "title": "Datenbank konfigurieren",
-          "description": "Erstelle Tabellen, aktiviere RLS pro Projekt und deploye `send-beta-email` mit deinen Zugangsdaten."
+          "title": "Auf v2 verschobene Integrationen",
+          "description": "Buchungen, Zahlungen für Jaunts und an Beförderungsanbieter gebundene Enterprise-, API- und White-Label-Angebote sind auf v2 verschoben. Verfügbarkeit und Zeitpunkt stehen noch nicht fest."
         },
         {
-          "title": "Listener implementieren",
-          "description": "Nutze Edge Functions oder Webhooks, um Apps über Freigaben oder Änderungen zu informieren."
+          "title": "Integrationsdokumentation",
+          "description": "Spezifikationen und Zugangsvoraussetzungen werden vor dem Angebot einer Integration festgelegt."
         }
       ]
     }
@@ -620,12 +620,12 @@
   "legal": {
     "privacy": {
       "title": "Datenschutz- und Datensicherheitsrichtlinie",
-      "intro": "Bei Cojauny nehmen wir Ihre Privatsphäre sehr ernst. Diese Richtlinie erläutert, wie wir Ihre personenbezogenen Daten gemäß DSGVO verwalten.",
+      "intro": "Dieser Hinweis beschreibt den Umgang von Cojauny mit personenbezogenen Daten. Die betrieblichen Einzelheiten der Richtlinie werden derzeit überprüft.",
       "updatedAt": "Letzte Aktualisierung: 25. Mai 2026",
       "sections": [
         {
           "heading": "1. Verantwortlicher",
-          "body": "Verantwortlicher ist Cojauny Studio - Richard Díaz González (\"Cojauny\"), Spanien. Kontakt DSB: support@cojauny.com."
+          "body": "Verantwortlich ist Richard Díaz González, Betreiber von Cojauny in Karlsruhe, Deutschland. Fragen zum Datenschutz richten Sie an cojauny@cojauny.com."
         },
         {
           "heading": "2. Erfasste Datenkategorien",
@@ -645,7 +645,7 @@
         },
         {
           "heading": "6. Nutzerrechte",
-          "body": "Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Übertragbarkeit via support@cojauny.com. Beschwerderecht bei der AEPD."
+          "body": "Für Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Datenübertragbarkeit schreiben Sie an cojauny@cojauny.com. Sie können sich an die zuständige Datenschutzaufsichtsbehörde wenden."
         },
         {
           "heading": "7. Sicherheit",
@@ -656,7 +656,7 @@
           "body": "App fragt nach: Kamera/Galerie (Fotos), Standort (Koordination), Benachrichtigungen. Widerruf in Geräteeinstellungen möglich."
         }
       ],
-      "contact": "DSB: support@cojauny.com | Antwort in 24h"
+      "contact": "Datenschutz: cojauny@cojauny.com"
     },
     "cookies": {
       "title": "Cookie-Richtlinie",
@@ -720,16 +720,16 @@
     },
     "accountDeletion": {
       "title": "Kontolöschung und Daten",
-      "intro": "So fordern Sie die Löschung Ihres Cojauny-Kontos an und welche Daten entfernt werden. Diese Seite erfüllt die Anforderungen von Google Play und die DSGVO (Recht auf Löschung).",
+      "intro": "Die Löschung Ihres Cojauny-Kontos können Sie in der App oder bei fehlendem Zugang per E-Mail beantragen.",
       "updatedAt": "Zuletzt aktualisiert: 1. Juni 2026",
       "sections": [
         {
           "heading": "1. Konto in der App löschen (empfohlen)",
-          "body": "Öffnen Sie die Cojauny-App und melden Sie sich an. Gehen Sie zu Einstellungen → Konto → Konto löschen und bestätigen Sie im Dialog. Bei Google-Anmeldung kann eine erneute Authentifizierung nötig sein. Die Löschung ist endgültig."
+          "body": "Melden Sie sich in der App an und öffnen Sie Einstellungen → Konto → Konto löschen. Lesen und bestätigen Sie den Hinweis und geben Sie anschließend das im zweiten Dialog angezeigte Wort ein. Melden Sie sich erneut an, wenn die App Sie dazu auffordert. Eine abgeschlossene Löschung ist endgültig."
         },
         {
           "heading": "2. Anfrage ohne App-Zugang",
-          "body": "Senden Sie eine E-Mail von der mit dem Konto verknüpften Adresse an support@cojauny.com mit dem Betreff „Kontolöschung“. Wir antworten innerhalb von 30 Tagen und prüfen Ihre Identität vor der Bearbeitung."
+          "body": "Schreiben Sie von der mit dem Konto verknüpften Adresse an support@cojauny.com. Verwenden Sie den Betreff „Kontolöschung“ und nennen Sie Ihre registrierte E-Mail-Adresse oder Ihren Benutzernamen. Gegebenenfalls bitten wir Sie, zu bestätigen, dass das Konto Ihnen gehört."
         },
         {
           "heading": "3. Gelöschte Daten",
@@ -737,11 +737,11 @@
         },
         {
           "heading": "4. Vorübergehend aufbewahrte Daten",
-          "body": "Begrenzt können bleiben: technische und Sicherheitsprotokolle (bis 12 Monate), verschlüsselte Backups bis zur nächsten Bereinigung und gesetzlich erforderliche Daten (bis 5 Jahre nach spanischem Recht). Anonymisierte Statistiken ohne Identifizierung können bleiben."
+          "body": "Einige technische und sicherheitsbezogene Protokolle, Sicherungskopien und Daten mit Aufbewahrungspflichten können nach der Kontolöschung bestehen bleiben. Wenden Sie sich bei Fragen zur Aufbewahrung an den Datenschutzkontakt."
         },
         {
-          "heading": "5. Frist und Bestätigung",
-          "body": "Die Löschung in der App dauert in der Regel wenige Minuten. E-Mail-Anfragen innerhalb von 30 Tagen. Sie erhalten eine Bestätigung per E-Mail, sofern die Adresse erreichbar ist."
+          "heading": "5. Status des Antrags",
+          "body": "Die App unterscheidet zwischen einem angenommenen Antrag und einem gelöschten Konto. Bei einem angenommenen Antrag kann die Löschung noch laufen. Wenn Sie den Antrag per E-Mail gestellt haben, fragen Sie im selben E-Mail-Verlauf nach dem Status."
         }
       ],
       "contact": "Hilfe: support@cojauny.com · Datenschutz: /legal/privacy · AGB: /legal/terms"
@@ -802,7 +802,7 @@
     },
     "subprocessors": {
       "title": "Unterauftragsverarbeiter",
-      "intro": "Externe Anbieter.",
+      "intro": "Historische Liste externer Anbieter. Das aktuelle Verzeichnis, die Verarbeitungsregionen und die Bedingungen der Anbieter werden derzeit überprüft.",
       "updatedAt": "25. Mai 2026",
       "fieldLabels": {
         "purpose": "Zweck",

@@ -19,5 +19,6 @@ for (const [label, keys] of groups) {
 for (const key of ['REFERRAL_SESSION_SECRET', 'MAIL_OUTBOX_SECRET']) {
   if (process.env[key] && process.env[key].length < 32) { console.error(`INVALID: ${key} must contain at least 32 characters`); failures++; }
 }
-console.log('Also required: apply the SQL migration, schedule authenticated outbox retries, and verify sender DNS and a test submission.');
+console.log('Also required: apply the SQL migrations and verify sender DNS and a test submission.');
+console.log('For a separately authorized manual production outbox retry, see docs/operations.md#operar-la-cola-de-correo.');
 process.exitCode = failures ? 1 : 0;

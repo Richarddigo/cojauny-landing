@@ -1,7 +1,8 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { load } from 'cheerio';
+import { textContent } from 'domutils';
+import { parseHtml } from './html-document';
 
 const OUTPUT_DIR = path.join(process.cwd(), 'docs');
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'extracted-content.json');
@@ -25,34 +26,28 @@ async function fetchCurrentSite(): Promise<string | null> {
       throw new Error(`HTTP ${response.status}`);
     }
     return await response.text();
-  } catch (error) {
+  } catch {
     return null;
   }
 }
 
 function extractContent(html: string) {
-  const $ = load(html);
-  const title = $('title').first().text();
-  const metaDescription = $('meta[name="description"]').attr('content') ?? '';
+  const document = parseHtml(html);
+  const title = textContent(document.first('title')?.children ?? []);
+  const metaDescription = document.first('meta[name="description"]')?.attribs.content ?? '';
+  const heroHeading = textContent(document.first('h1')?.children ?? []);
+  const heroParagraph = textContent(document.first('p')?.children ?? []);
 
-  const heroHeading = $('h1').first().text();
-  const heroParagraph = $('p').first().text();
-
-  const links = $('a')
-    .map((index: number, el) => ({
-      position: index,
-      text: $(el).text().trim(),
-      href: el.attribs?.href ?? ''
-    }))
-    .get();
-
-  const images = $('img')
-    .map((index: number, el) => ({
-      position: index,
-      alt: $(el).attr('alt') ?? '',
-      src: $(el).attr('src') ?? ''
-    }))
-    .get();
+  const links = document.all('a').map((el, position) => ({
+    position,
+    text: textContent(el).trim(),
+    href: el.attribs.href ?? ''
+  }));
+  const images = document.all('img').map((el, position) => ({
+    position,
+    alt: el.attribs.alt ?? '',
+    src: el.attribs.src ?? ''
+  }));
 
   return {
     retrievedAt: new Date().toISOString(),
@@ -80,6 +75,6 @@ async function main() {
   await writeFile(OUTPUT_FILE, JSON.stringify(content, null, 2), 'utf-8');
 }
 
-main().catch((error) => {
+main().catch(() => {
   process.exit(1);
 });
