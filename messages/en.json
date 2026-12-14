@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Connect with local knowledge",
-          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "title": "Home airport and destination",
+          "description": "The Local badge shows that the home airport code listed in a traveller’s profile matches the code of the flight’s destination airport.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Find people on your flight",
-          "description": "Add the flight number and date. Check destinations and timing before connecting."
+          "description": "Add your flight number and date, then check the destination and timing. A Jaunt is a plan to share ground transport from the arrival airport with passengers on your flight."
         },
         {
           "title": "3. Choose your travel companions",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Plans",
-          "title": "Choose a plan that suits you",
-          "description": "Compare available events for your flight before joining.",
+          "badge": "Jaunts",
+          "title": "Explore Jaunts for your flight",
+          "description": "The demo shows how passengers compare Jaunts for their airport transfer.",
           "image": "/images/mockups/en/mockup-events-list.svg"
         },
         {

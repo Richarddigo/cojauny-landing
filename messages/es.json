@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Conecta con quien conoce la zona",
-          "description": "La insignia de local ayuda a identificar viajeros que vuelven a su ciudad y pueden compartir consejos.",
+          "title": "Aeropuerto habitual y destino",
+          "description": "La insignia Local indica que el código del aeropuerto habitual declarado en el perfil coincide con el del aeropuerto de destino del vuelo.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Encuentra viajeros de tu vuelo",
-          "description": "Añade número y fecha. Comprueba destino y horarios antes de conectar."
+          "description": "Añade el número y la fecha del vuelo y comprueba el destino y el horario. Un Jaunt es un plan para compartir el traslado desde el aeropuerto de llegada con pasajeros de tu mismo vuelo."
         },
         {
           "title": "3. Decide con quién compartir",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Planes",
-          "title": "Elige el plan que encaja contigo",
-          "description": "Compara los eventos disponibles para tu vuelo antes de unirte.",
+          "badge": "Jaunts",
+          "title": "Explora los Jaunts de tu vuelo",
+          "description": "La demo muestra cómo comparar Jaunts para el traslado desde el aeropuerto.",
           "image": "/images/mockups/es/mockup-events-list.svg"
         },
         {
