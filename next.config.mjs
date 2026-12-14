@@ -69,6 +69,7 @@ const nextConfig = {
     compress: true,
 
     experimental: {
+        // Next loads the critical CSS processor by the name "critters", aliased to Beasties in package.json.
         optimizeCss: true,
         scrollRestoration: true,
         optimizePackageImports: ['@heroicons/react', '@headlessui/react', 'next-intl']
