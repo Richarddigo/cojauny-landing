@@ -51,24 +51,28 @@ Compara cada bloque con el catálogo de su idioma.
 
 ### Qué puede prometer la guía de la beta
 
-La comprobación del 14 de diciembre de 2026 toma como referencia la App en
-`349a20bf3` y el candidato editorial de las cinco guías. «En la app» identifica
-un recorrido implementado. La disponibilidad para un viajero concreto depende
-de su invitación, la versión instalada y los servicios habilitados.
+El 14 de diciembre de 2026 TestFlight distribuyó **1.0.0 (90)** a los
+testers internos. Las referencias a la App en esta tabla llevan a la revisión
+compilada, `1c6fbd34e`. Coinciden con las fuentes revisadas para las cinco guías
+en verificación de correo, Jaunts, valoraciones y acciones de seguridad.
+La disponibilidad para un viajero depende de su invitación, de la versión
+instalada y de los servicios habilitados. [Ejecución de Codemagic](https://codemagic.io/app/6a2326d7e3f811446e578edd/build/6b205b436ec480f3788ecf8b) · [Identidad de la IPA distribuida](https://github.com/Richarddigo/cojauny-app/blob/84c9f4eceaaddef537fb21e011a94bd12f862bfd/docs/evidence/task051-testflight-90-artifact-20261214.json).
 
 | Tema | Estado comprobado y alcance de la copia en los cuatro idiomas |
 | --- | --- |
 | Registro y correo | La web guarda la solicitud y el correo pendiente en la misma transacción. Describe el resultado como inscripción en la lista de espera. La recepción del correo y la invitación son pasos posteriores. [Registro](../src/app/api/beta-signups/route.ts) · [Correo de bienvenida](../src/lib/email/templates.ts) |
 | Referidos | La persona inscrita puede consultar las estadísticas de su enlace mediante su sesión. El contador mide actividad. Cualquier anuncio de prioridad o fecha de acceso requiere una regla de admisión confirmada por el responsable. [Estadísticas](../src/app/api/referral/stats/route.ts) · [Plantillas en cuatro idiomas](../src/lib/email/templates.ts) |
-| Identidad | La app permite confirmar el correo de la cuenta. La recogida de documentos oficiales está desactivada. Especifica qué atributo se ha comprobado cuando menciones la verificación. [Pantalla de verificación](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/ui/screens/login_page/email_verification_screen.dart) · [Configuración de v1](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/core/config/v1_features.dart) |
-| Jaunts y valoraciones | Un Jaunt sirve para acordar un traslado entre viajeros del mismo vuelo. La ficha muestra la valoración disponible del organizador cuando hay datos. El historial de viaje ofrece la acción de valorar. [Lenguaje de producto](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/docs/PRODUCT_LANGUAGE.md) · [Ficha del Jaunt](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/ui/screens/events/widgets/event_detail_sections.dart) · [Historial](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/ui/screens/trip_history/trip_detail_screen.dart) |
-| Bloqueo y denuncia | Existen controles de seguridad en la app. Para publicar instrucciones concretas sobre dónde pulsar, comprueba el recorrido en la versión de beta que recibirán los lectores. [Acciones de seguridad](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/shared/widgets/reputation/user_safety_actions.dart) |
+| Identidad | La app permite confirmar el correo de la cuenta. La beta interna 90 lleva desactivada la recogida de documentos oficiales. Especifica qué atributo se ha comprobado cuando menciones la verificación. [Pantalla de verificación](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/ui/screens/login_page/email_verification_screen.dart) · [Configuración de v1](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/config/v1_features.dart) |
+| Jaunts y valoraciones | Un Jaunt sirve para acordar un traslado entre viajeros del mismo vuelo. La ficha muestra la valoración disponible del organizador cuando hay datos. El historial de viaje ofrece la acción de valorar. [Lenguaje de producto](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/docs/PRODUCT_LANGUAGE.md) · [Ficha del Jaunt](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/ui/screens/events/widgets/event_detail_sections.dart) · [Historial](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/ui/screens/trip_history/trip_detail_screen.dart) |
+| Bloqueo y denuncia | Existen controles de seguridad en la app. Para publicar instrucciones concretas sobre dónde pulsar, comprueba el recorrido en la versión de beta que recibirán los lectores. [Acciones de seguridad](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/shared/widgets/reputation/user_safety_actions.dart) |
 | Avisos de vuelos y chat sin conexión | El refresco de vuelos dispone de pruebas de frescura con un proveedor simulado. La entrega de avisos y adjuntos entre dispositivos conserva criterios físicos pendientes. Describe el alcance de la versión y los dispositivos en que se ha comprobado antes de prometer tiempos o compatibilidad. [Validación de vuelos](https://github.com/Richarddigo/cojauny-app/pull/306) · [Entrega de adjuntos](https://github.com/Richarddigo/cojauny-app/pull/297) |
-| Premium y pagos | La monetización digital está desactivada en la configuración comprobada. Los pagos por traslado y los planes de operadores están aplazados a v2. Los ejemplos de reparto de gastos son cálculos ilustrativos de los viajeros. [Configuración y alcance comercial](https://github.com/Richarddigo/cojauny-app/blob/349a20bf374c6560b298d40ea596595520a8ad8c/lib/src/core/config/v1_features.dart) |
+| Premium y pagos | La configuración compilada en la beta interna 90 desactiva la monetización digital. Los pagos por traslado y los planes de operadores están aplazados a v2. Los ejemplos de reparto de gastos son cálculos ilustrativos de los viajeros. [Configuración y alcance comercial](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/config/v1_features.dart) |
+
+El chat de proximidad y el emparejamiento parten desactivados en el código de esta beta. Su disponibilidad efectiva depende de Remote Config y del dispositivo. [Flags de la beta 90](https://github.com/Richarddigo/cojauny-app/blob/1c6fbd34e8bd3d7dbd4a53e9817c6231c1af3aaf/lib/src/core/services/feature_flags_service.dart).
 
 Para cerrar PROD-01 quedan la recepción real del correo de prueba, la
 confirmación del responsable sobre la admisión y la comprobación de los
-controles en la beta distribuida. [Criterios de la guía de acceso](../tareas/tareas-05.md)
+controles en la beta instalada. [Criterios de la guía de acceso](../tareas/tareas-05.md)
 
 ### Comprobaciones de cada edición
 
