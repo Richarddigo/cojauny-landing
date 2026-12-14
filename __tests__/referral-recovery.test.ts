@@ -9,6 +9,7 @@ import { getDb } from '@/lib/db';
 import { drainMailOutbox } from '@/lib/mail-outbox';
 import { referralRecoveryRatelimit } from '@/lib/ratelimit';
 import { createRecoveryCode } from '@/lib/referral-recovery';
+import { referralRecoveryCopy } from '@/locales/referral-recovery';
 import { createReferralSession, REFERRAL_COOKIE, verifyReferralSession } from '@/lib/referral-session';
 import { verifyBot } from '@/lib/verify-bot';
 
@@ -121,15 +122,21 @@ it.each([null, {}, { id: '' }, { id: '   ' }, { id: 42 }])(
     await ask();
     const regularId = 'feedback-user-test';
     await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
-      regularId, JSON.stringify({ from: 'sender@example.org', to: first, subject: 'Feedback', html: '<p>Thanks</p>' }),
+      regularId, JSON.stringify({ from: 'sender@example.org', to: second, subject: 'Feedback', html: '<p>Thanks</p>' }),
     ]);
     const { rows: jobs } = await pg.query<{ id: string }>('SELECT id FROM mail_outbox ORDER BY id');
     expect(jobs).toHaveLength(2);
-    const expectedKeys = jobs.map(job => job.id);
-    const requestKeys = () => send.mock.calls.map(([, options]) => options.idempotencyKey);
+    const { rows: [challenge] } = await pg.query<{ challenge_id: string }>(
+      'SELECT challenge_id FROM referral_recovery WHERE waitlist_id = $1', [firstOwner],
+    );
+    const expectedRequests = expect.arrayContaining([
+      [expect.objectContaining({ to: second, subject: 'Feedback' }), { idempotencyKey: regularId }],
+      [expect.objectContaining({ to: first, subject: referralRecoveryCopy.es.title }),
+        { idempotencyKey: `referral-recovery-${challenge.challenge_id}` }],
+    ]);
     send.mockResolvedValue({ data, error: null });
     expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 2 });
-    expect(requestKeys().sort()).toEqual(expectedKeys);
+    expect(send.mock.calls).toEqual(expectedRequests);
     const reserved = await pg.query(`
       SELECT id FROM mail_outbox WHERE sent_at IS NULL AND attempts = 1
         AND next_attempt_at BETWEEN now() + interval '4 minutes' AND now() + interval '5 minutes'
@@ -142,7 +149,8 @@ it.each([null, {}, { id: '' }, { id: '   ' }, { id: 42 }])(
     await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
     send.mockResolvedValue({ data: { id: 'accepted-by-provider' }, error: null });
     expect(await drainMailOutbox()).toEqual({ sent: 2, pending: 0 });
-    expect(requestKeys().slice(2).sort()).toEqual(expectedKeys);
+    expect(send).toHaveBeenCalledTimes(4);
+    expect(send.mock.calls.slice(2)).toEqual(expectedRequests);
     const remaining = await pg.query('SELECT id, attempts, sent_at IS NOT NULL AS sent FROM mail_outbox');
     expect(remaining.rows).toEqual([{ id: regularId, attempts: 2, sent: true }]);
   },
