@@ -88,7 +88,7 @@
       "submit": "Apuntarme a la beta",
       "submitting": "Enviando…",
       "privacyNote": "Al apuntarte, aceptas los términos y la política de privacidad. Te avisaremos por email sobre tu acceso.",
-      "success": "¡Estás en la lista! Te avisaremos por email cuando tengas acceso."
+      "success": "Hemos recibido tu solicitud para la lista de espera."
     },
     "airportsHubTitle": "Aeropuertos destacados",
     "airportsHubAll": "Ver todos los aeropuertos",
@@ -395,7 +395,7 @@
         },
         {
           "question": "¿Para qué sirve mi enlace de invitación?",
-          "answer": "Tras el registro, el enlace personal te permite invitar a otros viajeros. Sus visitas y registros ayudan a dar prioridad a tu acceso. Te avisaremos por email cuando puedas entrar."
+          "answer": "Con tu enlace personal puedes invitar a otros viajeros y consultar las visitas y los registros que genera. Si recibes una invitación a la beta, te avisaremos por correo."
         }
       ]
     },
@@ -405,13 +405,13 @@
         "subheading": "Únete a la lista de acceso a la beta y descubre una forma de compartir con más confianza. Te avisaremos cuando puedas probarla.",
         "title": "Apúntate a la beta",
         "description": "Indica tu nombre y email para gestionar el acceso. Los datos de viaje son opcionales y las novedades comerciales las eliges tú.",
-        "success": "¡Ya estás en la lista! Te escribiremos por email en cuanto tengas acceso.",
+        "success": "Hemos recibido tu solicitud para la lista de espera.",
         "error": "Algo ha fallado por nuestra parte — inténtalo de nuevo en un momento.",
-        "duplicateError": "Parece que ya estás en la lista. Te contactaremos pronto.",
+        "duplicateError": "Ya hemos recibido tu solicitud.",
         "submit": "Apuntarme a la beta",
         "checkboxLabel": "He leído y acepto la {privacyLink} de Cojauny.",
         "privacyLinkLabel": "política de privacidad",
-        "referralNotice": "Usamos tu enlace para atribuir invitaciones y dar prioridad al acceso. Tus datos se tratan según la política de privacidad, que identifica los proveedores del servicio.",
+        "referralNotice": "Usamos tu enlace para contar las visitas y los registros que genera. Tus datos se tratan según la política de privacidad, que identifica los proveedores del servicio.",
         "optionalLabel": "(opcional)",
         "optionalHint": "Los campos marcados como \"(opcional)\" te los puedes saltar sin problema.",
         "fields": {
@@ -531,8 +531,8 @@
       }
     },
     "referralPanel": {
-      "title": "Te avisaremos en cuanto se abra la beta",
-      "subtitle": "Mientras tanto, comparte tu enlace y sube puestos en la lista.",
+      "title": "Estadísticas de tu enlace",
+      "subtitle": "Comparte tu enlace si quieres invitar a otros viajeros.",
       "yourLink": "Tu enlace de invitación",
       "copyButton": "Copiar enlace",
       "copiedButton": "¡Copiado!",
@@ -543,10 +543,10 @@
       "instructions": {
         "title": "Cómo funciona",
         "step1": "Comparte tu enlace con amigos, compañeros o en redes sociales.",
-        "step2": "Cada visita a través de tu enlace cuenta, de forma anónima.",
-        "step3": "Cada registro te hace subir puestos en la lista."
+        "step2": "Las visitas asociadas a tu enlace aparecen en tus estadísticas.",
+        "step3": "Consulta cuántas personas se han registrado con tu enlace."
       },
-      "privacy": "Solo contamos visitas y registros — no recogemos datos personales de quien hace clic en tu enlace.",
+      "privacy": "Tu panel muestra recuentos de visitas y registros. La identidad de las personas que visitan tu enlace queda fuera del panel.",
       "privacyLabel": "Un apunte:"
     },
     "cookie": {
@@ -589,7 +589,7 @@
     },
     "heading": "Llega con un plan",
     "subtitle": "Guías sobre confianza entre viajeros, privacidad y llegadas con margen. El ahorro también tiene su lugar.",
-    "empty": "Pronto publicaremos nuevos artículos. Únete a la beta para leerlos antes que nadie.",
+    "empty": "Pronto publicaremos nuevos artículos.",
     "readTimeLabel": "min de lectura",
     "updatedLabel": "Actualizado",
     "backLabel": "Volver al blog",

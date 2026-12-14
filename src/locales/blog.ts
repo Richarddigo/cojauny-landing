@@ -34,7 +34,7 @@ const blogCopy: Record<Locale, BlogCopy> = {
     heading: 'Llega con un plan',
     subtitle:
       'Guías sobre confianza entre viajeros, privacidad y llegadas con margen. El ahorro también tiene su lugar.',
-    empty: 'Pronto publicaremos nuevos artículos. Únete a la beta para leerlos antes que nadie.',
+    empty: 'Pronto publicaremos nuevos artículos.',
     readTimeLabel: 'min de lectura',
     updatedLabel: 'Actualizado',
     backLabel: 'Volver al blog',
@@ -54,7 +54,7 @@ const blogCopy: Record<Locale, BlogCopy> = {
     heading: 'Arrive with a plan',
     subtitle:
       'Guides to trust between travellers, privacy and planning an arrival with time to spare. Saving money is part of the journey, too.',
-    empty: 'New articles coming soon. Join the beta to get early access.',
+    empty: 'New articles are coming soon.',
     readTimeLabel: 'min read',
     updatedLabel: 'Updated',
     backLabel: 'Back to blog',
@@ -74,7 +74,7 @@ const blogCopy: Record<Locale, BlogCopy> = {
     heading: 'Mit einem Plan ankommen',
     subtitle:
       'Tipps zu Vertrauen zwischen Reisenden, Privatsphäre und Ankunft mit Zeitreserve. Auch die Ersparnis kommt nicht zu kurz.',
-    empty: 'Neue Artikel kommen bald. Melde dich zur Beta an für Vorab-Zugriff.',
+    empty: 'Bald erscheinen neue Artikel.',
     readTimeLabel: 'Min. Lesezeit',
     updatedLabel: 'Aktualisiert',
     backLabel: 'Zurück zum Blog',
@@ -94,7 +94,7 @@ const blogCopy: Record<Locale, BlogCopy> = {
     heading: 'Arrivez avec un plan',
     subtitle:
       "Des guides sur la confiance entre voyageurs, la confidentialité et les arrivées avec une marge de temps. Les économies gardent aussi leur place.",
-    empty: 'Nouveaux articles bientôt disponibles. Rejoignez la bêta pour un accès prioritaire.',
+    empty: 'De nouveaux articles seront bientôt disponibles.',
     readTimeLabel: 'min de lecture',
     updatedLabel: 'Mis à jour',
     backLabel: 'Retour au blog',

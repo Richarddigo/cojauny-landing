@@ -88,7 +88,7 @@
       "submit": "M’inscrire à la bêta",
       "submitting": "Envoi…",
       "privacyNote": "En vous inscrivant, vous acceptez nos conditions et notre politique de confidentialité. Nous vous informerons par email de votre accès.",
-      "success": "Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera disponible."
+      "success": "Nous avons reçu votre demande d’inscription sur la liste d’attente."
     },
     "airportsHubTitle": "Aéroports populaires",
     "airportsHubAll": "Voir tous les aéroports",
@@ -395,7 +395,7 @@
         },
         {
           "question": "À quoi sert mon lien d’invitation ?",
-          "answer": "Après l’inscription, votre lien personnel permet d’inviter d’autres voyageurs. Leurs visites et inscriptions contribuent à prioriser votre accès. Nous vous écrirons lorsque vous pourrez participer."
+          "answer": "Votre lien personnel vous permet d’inviter d’autres voyageurs et de consulter le nombre de visites et d’inscriptions qu’il génère. Si vous recevez une invitation à la bêta, nous vous préviendrons par e-mail."
         }
       ]
     },
@@ -405,13 +405,13 @@
         "subheading": "Rejoignez la liste d’accès à la bêta et découvrez une façon de partager avec plus de confiance. Nous vous préviendrons quand vous pourrez l’essayer.",
         "title": "M’inscrire à la bêta",
         "description": "Indiquez votre nom et votre email pour gérer votre accès. Les détails du voyage sont facultatifs ; les actualités commerciales restent votre choix.",
-        "success": "Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera prêt.",
+        "success": "Nous avons reçu votre demande d’inscription sur la liste d’attente.",
         "error": "Un problème est survenu de notre côté — réessayez dans un instant.",
-        "duplicateError": "Il semble que vous soyez déjà sur la liste. Nous vous recontactons bientôt.",
+        "duplicateError": "Nous avons déjà reçu votre demande.",
         "submit": "M’inscrire à la bêta",
         "checkboxLabel": "J'ai lu et j'accepte la {privacyLink} de Cojauny.",
         "privacyLinkLabel": "politique de confidentialité",
-        "referralNotice": "Votre lien permet d’attribuer les invitations et de prioriser l’accès. Vos données sont traitées selon la politique de confidentialité, qui identifie les prestataires du service.",
+        "referralNotice": "Votre lien nous permet de compter les visites et les inscriptions qu’il génère. Vos données sont traitées selon la politique de confidentialité, qui identifie les prestataires du service.",
         "optionalLabel": "(facultatif)",
         "optionalHint": "Tout ce qui est marqué \"(facultatif)\" peut être laissé vide.",
         "fields": {
@@ -531,8 +531,8 @@
       }
     },
     "referralPanel": {
-      "title": "Nous vous écrirons dès l'ouverture de la bêta",
-      "subtitle": "En attendant, partagez votre lien pour avancer dans la liste.",
+      "title": "Les statistiques de votre lien",
+      "subtitle": "Partagez votre lien si vous souhaitez inviter d’autres voyageurs.",
       "yourLink": "Votre lien d'invitation",
       "copyButton": "Copier le lien",
       "copiedButton": "Copié !",
@@ -543,10 +543,10 @@
       "instructions": {
         "title": "Comment ça marche",
         "step1": "Partagez votre lien avec vos amis, collègues, ou sur les réseaux sociaux.",
-        "step2": "Chaque visite via votre lien compte, de façon anonyme.",
-        "step3": "Chaque inscription vous fait avancer dans la file d'attente."
+        "step2": "Les visites attribuées à votre lien apparaissent dans vos statistiques.",
+        "step3": "Consultez le nombre de personnes inscrites grâce à votre lien."
       },
-      "privacy": "Nous comptons uniquement les visites et inscriptions — aucune donnée personnelle n'est collectée sur les personnes qui cliquent sur votre lien.",
+      "privacy": "Votre tableau de bord affiche le nombre de visites et d’inscriptions. L’identité des visiteurs y reste confidentielle.",
       "privacyLabel": "À savoir :"
     },
     "cookie": {
@@ -589,7 +589,7 @@
     },
     "heading": "Arrivez avec un plan",
     "subtitle": "Des guides sur la confiance entre voyageurs, la confidentialité et les arrivées avec une marge de temps. Les économies gardent aussi leur place.",
-    "empty": "Nouveaux articles bientôt disponibles. Rejoignez la bêta pour un accès prioritaire.",
+    "empty": "De nouveaux articles seront bientôt disponibles.",
     "readTimeLabel": "min de lecture",
     "updatedLabel": "Mis à jour",
     "backLabel": "Retour au blog",
