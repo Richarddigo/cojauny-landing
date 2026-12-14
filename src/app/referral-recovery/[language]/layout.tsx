@@ -6,12 +6,6 @@ import { referralRecoveryCopy } from '@/locales/referral-recovery';
 import '@/styles/globals.css';
 import '@/styles/travel-guide.css';
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map(language => ({ language }));
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ language: string }> }): Promise<Metadata> {
   const { language } = await params;
   if (!locales.includes(language as Locale)) notFound();
