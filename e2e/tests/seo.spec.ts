@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { load } from 'cheerio';
+import { parseHtml } from '../../scripts/html-document';
 
 const domain = 'https://cojauny.com';
 const locales = ['en', 'es', 'de', 'fr'];
@@ -30,12 +30,12 @@ for (const locale of locales) {
         maxRedirects: 0,
       });
       expect(response.status(), path).toBe(200);
-      const html = load(await response.text());
-      const canonical = html('link[rel="canonical"]');
+      const html = parseHtml(await response.text());
+      const canonical = html.all('link[rel="canonical"]');
       expect(canonical.length, path).toBe(1);
-      expect(canonical.attr('href'), path).toBe(domain + path);
-      expect(html('meta[property="og:url"]').attr('content'), path).toBe(domain + path);
-      expect(html('html').attr('lang'), path).toBe(locale);
+      expect(canonical[0].attribs.href, path).toBe(domain + path);
+      expect(html.first('meta[property="og:url"]')?.attribs.content, path).toBe(domain + path);
+      expect(html.first('html')?.attribs.lang, path).toBe(locale);
     }
   });
 
@@ -45,9 +45,9 @@ for (const locale of locales) {
       maxRedirects: 0,
     });
     expect(response.status()).toBe(200);
-    const html = load(await response.text());
+    const html = parseHtml(await response.text());
     for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-      const destination = new URL(html(selector).attr('content') ?? '');
+      const destination = new URL(html.first(selector)?.attribs.content ?? '');
       expect(destination.origin).toBe(domain);
       expect(destination.pathname).toMatch(new RegExp('^/' + locale + '/'));
       const path = destination.pathname + destination.search;
