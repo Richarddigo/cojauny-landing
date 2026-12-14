@@ -56,7 +56,10 @@ export async function drainMailOutbox(): Promise<{ sent: number; pending: number
         continue;
       }
       const result = await resend.emails.send(payload, { idempotencyKey: row.id });
-      if (result.error) throw new Error('Delivery rejected');
+      const messageId = result.data?.id;
+      if (result.error || typeof messageId !== 'string' || !messageId.trim()) {
+        throw new Error('Delivery unconfirmed');
+      }
       if (recovery) await db`DELETE FROM mail_outbox WHERE id = ${row.id}`;
       else await db`UPDATE mail_outbox SET sent_at = now() WHERE id = ${row.id}`;
       sent++;

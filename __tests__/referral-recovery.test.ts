@@ -115,6 +115,39 @@ it('acknowledges known and unknown addresses alike and queues only one existing-
   expect((await pg.query('SELECT id FROM mail_outbox')).rows).toHaveLength(0);
 });
 
+it.each([null, {}, { id: '' }, { id: '   ' }, { id: 42 }])(
+  'retries both job types after the lease when the provider acknowledges with %j',
+  async data => {
+    await ask();
+    const regularId = 'feedback-user-test';
+    await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
+      regularId, JSON.stringify({ from: 'sender@example.org', to: first, subject: 'Feedback', html: '<p>Thanks</p>' }),
+    ]);
+    const { rows: jobs } = await pg.query<{ id: string }>('SELECT id FROM mail_outbox ORDER BY id');
+    expect(jobs).toHaveLength(2);
+    const expectedKeys = jobs.map(job => job.id);
+    const requestKeys = () => send.mock.calls.map(([, options]) => options.idempotencyKey);
+    send.mockResolvedValue({ data, error: null });
+    expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 2 });
+    expect(requestKeys().sort()).toEqual(expectedKeys);
+    const reserved = await pg.query(`
+      SELECT id FROM mail_outbox WHERE sent_at IS NULL AND attempts = 1
+        AND next_attempt_at BETWEEN now() + interval '4 minutes' AND now() + interval '5 minutes'
+      ORDER BY id
+    `);
+    expect(reserved.rows).toEqual(jobs);
+    expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 0 });
+    expect(send).toHaveBeenCalledTimes(2);
+
+    await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+    send.mockResolvedValue({ data: { id: 'accepted-by-provider' }, error: null });
+    expect(await drainMailOutbox()).toEqual({ sent: 2, pending: 0 });
+    expect(requestKeys().slice(2).sort()).toEqual(expectedKeys);
+    const remaining = await pg.query('SELECT id, attempts, sent_at IS NOT NULL AS sent FROM mail_outbox');
+    expect(remaining.rows).toEqual([{ id: regularId, attempts: 2, sent: true }]);
+  },
+);
+
 it('recovers in a clean browser after a missing owner without replacing the old session', async () => {
   const missingOwner = '00000000-0000-4000-8000-000000000001';
   const response = await stats(new NextRequest(`${origin}/api/referral/stats`, {
