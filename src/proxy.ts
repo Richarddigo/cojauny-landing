@@ -4,6 +4,14 @@ import type { NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
 
 const intlMiddleware = createMiddleware(routing);
+// The app links directly to /en/support. Redirecting through /support loses
+// the explicit language when the browser discards NEXT_LOCALE. Keep the
+// page's canonical and hreflang metadata pointing to /support.
+const englishSupport = createMiddleware({
+  ...routing,
+  localePrefix: 'always',
+  alternateLinks: false,
+});
 
 const HERO_COOKIE = 'hero_variant';
 const HERO_COOKIE_MAX_AGE = 60 * 60 * 24 * 90; // 90 days
@@ -23,7 +31,8 @@ function assignHeroVariant(request: NextRequest): 'trust' | 'savings' {
 }
 
 export default function proxy(request: NextRequest) {
-  const response = intlMiddleware(request);
+  const middleware = request.nextUrl.pathname === '/en/support' ? englishSupport : intlMiddleware;
+  const response = middleware(request);
 
   if (request.cookies.get('cojauny_analytics_consent')?.value !== 'granted') return response;
   const variant = assignHeroVariant(request);
