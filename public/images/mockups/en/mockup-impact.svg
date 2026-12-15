@@ -62,7 +62,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text2">Your impact</text>
+     id="text2">Your impact · Example</text>
   <!-- Hero Stats Card -->
   <g
      transform="translate(20, 80)"
@@ -99,7 +99,7 @@
        font-weight="600"
        fill="#FFFFFF"
        text-anchor="middle"
-       id="text3">You've saved this year</text>
+       id="text3">Example annual savings</text>
     <text
        x="160"
        y="85"
@@ -125,7 +125,7 @@
        font-weight="600"
        fill="#FFFFFF"
        text-anchor="middle"
-       id="text6">🎯 Goal €500 at 85%!</text>
+       id="text6">🎯 84% of the €500 goal</text>
   </g>
   <!-- CO2 Impact -->
   <g
@@ -156,7 +156,7 @@
        font-size="15"
        font-weight="600"
        fill="#64748B"
-       id="text8">CO₂ AVOIDED</text>
+       id="text8">CO₂ AVOIDED (EXAMPLE)</text>
     <text
        x="20"
        y="76"
@@ -172,7 +172,7 @@
        font-size="13"
        fill="#64748B"
        text-anchor="end"
-       id="text10">🌳 = 8 trees planted</text>
+       id="text10">Illustrative data only</text>
   </g>
   <!-- Monthly Breakdown -->
   <g

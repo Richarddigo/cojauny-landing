@@ -69,7 +69,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text3">Detalle del Evento</text>
+     id="text3">Detalle del Jaunt · Ejemplo</text>
   <!-- Event Title -->
   <text
      x="20"
@@ -78,7 +78,7 @@
      font-size="20"
      font-weight="700"
      fill="#1B2335"
-     id="text4">🚕 Taxi Aeropuerto→Centro</text>
+     id="text4">🚕 Taxi al centro</text>
   <!-- Status Badge -->
   <rect
      x="20"
@@ -97,7 +97,7 @@
      font-weight="600"
      fill="#10b981"
      text-anchor="middle"
-     id="text5">3 de 4 cupos</text>
+     id="text5">3 de 4 plazas</text>
   <!-- Info Cards -->
   <g
      transform="translate(20, 150)"
@@ -132,7 +132,7 @@
        font-family="system-ui, -apple-system, sans-serif"
        font-size="14"
        fill="#64748B"
-       id="text8">⭐ 4.8 • 23 viajes</text>
+       id="text8">⭐ 4,8 • 23 viajes</text>
     <circle
        cx="285"
        cy="40"
@@ -198,7 +198,7 @@
        font-family="system-ui, -apple-system, sans-serif"
        font-size="15"
        fill="#1B2335"
-       id="text14">Terminal T4, Salidas</text>
+       id="text14">Terminal T4, salida 2</text>
     <text
        x="20"
        y="118"
@@ -316,7 +316,7 @@
        font-size="14px"
        font-weight="600"
        fill="#64748b"
-       id="text23">COSTO ESTIMADO POR PERSONA</text>
+       id="text23">COSTE ESTIMADO POR PERSONA</text>
     <text
        x="20"
        y="50"
@@ -324,7 +324,7 @@
        font-size="24"
        font-weight="700"
        fill="#3B82F6"
-       id="text24">~15€</text>
+       id="text24">≈15 €</text>
     <text
        x="300"
        y="50"
@@ -332,7 +332,7 @@
        font-size="13"
        fill="#64748B"
        text-anchor="end"
-       id="text25">💰 Ahorras 45€</text>
+       id="text25">Ejemplo con 3 personas</text>
   </g>
   <!-- Action Buttons -->
   <rect
