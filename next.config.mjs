@@ -52,6 +52,10 @@ const cacheHeaders = [
         source: '/:path*',
         headers: securityHeaders
     },
+    {
+        source: '/invite/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }]
+    },
     ...(isProd
         ? [
             {
