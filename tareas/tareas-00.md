@@ -145,6 +145,10 @@ Pasaron 27 pruebas focales de banner, consentimiento y analítica. En Chrome se 
 
 **Aceptación:** los hosts ajenos no pasan al optimizador; recursos válidos funcionan; CSP sin violaciones inesperadas. Referencia: [Image y remotePatterns de Next.js](https://nextjs.org/docs/app/api-reference/components/image).
 
+El 15 de diciembre, Chrome 159 registró dos avisos de evaluación dinámica al abrir la portada española en producción. La compilación local de la fuente de `main` reprodujo ambos. Las posiciones del script corresponden a la detección de capacidades de Zod y a la compilación dinámica del esquema. El candidato configura Zod en el navegador para interpretar los esquemas de formularios y de entorno. Node conserva su configuración previa.
+
+La portada compilada pasó de dos avisos a cero con la misma CSP. Los tres esquemas aceptaron las entradas válidas y rechazaron las inválidas tanto con la política en modo informe como en modo bloqueo. Pasaron 39 pruebas focales y cuatro recorridos Playwright de escritorio y móvil con las peticiones de los formularios interceptadas. Queda la aceptación con Turnstile, analítica y proveedores reales antes de aplicar la política en producción.
+
 ## Producto, contenido y conversión
 
 ### PROD-01 · P1 · Confirmar la matriz de funciones realmente disponibles (M)
