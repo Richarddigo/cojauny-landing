@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { cookies } from 'next/headers';
 import RecoveryPage from '../src/app/referral-recovery/[language]/page';
+import { generateMetadata } from '../src/app/referral-recovery/[language]/layout';
 import { createReferralSession, REFERRAL_COOKIE } from '@/lib/referral-session';
 import { locales, type Locale } from '@/locales/config';
 import { getLandingCopy } from '@/locales/copy';
@@ -39,6 +40,16 @@ afterEach(() => {
   global.fetch = originalFetch;
   if (originalSecret === undefined) delete process.env.REFERRAL_SESSION_SECRET;
   else process.env.REFERRAL_SESSION_SECRET = originalSecret;
+});
+
+it.each(locales)('uses public image URLs on the private %s recovery page', async language => {
+  const metadata = await generateMetadata({ params: Promise.resolve({ language }) });
+  const prefix = language === 'en' ? '' : `/${language}`;
+  expect(new URL(String(metadata.metadataBase)).origin).toBe('https://cojauny.com');
+  expect(metadata.openGraph?.images).toEqual([`https://cojauny.com${prefix}/opengraph-image`]);
+  expect(metadata.twitter?.images).toEqual([`https://cojauny.com${prefix}/twitter-image`]);
+  expect(metadata.robots).toEqual({ index: false, follow: false });
+  expect(metadata.referrer).toBe('no-referrer');
 });
 
 describe('unanswered recovery requests', () => {

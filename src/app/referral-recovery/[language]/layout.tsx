@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { locales, type Locale } from '@/locales/config';
+import { siteMetadata } from '@/lib/site';
+import { defaultLocale, locales, type Locale } from '@/locales/config';
 import { referralRecoveryCopy } from '@/locales/referral-recovery';
 import '@/styles/globals.css';
 import '@/styles/travel-guide.css';
@@ -9,7 +10,15 @@ import '@/styles/travel-guide.css';
 export async function generateMetadata({ params }: { params: Promise<{ language: string }> }): Promise<Metadata> {
   const { language } = await params;
   if (!locales.includes(language as Locale)) notFound();
-  return { title: referralRecoveryCopy[language as Locale].title, robots: { index: false, follow: false }, referrer: 'no-referrer' };
+  const imageBase = language === defaultLocale ? siteMetadata.url : `${siteMetadata.url}/${language}`;
+  return {
+    metadataBase: new URL(siteMetadata.url),
+    title: referralRecoveryCopy[language as Locale].title,
+    openGraph: { images: [`${imageBase}/opengraph-image`] },
+    twitter: { images: [`${imageBase}/twitter-image`] },
+    robots: { index: false, follow: false },
+    referrer: 'no-referrer',
+  };
 }
 
 export default async function RecoveryLayout({ children, params }: { children: ReactNode; params: Promise<{ language: string }> }) {
