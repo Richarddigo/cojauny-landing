@@ -295,6 +295,26 @@ it('rejects invalid, expired and replayed codes and lets only one concurrent red
   expect(send).not.toHaveBeenCalled();
 });
 
+it('keeps a used code unavailable until expiry even if the redeeming browser lost its cookie', async () => {
+  await ask();
+  const original = await activeCode();
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 0 });
+  expect((await redeem(first, original)).status).toBe(200);
+  expect(await responseDetails(await ask())).toEqual(await responseDetails(await ask('missing@example.org')));
+  expect(await activeCode()).toBe(original);
+  expect((await redeem(first, original)).status).toBe(400);
+  expect((await pg.query('SELECT id FROM mail_outbox')).rows).toHaveLength(0);
+
+  await pg.exec("UPDATE referral_recovery SET expires_at = now() - interval '1 second'");
+  expect((await ask()).status).toBe(202);
+  const renewed = await activeCode();
+  expect(renewed).not.toBe(original);
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(2);
+  expect((await redeem(first, original)).status).toBe(400);
+  expect((await redeem(first, renewed)).status).toBe(200);
+});
+
 it('revokes an outstanding recovery when erasure changes the address', async () => {
   await ask();
   const code = await activeCode();
