@@ -71,15 +71,20 @@ const LanguageSwitcherInner = ({ currentLocale, label, dropdownDirection = 'down
         const currentHash = typeof window !== 'undefined' ? window.location.hash : '';
         const currentScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
 
-        const segments = pathname.split('/').filter((segment, index) => !(segment === '' && index !== 0));
-
-        if (segments.length > 1) {
-            segments[1] = nextLocale;
-        } else if (segments.length === 1) {
-            segments.push(nextLocale);
+        // The default locale is normally unprefixed. Keep the first route segment in that case.
+        const segments = pathname.split('/').filter(Boolean);
+        if (localeValues.some(locale => locale === segments[0])) {
+            segments.shift();
         }
-
-        const nextPath = `/${segments.slice(1).join('/')}` || `/${nextLocale}`;
+        // Some airport articles only exist in one language. The article's alternates
+        // identify translations without shipping the blog catalogue to the browser.
+        if (segments[0] === 'blog' && segments.length === 2 &&
+            document.head.querySelector('link[rel="alternate"][hreflang]') &&
+            !document.head.querySelector(`link[rel="alternate"][hreflang="${nextLocale}"]`)) {
+            segments.pop();
+        }
+        // An explicit /en lets next-intl switch the locale cookie before canonicalizing.
+        const nextPath = '/' + [nextLocale, ...segments].join('/');
         const query = searchParams?.toString();
 
         const target = query ? `${nextPath}?${query}${currentHash}` : `${nextPath}${currentHash}`;

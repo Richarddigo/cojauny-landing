@@ -7,7 +7,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { allBlogPosts, getPost } from '@/content/blog/posts';
-import { locales, type Locale } from '@/locales/config';
+import { defaultLocale, locales, type Locale } from '@/locales/config';
 import { getBlogCopy } from '@/locales/blog';
 import { siteMetadata } from '@/lib/site';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildCanonicalUrl } from '@/lib/jsonld';
@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <StructuredData id={`ld-article-${locale}-${slug}`} data={articleJson} />
             <StructuredData id={`ld-article-breadcrumb-${locale}-${slug}`} data={breadcrumb} />
             <Link
-                href={`/${locale}/blog`}
+                href={`${locale === defaultLocale ? '' : `/${locale}`}/blog`}
                 className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-accent hover:text-white"
             >
                 {copy.backLabel}
