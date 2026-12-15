@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { getPostsByLocale } from '@/content/blog/posts';
-import { locales, type Locale } from '@/locales/config';
+import { defaultLocale, locales, type Locale } from '@/locales/config';
 import { getBlogCopy } from '@/locales/blog';
 import { siteMetadata, ogImages } from '@/lib/site';
 import { buildBreadcrumbJsonLd, buildLocaleAlternates } from '@/lib/jsonld';
@@ -80,7 +80,7 @@ export default async function BlogIndex({ params }: BlogIndexProps) {
                 {posts.map((post) => (
                     <Link
                         key={post.slug}
-                        href={`/${locale}/blog/${post.slug}`}
+                        href={`${locale === defaultLocale ? '' : `/${locale}`}/blog/${post.slug}`}
                         className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-studio-surface/80 p-8 shadow-soft-glow backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-studio-accent/40 hover:shadow-2xl hover:shadow-studio-accent/10"
                     >
                         <div className="mb-8 flex items-center justify-center">
