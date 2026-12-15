@@ -7,7 +7,7 @@ import HashScrollHandler from './HashScrollHandler';
 describe('HashScrollHandler', () => {
     const originalScrollTo = window.scrollTo;
     const originalMatchMedia = window.matchMedia;
-    const originalLocation = window.location;
+    const originalUrl = window.location.href;
     let mockScrollTo: jest.Mock;
 
     beforeEach(() => {
@@ -15,11 +15,7 @@ describe('HashScrollHandler', () => {
         window.scrollTo = mockScrollTo;
         window.matchMedia = jest.fn().mockReturnValue({ matches: false });
 
-        // Reset hash
-        Object.defineProperty(window, 'location', {
-            value: { ...originalLocation, hash: '' },
-            writable: true
-        });
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
 
         document.body.innerHTML = '';
         jest.useFakeTimers();
@@ -28,10 +24,7 @@ describe('HashScrollHandler', () => {
     afterEach(() => {
         window.scrollTo = originalScrollTo;
         window.matchMedia = originalMatchMedia;
-        Object.defineProperty(window, 'location', {
-            value: originalLocation,
-            writable: true
-        });
+        window.history.replaceState(window.history.state, '', originalUrl);
         jest.useRealTimers();
     });
 
@@ -60,11 +53,7 @@ describe('HashScrollHandler', () => {
         header.getBoundingClientRect = jest.fn().mockReturnValue({ height: 80 });
         document.body.appendChild(header);
 
-        // Set hash
-        Object.defineProperty(window, 'location', {
-            value: { ...originalLocation, hash: '#features' },
-            writable: true
-        });
+        window.history.replaceState(window.history.state, '', '#features');
 
         render(<HashScrollHandler />);
 
@@ -85,11 +74,7 @@ describe('HashScrollHandler', () => {
 
         render(<HashScrollHandler />);
 
-        // Simular cambio de hash
-        Object.defineProperty(window, 'location', {
-            value: { ...originalLocation, hash: '#contact' },
-            writable: true
-        });
+        window.history.replaceState(window.history.state, '', '#contact');
 
         act(() => {
             window.dispatchEvent(new HashChangeEvent('hashchange'));
