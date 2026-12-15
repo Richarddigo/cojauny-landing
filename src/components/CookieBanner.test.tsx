@@ -9,10 +9,12 @@ const mockAcceptAll = jest.fn();
 const mockRejectAnalytics = jest.fn();
 const mockSavePreferences = jest.fn();
 let mockIsConfigured = false;
+let mockAnalyticsAllowed = false;
 
 jest.mock('@/hooks/useConsent', () => ({
   useConsent: () => ({
     isConfigured: mockIsConfigured,
+    analyticsAllowed: mockAnalyticsAllowed,
     acceptAll: mockAcceptAll,
     rejectAnalytics: mockRejectAnalytics,
     savePreferences: mockSavePreferences,
@@ -36,6 +38,7 @@ const mockCopy: LandingCopy['cookie'] = {
 describe('CookieBanner', () => {
   beforeEach(() => {
     mockIsConfigured = false;
+    mockAnalyticsAllowed = false;
     mockAcceptAll.mockClear();
     mockRejectAnalytics.mockClear();
     mockSavePreferences.mockClear();
@@ -72,5 +75,43 @@ describe('CookieBanner', () => {
   it('links to cookie policy with locale', () => {
     render(<CookieBanner copy={mockCopy} locale="fr" />);
     expect(screen.getByText(mockCopy.moreInfo)).toHaveAttribute('href', '/fr/legal/cookies');
+  });
+
+  it('reopens with the saved grant and preserves it when saving without edits', () => {
+    mockIsConfigured = true;
+    mockAnalyticsAllowed = true;
+    render(<CookieBanner copy={mockCopy} locale="es" />);
+    fireEvent(window, new Event('cojauny:cookie-settings'));
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    expect(screen.getByRole('checkbox')).toBeChecked();
+    fireEvent.click(screen.getByText(mockCopy.savePreferences));
+    expect(mockSavePreferences).toHaveBeenCalledWith(true);
+  });
+
+  it('discards the unsaved checkbox when essentials are chosen', () => {
+    render(<CookieBanner copy={mockCopy} locale="es" />);
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByText(mockCopy.reject));
+
+    fireEvent(window, new Event('cojauny:cookie-settings'));
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
+    expect(mockSavePreferences).not.toHaveBeenCalled();
+  });
+
+  it('keeps an untouched editor in sync when another tab revokes consent', () => {
+    mockIsConfigured = true;
+    mockAnalyticsAllowed = true;
+    const { rerender } = render(<CookieBanner copy={mockCopy} locale="es" />);
+    fireEvent(window, new Event('cojauny:cookie-settings'));
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    expect(screen.getByRole('checkbox')).toBeChecked();
+
+    mockAnalyticsAllowed = false;
+    rerender(<CookieBanner copy={mockCopy} locale="es" />);
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
+    fireEvent.click(screen.getByText(mockCopy.savePreferences));
+    expect(mockSavePreferences).toHaveBeenCalledWith(false);
   });
 });

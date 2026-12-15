@@ -15,7 +15,7 @@ const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
 const CookieBanner = ({ copy, locale }: CookieBannerProps) => {
-    const { isConfigured, acceptAll, rejectAnalytics, savePreferences } = useConsent();
+    const { isConfigured, analyticsAllowed, acceptAll, rejectAnalytics, savePreferences } = useConsent();
     const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
     const [dismissed, setDismissed] = useState(false);
     const [reopened, setReopened] = useState(false);
@@ -26,12 +26,14 @@ const CookieBanner = ({ copy, locale }: CookieBannerProps) => {
     }, []);
     const open = hydrated && (reopened || (!isConfigured && !dismissed));
     const [customize, setCustomize] = useState(false);
-    const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+    const [analyticsDraft, setAnalyticsDraft] = useState<boolean | null>(null);
+    const analyticsEnabled = analyticsDraft ?? analyticsAllowed;
 
     const close = () => {
         setDismissed(true);
         setReopened(false);
         setCustomize(false);
+        setAnalyticsDraft(null);
     };
 
     return (
@@ -62,7 +64,7 @@ const CookieBanner = ({ copy, locale }: CookieBannerProps) => {
                         <input
                             type="checkbox"
                             checked={analyticsEnabled}
-                            onChange={(event) => setAnalyticsEnabled(event.target.checked)}
+                            onChange={(event) => setAnalyticsDraft(event.target.checked)}
                             className="mt-1 h-5 w-5 rounded border-white/20 bg-studio-surface-2 text-brand-500 focus:ring-brand-500"
                         />
                     </label>
