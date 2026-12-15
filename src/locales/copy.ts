@@ -329,7 +329,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       submitting: 'Enviando…',
       privacyNote:
         'Al apuntarte, aceptas los términos y la política de privacidad. Te avisaremos por email sobre tu acceso.',
-      success: '¡Estás en la lista! Te avisaremos por email cuando tengas acceso.',
+      success: 'Hemos recibido tu solicitud para la lista de espera.',
     },
     airportsHubTitle: 'Aeropuertos destacados',
     airportsHubAll: 'Ver todos los aeropuertos',
@@ -376,8 +376,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Conecta con quien conoce la zona",
-          "description": "La insignia de local ayuda a identificar viajeros que vuelven a su ciudad y pueden compartir consejos.",
+          "title": "Aeropuerto habitual y destino",
+          "description": "La insignia Local indica que el código del aeropuerto habitual declarado en el perfil coincide con el del aeropuerto de destino del vuelo.",
           "iconName": "globe"
         },
         {
@@ -448,7 +448,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Encuentra viajeros de tu vuelo",
-          "description": "Añade número y fecha. Comprueba destino y horarios antes de conectar."
+          "description": "Añade el número y la fecha del vuelo y comprueba el destino y el horario. Un Jaunt es un plan para compartir el traslado desde el aeropuerto de llegada con pasajeros de tu mismo vuelo."
         },
         {
           "title": "3. Decide con quién compartir",
@@ -501,9 +501,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Planes',
-          title: 'Elige el plan que encaja contigo',
-          description: 'Compara los eventos disponibles para tu vuelo antes de unirte.',
+          badge: 'Jaunts',
+          title: 'Explora los Jaunts de tu vuelo',
+          description: 'La demo muestra cómo comparar Jaunts para el traslado desde el aeropuerto.',
           image: '/images/mockups/es/mockup-events-list.svg',
         },
         {
@@ -647,7 +647,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "¿Para qué sirve mi enlace de invitación?",
-          "answer": "Tras el registro, el enlace personal te permite invitar a otros viajeros. Sus visitas y registros ayudan a dar prioridad a tu acceso. Te avisaremos por email cuando puedas entrar."
+          "answer": "Con tu enlace personal puedes invitar a otros viajeros y consultar las visitas y los registros que genera. Si recibes una invitación a la beta, te avisaremos por correo."
         }
       ,
         {
@@ -666,14 +666,14 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         description:
           "Indica tu nombre y email para gestionar el acceso. Los datos de viaje son opcionales y las novedades comerciales las eliges tú.",
         success:
-          '¡Ya estás en la lista! Te escribiremos por email en cuanto tengas acceso.',
+          'Hemos recibido tu solicitud para la lista de espera.',
         error: 'Algo ha fallado por nuestra parte — inténtalo de nuevo en un momento.',
-        duplicateError: 'Parece que ya estás en la lista. Te contactaremos pronto.',
+        duplicateError: 'Ya hemos recibido tu solicitud.',
         submit: 'Apuntarme a la beta',
         checkboxLabel: 'He leído y acepto la {privacyLink} de Cojauny.',
         privacyLinkLabel: 'política de privacidad',
         referralNotice:
-          "Usamos tu enlace para atribuir invitaciones y dar prioridad al acceso. Tus datos se tratan según la política de privacidad, que identifica los proveedores del servicio.",
+          "Usamos tu enlace para contar las visitas y los registros que genera. Tus datos se tratan según la política de privacidad, que identifica los proveedores del servicio.",
         optionalLabel: '(opcional)',
         optionalHint:
           'Los campos marcados como "(opcional)" te los puedes saltar sin problema.',
@@ -754,8 +754,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       },
     },
     referralPanel: {
-      title: 'Te avisaremos en cuanto se abra la beta',
-      subtitle: 'Mientras tanto, comparte tu enlace y sube puestos en la lista.',
+      title: 'Estadísticas de tu enlace',
+      subtitle: 'Comparte tu enlace si quieres invitar a otros viajeros.',
       yourLink: 'Tu enlace de invitación',
       copyButton: 'Copiar enlace',
       copiedButton: '¡Copiado!',
@@ -766,11 +766,11 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       instructions: {
         title: 'Cómo funciona',
         step1: 'Comparte tu enlace con amigos, compañeros o en redes sociales.',
-        step2: 'Cada visita a través de tu enlace cuenta, de forma anónima.',
-        step3: 'Cada registro te hace subir puestos en la lista.',
+        step2: 'Las visitas asociadas a tu enlace aparecen en tus estadísticas.',
+        step3: 'Consulta cuántas personas se han registrado con tu enlace.',
       },
       privacy:
-        'Solo contamos visitas y registros — no recogemos datos personales de quien hace clic en tu enlace.',
+        'Tu panel muestra recuentos de visitas y registros. La identidad de las personas que visitan tu enlace queda fuera del panel.',
       privacyLabel: 'Un apunte:',
     },
     cookie: {
@@ -869,7 +869,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       submitting: 'Sending…',
       privacyNote:
         "By joining, you accept our terms and privacy policy. We'll email you about your access.",
-      success: "You're on the list! We'll email you when you can access the beta.",
+      success: "We’ve received your request to join the waitlist.",
     },
     airportsHubTitle: 'Popular airports',
     airportsHubAll: 'See all airports',
@@ -916,8 +916,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Connect with local knowledge",
-          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "title": "Home airport and destination",
+          "description": "The Local badge shows that the home airport code listed in a traveller’s profile matches the code of the flight’s destination airport.",
           "iconName": "globe"
         },
         {
@@ -987,7 +987,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Find people on your flight",
-          "description": "Add the flight number and date. Check destinations and timing before connecting."
+          "description": "Add your flight number and date, then check the destination and timing. A Jaunt is a plan to share ground transport from the arrival airport with passengers on your flight."
         },
         {
           "title": "3. Choose your travel companions",
@@ -1039,9 +1039,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Plans',
-          title: 'Choose a plan that suits you',
-          description: 'Compare available events for your flight before joining.',
+          badge: 'Jaunts',
+          title: 'Explore Jaunts for your flight',
+          description: 'The demo shows how passengers compare Jaunts for their airport transfer.',
           image: '/images/mockups/en/mockup-events-list.svg',
         },
         {
@@ -1184,7 +1184,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "What is my invitation link for?",
-          "answer": "After signing up, your personal link lets you invite other travellers. Their visits and registrations help prioritise your access. We'll email you when you can join."
+          "answer": "Use your personal link to invite other travellers and see how many visits and signups it brings. If you receive a beta invitation, we will email you."
         }
       ,
         {
@@ -1202,14 +1202,14 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         title: 'Join the beta list',
         description:
           "Enter your name and email so we can manage your access. Journey details are optional, and marketing updates are your choice.",
-        success: "You're on the list! We'll email you as soon as your spot is ready.",
+        success: "We’ve received your request to join the waitlist.",
         error: 'Something went wrong on our end — please try again in a moment.',
-        duplicateError: "Looks like you're already on the list. We'll be in touch soon.",
+        duplicateError: "We’ve already received your request.",
         submit: 'Join the beta list',
         checkboxLabel: "I've read and agree to Cojauny's {privacyLink}.",
         privacyLinkLabel: 'privacy policy',
         referralNotice:
-          "Your link attributes invitations and helps prioritise access. Your data is handled under the privacy policy, which identifies the service providers.",
+          "We use your link to count the visits and signups it brings. Your data is handled under the privacy policy, which identifies the service providers.",
         optionalLabel: '(optional)',
         optionalHint: 'Anything marked "(optional)" is just that — feel free to skip it.',
         fields: {
@@ -1288,8 +1288,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       },
     },
     referralPanel: {
-      title: "We'll email you the moment beta opens",
-      subtitle: 'In the meantime, share your link and move up the list.',
+      title: "Your referral stats",
+      subtitle: 'Share your link if you want to invite other travellers.',
       yourLink: 'Your invite link',
       copyButton: 'Copy link',
       copiedButton: 'Copied!',
@@ -1300,11 +1300,11 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       instructions: {
         title: 'How it works',
         step1: 'Share your link with friends, colleagues, or on social media.',
-        step2: 'Every visit through your link counts, anonymously.',
-        step3: 'Every signup moves you further up the queue.',
+        step2: 'Visits attributed to your link appear in your stats.',
+        step3: 'Check how many people have signed up through your link.',
       },
       privacy:
-        'We only count visits and signups — no personal data is collected from people who click your link.',
+        'Your panel shows visit and signup counts. Visitors’ identities are kept out of the panel.',
       privacyLabel: 'Good to know:',
     },
     cookie: {
@@ -1403,7 +1403,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       privacyNote:
         'Mit der Anmeldung akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung. Wir informieren dich per E-Mail über deinen Zugang.',
       success:
-        'Du stehst auf der Liste! Wir informieren dich per E-Mail, sobald du Zugang erhältst.',
+        'Wir haben deine Anmeldung zur Warteliste erhalten.',
     },
     airportsHubTitle: 'Beliebte Flughäfen',
     airportsHubAll: 'Alle Flughäfen ansehen',
@@ -1450,8 +1450,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Ortskenntnis nutzen",
-          "description": "Das Local-Abzeichen kennzeichnet Reisende, die nach Hause zurückkehren und Tipps geben können.",
+          "title": "Heimat- und Zielflughafen",
+          "description": "Das Local-Abzeichen zeigt, dass der im Profil angegebene Code des Heimatflughafens mit dem Code des Zielflughafens übereinstimmt.",
           "iconName": "globe"
         },
         {
@@ -1521,7 +1521,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Reisende deines Flugs finden",
-          "description": "Füge Flugnummer und Datum hinzu. Prüfe Ziel und Zeiten, bevor du Kontakt aufnimmst."
+          "description": "Füge Flugnummer und Datum hinzu und prüfe Ziel und Flugzeiten. Ein Jaunt ist ein Plan für einen gemeinsamen Transfer vom Zielflughafen mit anderen Reisenden auf deinem Flug."
         },
         {
           "title": "3. Deine Mitreisenden auswählen",
@@ -1573,10 +1573,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Pläne',
-          title: 'Den passenden Plan wählen',
+          badge: 'Jaunts',
+          title: 'Entdecke Jaunts für deinen Flug',
           description:
-            'Vergleiche verfügbare Events für deinen Flug, bevor du dich anschließt.',
+            'Die Demo zeigt, wie Reisende Jaunts für ihren Flughafentransfer vergleichen.',
           image: '/images/mockups/de/mockup-events-list.svg',
         },
         {
@@ -1719,7 +1719,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "Wozu dient mein Einladungslink?",
-          "answer": "Nach der Anmeldung kannst du über deinen persönlichen Link andere Reisende einladen. Besuche und Anmeldungen helfen, deinen Zugang zu priorisieren. Wir informieren dich per E-Mail, sobald du teilnehmen kannst."
+          "answer": "Mit deinem persönlichen Link kannst du andere Reisende einladen und sehen, wie viele Besuche und Anmeldungen darüber erfolgen. Wenn du eine Einladung zur Beta erhältst, informieren wir dich per E-Mail."
         }
       ,
         {
@@ -1738,15 +1738,15 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         description:
           "Gib deinen Namen und deine E-Mail für die Verwaltung des Zugangs an. Reiseangaben sind optional; werbliche Neuigkeiten wählst du selbst.",
         success:
-          'Du stehst auf der Liste! Wir schreiben dir, sobald dein Zugang bereit ist.',
+          'Wir haben deine Anmeldung zur Warteliste erhalten.',
         error: 'Auf unserer Seite ist etwas schiefgelaufen — versuch es gleich noch mal.',
         duplicateError:
-          'Sieht so aus, als wärst du schon auf der Liste. Wir melden uns bald.',
+          'Wir haben deine Anmeldung bereits erhalten.',
         submit: 'Für die Beta anmelden',
         checkboxLabel: 'Ich habe Cojaunys {privacyLink} gelesen und akzeptiere sie.',
         privacyLinkLabel: 'Datenschutzrichtlinie',
         referralNotice:
-          "Dein Link ordnet Einladungen zu und hilft bei der Priorisierung des Zugangs. Deine Daten werden gemäß der Datenschutzerklärung verarbeitet, die die Dienstleister nennt.",
+          "Über deinen Link zählen wir die Besuche und Anmeldungen, die er vermittelt. Deine Daten werden gemäß der Datenschutzerklärung verarbeitet, die die Dienstleister nennt.",
         optionalLabel: '(optional)',
         optionalHint: 'Alles mit "(optional)" kannst du einfach überspringen.',
         fields: {
@@ -1827,9 +1827,9 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       },
     },
     referralPanel: {
-      title: 'Wir schreiben dir, sobald die Beta startet',
+      title: 'Statistik zu deinem Einladungslink',
       subtitle:
-        'Teile in der Zwischenzeit deinen Link und rutsche in der Liste nach vorne.',
+        'Teile deinen Link, wenn du andere Reisende einladen möchtest.',
       yourLink: 'Dein Einladungslink',
       copyButton: 'Link kopieren',
       copiedButton: 'Kopiert!',
@@ -1840,11 +1840,11 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       instructions: {
         title: "So funktioniert's",
         step1: 'Teile deinen Link mit Freunden, Kollegen oder in sozialen Netzwerken.',
-        step2: 'Jeder Besuch über deinen Link zählt, anonym.',
-        step3: 'Jede Anmeldung bringt dich in der Warteliste weiter nach vorne.',
+        step2: 'In deiner Statistik siehst du die Besuche, die deinem Link zugeordnet wurden.',
+        step3: 'Sieh nach, wie viele Personen sich über deinen Link angemeldet haben.',
       },
       privacy:
-        'Wir zählen nur Besuche und Anmeldungen — von Leuten, die auf deinen Link klicken, erfassen wir keine persönlichen Daten.',
+        'Deine Übersicht zeigt die Anzahl der Besuche und Anmeldungen. Die Identität der Besucher bleibt dir verborgen.',
       privacyLabel: 'Gut zu wissen:',
     },
     cookie: {
@@ -1945,7 +1945,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       privacyNote:
         'En vous inscrivant, vous acceptez nos conditions et notre politique de confidentialité. Nous vous informerons par email de votre accès.',
       success:
-        'Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera disponible.',
+        'Nous avons reçu votre demande d’inscription sur la liste d’attente.',
     },
     airportsHubTitle: 'Aéroports populaires',
     airportsHubAll: 'Voir tous les aéroports',
@@ -1992,8 +1992,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
           "iconName": "pin"
         },
         {
-          "title": "Profitez des conseils locaux",
-          "description": "Le badge local identifie les voyageurs qui rentrent chez eux et peuvent partager des conseils.",
+          "title": "Aéroport habituel et destination",
+          "description": "Le badge Local indique que le code de l’aéroport habituel renseigné dans le profil correspond à celui de l’aéroport de destination du vol.",
           "iconName": "globe"
         },
         {
@@ -2063,7 +2063,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "title": "2. Trouvez les voyageurs de votre vol",
-          "description": "Ajoutez le numéro et la date. Vérifiez les destinations et les horaires avant de prendre contact."
+          "description": "Ajoutez le numéro et la date du vol, puis vérifiez la destination et les horaires. Un Jaunt est un projet de trajet partagé depuis l’aéroport d’arrivée avec des passagers de votre vol."
         },
         {
           "title": "3. Choisissez vos compagnons",
@@ -2115,10 +2115,10 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           id: 'events-list',
-          badge: 'Plans',
-          title: 'Choisissez le plan qui vous convient',
+          badge: 'Jaunts',
+          title: 'Découvrez les Jaunts de votre vol',
           description:
-            'Comparez les événements disponibles pour votre vol avant de rejoindre le groupe.',
+            'La démo montre comment comparer les Jaunts pour le transfert depuis l’aéroport.',
           image: '/images/mockups/fr/mockup-events-list.svg',
         },
         {
@@ -2262,7 +2262,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "À quoi sert mon lien d’invitation ?",
-          "answer": "Après l’inscription, votre lien personnel permet d’inviter d’autres voyageurs. Leurs visites et inscriptions contribuent à prioriser votre accès. Nous vous écrirons lorsque vous pourrez participer."
+          "answer": "Votre lien personnel vous permet d’inviter d’autres voyageurs et de consulter le nombre de visites et d’inscriptions qu’il génère. Si vous recevez une invitation à la bêta, nous vous préviendrons par e-mail."
         }
       ,
         {
@@ -2281,15 +2281,15 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         description:
           "Indiquez votre nom et votre email pour gérer votre accès. Les détails du voyage sont facultatifs ; les actualités commerciales restent votre choix.",
         success:
-          'Vous êtes sur la liste ! Nous vous écrirons dès que votre accès sera prêt.',
+          'Nous avons reçu votre demande d’inscription sur la liste d’attente.',
         error: 'Un problème est survenu de notre côté — réessayez dans un instant.',
         duplicateError:
-          'Il semble que vous soyez déjà sur la liste. Nous vous recontactons bientôt.',
+          'Nous avons déjà reçu votre demande.',
         submit: 'M’inscrire à la bêta',
         checkboxLabel: "J'ai lu et j'accepte la {privacyLink} de Cojauny.",
         privacyLinkLabel: 'politique de confidentialité',
         referralNotice:
-          "Votre lien permet d’attribuer les invitations et de prioriser l’accès. Vos données sont traitées selon la politique de confidentialité, qui identifie les prestataires du service.",
+          "Votre lien nous permet de compter les visites et les inscriptions qu’il génère. Vos données sont traitées selon la politique de confidentialité, qui identifie les prestataires du service.",
         optionalLabel: '(facultatif)',
         optionalHint: 'Tout ce qui est marqué "(facultatif)" peut être laissé vide.',
         fields: {
@@ -2369,8 +2369,8 @@ export const landingCopy: Record<Locale, LandingCopy> = {
       },
     },
     referralPanel: {
-      title: "Nous vous écrirons dès l'ouverture de la bêta",
-      subtitle: 'En attendant, partagez votre lien pour avancer dans la liste.',
+      title: "Les statistiques de votre lien",
+      subtitle: 'Partagez votre lien si vous souhaitez inviter d’autres voyageurs.',
       yourLink: "Votre lien d'invitation",
       copyButton: 'Copier le lien',
       copiedButton: 'Copié !',
@@ -2382,11 +2382,11 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         title: 'Comment ça marche',
         step1:
           'Partagez votre lien avec vos amis, collègues, ou sur les réseaux sociaux.',
-        step2: 'Chaque visite via votre lien compte, de façon anonyme.',
-        step3: "Chaque inscription vous fait avancer dans la file d'attente.",
+        step2: 'Les visites attribuées à votre lien apparaissent dans vos statistiques.',
+        step3: "Consultez le nombre de personnes inscrites grâce à votre lien.",
       },
       privacy:
-        "Nous comptons uniquement les visites et inscriptions — aucune donnée personnelle n'est collectée sur les personnes qui cliquent sur votre lien.",
+        "Votre tableau de bord affiche le nombre de visites et d’inscriptions. L’identité des visiteurs y reste confidentielle.",
       privacyLabel: 'À savoir :',
     },
     cookie: {

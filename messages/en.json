@@ -88,7 +88,7 @@
       "submit": "Join the beta list",
       "submitting": "Sending…",
       "privacyNote": "By joining, you accept our terms and privacy policy. We'll email you about your access.",
-      "success": "You're on the list! We'll email you when you can access the beta."
+      "success": "We’ve received your request to join the waitlist."
     },
     "airportsHubTitle": "Popular airports",
     "airportsHubAll": "See all airports",
@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Connect with local knowledge",
-          "description": "The local badge helps identify travellers returning home who can share tips.",
+          "title": "Home airport and destination",
+          "description": "The Local badge shows that the home airport code listed in a traveller’s profile matches the code of the flight’s destination airport.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Find people on your flight",
-          "description": "Add the flight number and date. Check destinations and timing before connecting."
+          "description": "Add your flight number and date, then check the destination and timing. A Jaunt is a plan to share ground transport from the arrival airport with passengers on your flight."
         },
         {
           "title": "3. Choose your travel companions",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Plans",
-          "title": "Choose a plan that suits you",
-          "description": "Compare available events for your flight before joining.",
+          "badge": "Jaunts",
+          "title": "Explore Jaunts for your flight",
+          "description": "The demo shows how passengers compare Jaunts for their airport transfer.",
           "image": "/images/mockups/en/mockup-events-list.svg"
         },
         {
@@ -395,7 +395,7 @@
         },
         {
           "question": "What is my invitation link for?",
-          "answer": "After signing up, your personal link lets you invite other travellers. Their visits and registrations help prioritise your access. We'll email you when you can join."
+          "answer": "Use your personal link to invite other travellers and see how many visits and signups it brings. If you receive a beta invitation, we will email you."
         }
       ]
     },
@@ -405,13 +405,13 @@
         "subheading": "Join the beta waitlist and discover a more confident way to share. We will let you know when you can try it.",
         "title": "Join the beta list",
         "description": "Enter your name and email so we can manage your access. Journey details are optional, and marketing updates are your choice.",
-        "success": "You're on the list! We'll email you as soon as your spot is ready.",
+        "success": "We’ve received your request to join the waitlist.",
         "error": "Something went wrong on our end — please try again in a moment.",
-        "duplicateError": "Looks like you're already on the list. We'll be in touch soon.",
+        "duplicateError": "We’ve already received your request.",
         "submit": "Join the beta list",
         "checkboxLabel": "I've read and agree to Cojauny's {privacyLink}.",
         "privacyLinkLabel": "privacy policy",
-        "referralNotice": "Your link attributes invitations and helps prioritise access. Your data is handled under the privacy policy, which identifies the service providers.",
+        "referralNotice": "We use your link to count the visits and signups it brings. Your data is handled under the privacy policy, which identifies the service providers.",
         "optionalLabel": "(optional)",
         "optionalHint": "Anything marked \"(optional)\" is just that — feel free to skip it.",
         "fields": {
@@ -531,8 +531,8 @@
       }
     },
     "referralPanel": {
-      "title": "We'll email you the moment beta opens",
-      "subtitle": "In the meantime, share your link and move up the list.",
+      "title": "Your referral stats",
+      "subtitle": "Share your link if you want to invite other travellers.",
       "yourLink": "Your invite link",
       "copyButton": "Copy link",
       "copiedButton": "Copied!",
@@ -543,10 +543,10 @@
       "instructions": {
         "title": "How it works",
         "step1": "Share your link with friends, colleagues, or on social media.",
-        "step2": "Every visit through your link counts, anonymously.",
-        "step3": "Every signup moves you further up the queue."
+        "step2": "Visits attributed to your link appear in your stats.",
+        "step3": "Check how many people have signed up through your link."
       },
-      "privacy": "We only count visits and signups — no personal data is collected from people who click your link.",
+      "privacy": "Your panel shows visit and signup counts. Visitors’ identities are kept out of the panel.",
       "privacyLabel": "Good to know:"
     },
     "cookie": {
@@ -589,7 +589,7 @@
     },
     "heading": "Arrive with a plan",
     "subtitle": "Guides to trust between travellers, privacy and planning an arrival with time to spare. Saving money is part of the journey, too.",
-    "empty": "New articles coming soon. Join the beta to get early access.",
+    "empty": "New articles are coming soon.",
     "readTimeLabel": "min read",
     "updatedLabel": "Updated",
     "backLabel": "Back to blog",

@@ -87,16 +87,11 @@ export default async function BlogIndex({ params }: BlogIndexProps) {
                             <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-studio-accent/10 to-studio-surface shadow-inner transition-transform duration-500 group-hover:scale-110">
                                 <Image
                                     src="/assets/logo/mountain_black.svg"
-                                    alt="Cojauny"
+                                    alt=""
                                     width={32}
                                     height={32}
                                     className="h-8 w-8 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                                 />
-                            </div>
-                            <div className="ml-3 text-xs text-studio-muted">
-                                <strong>
-                                    {common('airportSavingsBadge')}
-                                </strong>
                             </div>
                         </div>
 
