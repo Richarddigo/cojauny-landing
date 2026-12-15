@@ -1,6 +1,8 @@
 /** @jest-environment node */
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
+import { CookieJar, JSDOM } from 'jsdom';
+import { createElement } from 'react';
 import { NextRequest, after } from 'next/server';
 import { Resend } from 'resend';
 import { POST as recovery } from '../src/app/api/referral/recovery/route';
@@ -10,6 +12,7 @@ import { drainMailOutbox } from '@/lib/mail-outbox';
 import { referralRecoveryRatelimit } from '@/lib/ratelimit';
 import { createRecoveryCode } from '@/lib/referral-recovery';
 import { referralRecoveryCopy } from '@/locales/referral-recovery';
+import { getLandingCopy } from '@/locales/copy';
 import { createReferralSession, REFERRAL_COOKIE, verifyReferralSession } from '@/lib/referral-session';
 import { verifyBot } from '@/lib/verify-bot';
 
@@ -92,6 +95,85 @@ beforeEach(async () => {
 });
 
 afterAll(async () => { await pg?.close(); });
+
+it('opens the owner panel in a second session using only the code from the queued email', async () => {
+  // Keep the Node runtime for Next and PGlite. Mount the real client only inside this test.
+  const dom = new JSDOM('', { url: `${origin}/referral-recovery/es` });
+  const requester = new CookieJar();
+  const recipient = new CookieJar();
+  const environment = jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_TURNSTILE_SITE_KEY: '' });
+  Object.assign(globalThis, { window: dom.window, document: dom.window.document });
+
+  function session(jar: CookieJar): typeof fetch {
+    return async (input, init) => {
+      const url = new URL(String(input), origin);
+      const headers = new Headers(init?.headers);
+      headers.set('origin', origin);
+      headers.set('cookie', jar.getCookieStringSync(url.href));
+      const req = new NextRequest(url, { method: init?.method, body: init?.body, headers });
+      if (url.href === `${origin}/api/referral/stats` && req.method === 'GET') return stats(req);
+      if (url.href !== `${origin}/api/referral/recovery` || req.method !== 'POST') {
+        throw new Error('Unexpected referral request');
+      }
+      const response = await recovery(req);
+      const cookie = response.headers.get('set-cookie');
+      if (cookie) jar.setCookieSync(cookie, url.href);
+      return response;
+    };
+  }
+
+  const fetchSpy = jest.spyOn(globalThis, 'fetch').mockImplementation(session(requester));
+  try {
+    const { fireEvent, render, cleanup } = await import('@testing-library/react/pure');
+    const { default: ReferralRecovery } = await import('@/components/ReferralRecovery');
+    const copy = referralRecoveryCopy.es;
+    const panelCopy = getLandingCopy('es').referralPanel;
+    const form = () => createElement(ReferralRecovery, { locale: 'es', panelCopy, hasOwnerSession: false });
+    try {
+      const sender = render(form());
+      fireEvent.change(sender.getByLabelText(copy.email), { target: { value: first } });
+      const button = sender.getByRole('button', { name: copy.request });
+      // JSDOM does not set SubmitEvent.submitter for a click in this version.
+      const submit = new dom.window.Event('submit', { bubbles: true, cancelable: true });
+      fireEvent(button.closest('form')!, Object.assign(submit, { submitter: button }));
+      expect(await sender.findByRole('status')).toHaveTextContent(copy.requested);
+      sender.unmount();
+      expect(after).toHaveBeenCalledTimes(1);
+      const [deliver] = jest.mocked(after).mock.calls[0];
+      if (typeof deliver !== 'function') throw new Error('Expected deferred outbox delivery');
+      await deliver();
+      expect(send).toHaveBeenCalledTimes(1);
+      const [message] = send.mock.calls[0];
+      expect(message.to).toBe(first);
+      const mail = JSDOM.fragment(message.html);
+      expect(mail.querySelector('a')?.href).toBe(dom.window.location.href);
+      const code = mail.querySelector('p > strong')?.textContent;
+      expect(code).toMatch(/^[\dA-F]{4}(?: [\dA-F]{4}){3}$/);
+
+      fetchSpy.mockImplementation(session(recipient));
+      const reader = render(form());
+      fireEvent.change(reader.getByLabelText(copy.email), { target: { value: first } });
+      fireEvent.change(reader.getByLabelText(copy.code), { target: { value: code } });
+      fireEvent.click(reader.getByRole('button', { name: copy.redeem }));
+      const { rows: [owner] } = await pg.query<{ referral_link: string }>(
+        'SELECT referral_link FROM referral_stats WHERE waitlist_id = $1', [firstOwner],
+      );
+      expect(await reader.findByDisplayValue(owner.referral_link)).toHaveAccessibleName(panelCopy.yourLink);
+      expect(reader.getByText(panelCopy.stats.visits).parentElement).toHaveTextContent(`15${panelCopy.stats.visits}`);
+      expect(reader.getByText(panelCopy.stats.signups).parentElement).toHaveTextContent(`2${panelCopy.stats.signups}`);
+      expect(recipient.getCookieStringSync(origin)).toContain(`${REFERRAL_COOKIE}=`);
+      expect((await session(requester)('/api/referral/stats')).status).toBe(401);
+    } finally {
+      cleanup();
+    }
+  } finally {
+    fetchSpy.mockRestore();
+    environment.restore();
+    dom.window.close();
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'window');
+  }
+});
 
 it('acknowledges known and unknown addresses alike and queues only one existing-owner message', async () => {
   const responses = await Promise.all([ask('missing@example.org'), ask(), ask('FIRST@example.org')]);
