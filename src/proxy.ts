@@ -27,6 +27,11 @@ export default function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === '/apple-app-site-association') {
     return NextResponse.next();
   }
+  // Social image URLs identify the asset language independently of page negotiation.
+  if (/^\/(?:[^/]+\/)?(?:opengraph|twitter)-image$/.test(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
   const response = intlMiddleware(request);
 
   if (request.cookies.get('cojauny_analytics_consent')?.value !== 'granted') return response;

@@ -1,4 +1,4 @@
-import { buildLocaleAlternates } from '@/lib/jsonld';
+import { buildLocalizedPageMetadata } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -23,11 +23,10 @@ export async function generateMetadata({ params }: AcceptableUsePageProps): Prom
 
     const copy = (await getAppMessages(locale)).legal.acceptableUse;
 
-    return {
-        alternates: buildLocaleAlternates(locale, '/legal/acceptable-use'),
+    return buildLocalizedPageMetadata(locale, '/legal/acceptable-use', {
         title: copy.title,
         description: copy.intro
-    };
+    });
 }
 
 const AcceptableUsePage = async ({ params }: AcceptableUsePageProps) => {

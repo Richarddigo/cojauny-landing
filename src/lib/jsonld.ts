@@ -29,6 +29,30 @@ export const buildLocaleAlternates = (locale: Locale, path = ''): Metadata['alte
   }
 });
 
+export function buildLocalizedPageMetadata(
+  locale: Locale,
+  path: string,
+  copy: { title: string; description: string }
+): Metadata {
+  return {
+    ...copy,
+    alternates: buildLocaleAlternates(locale, path),
+    openGraph: {
+      ...copy,
+      url: buildCanonicalUrl(locale, path),
+      siteName: siteMetadata.name,
+      locale: hreflangByLocale[locale].replace('-', '_'),
+      type: 'website'
+    },
+    twitter: {
+      ...copy,
+      card: 'summary_large_image',
+      site: siteMetadata.twitter,
+      creator: siteMetadata.twitter
+    }
+  };
+}
+
 export const buildRobotsMeta = (index = true, follow = true): Metadata['robots'] => ({ index, follow });
 
 export const buildOrganizationJsonLd = () => ({

@@ -1,4 +1,4 @@
-import { buildLocaleAlternates } from '@/lib/jsonld';
+import { buildLocalizedPageMetadata } from '@/lib/jsonld';
 ﻿import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -22,11 +22,10 @@ export async function generateMetadata({ params }: SdkPlanPageProps): Promise<Me
 
     const copy = (await getAppMessages(locale)).docs.sdkPlan;
 
-    return {
-        alternates: buildLocaleAlternates(locale, '/docs/sdk-plan'),
+    return buildLocalizedPageMetadata(locale, '/docs/sdk-plan', {
         title: copy.title,
         description: copy.intro
-    };
+    });
 }
 
 const SdkPlanPage = async ({ params }: SdkPlanPageProps) => {
