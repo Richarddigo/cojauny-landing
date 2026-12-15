@@ -2,6 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+import { untranslatedBlogPaths } from '@/i18n/untranslatedBlogPaths';
 
 import type { LandingCopy } from '@/locales/copy';
 import type { Locale } from '@/locales/config';
@@ -16,6 +19,8 @@ interface FooterProps {
 }
 
 const Footer = ({ copy, locale, common }: FooterProps) => {
+    // Prefetching localized links can overwrite NEXT_LOCALE before the visitor clicks.
+    const prefetch = untranslatedBlogPaths.has(usePathname() ?? '') ? false : undefined;
     const resolvedCommon = common ?? getCommonCopy(locale);
 
     return (
@@ -74,10 +79,10 @@ const Footer = ({ copy, locale, common }: FooterProps) => {
                     <div>
                         <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-accent">{resolvedCommon.footerNavSectionLabel}</p>
                         <nav className="flex flex-col gap-2">
-                            <Link href={`/${locale}`} className="text-sm text-muted transition-colors hover:text-text">{resolvedCommon.footerHomeLabel}</Link>
-                            <Link href={`/${locale}/blog`} className="text-sm text-muted transition-colors hover:text-text">{copy.blog}</Link>
-                            <Link href={`/${locale}/airports`} className="text-sm text-muted transition-colors hover:text-text">{resolvedCommon.footerAirportsLabel}</Link>
-                            <Link href={locale === 'en' ? '/support' : `/${locale}/support`} className="text-sm text-muted transition-colors hover:text-text">{supportCopy[locale].title}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}`} className="text-sm text-muted transition-colors hover:text-text">{resolvedCommon.footerHomeLabel}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/blog`} className="text-sm text-muted transition-colors hover:text-text">{copy.blog}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/airports`} className="text-sm text-muted transition-colors hover:text-text">{resolvedCommon.footerAirportsLabel}</Link>
+                            <Link prefetch={prefetch} href={locale === 'en' ? '/support' : `/${locale}/support`} className="text-sm text-muted transition-colors hover:text-text">{supportCopy[locale].title}</Link>
                             <a href={`https://studio.cojauny.com/${locale}/contact`} target="_blank" rel="noopener noreferrer" className="text-sm text-muted transition-colors hover:text-text">{copy.contact}</a>
                         </nav>
                     </div>
@@ -86,14 +91,14 @@ const Footer = ({ copy, locale, common }: FooterProps) => {
                     <div>
                         <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-accent">{resolvedCommon.footerSectionLegal}</p>
                         <nav className="flex flex-col gap-2">
-                            <Link href={`/${locale}/legal/privacy`} className="text-sm text-muted transition-colors hover:text-text">{copy.privacy}</Link>
-                            <Link href={`/${locale}/legal/cookies`} className="text-sm text-muted transition-colors hover:text-text">{copy.cookies}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/privacy`} className="text-sm text-muted transition-colors hover:text-text">{copy.privacy}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/cookies`} className="text-sm text-muted transition-colors hover:text-text">{copy.cookies}</Link>
                             <button type="button" onClick={() => window.dispatchEvent(new Event('cojauny:cookie-settings'))} className="text-left text-sm text-muted transition-colors hover:text-text">{{ es: 'Preferencias de cookies', en: 'Cookie preferences', de: 'Cookie-Einstellungen', fr: 'Préférences de cookies' }[locale]}</button>
-                            <Link href={`/${locale}/legal/terms`} className="text-sm text-muted transition-colors hover:text-text">{copy.terms}</Link>
-                            <Link href={`/${locale}/account-deletion`} className="text-sm text-muted transition-colors hover:text-text">{copy.accountDeletion}</Link>
-                            <Link href={`/${locale}/legal/acceptable-use`} className="text-sm text-muted transition-colors hover:text-text">{copy.acceptableUse}</Link>
-                            <Link href={`/${locale}/legal/faq`} className="text-sm text-muted transition-colors hover:text-text">{copy.faq}</Link>
-                            <Link href={`/${locale}/legal/subprocessors`} className="text-sm text-muted transition-colors hover:text-text">{copy.subprocessors}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/terms`} className="text-sm text-muted transition-colors hover:text-text">{copy.terms}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/account-deletion`} className="text-sm text-muted transition-colors hover:text-text">{copy.accountDeletion}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/acceptable-use`} className="text-sm text-muted transition-colors hover:text-text">{copy.acceptableUse}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/faq`} className="text-sm text-muted transition-colors hover:text-text">{copy.faq}</Link>
+                            <Link prefetch={prefetch} href={`/${locale}/legal/subprocessors`} className="text-sm text-muted transition-colors hover:text-text">{copy.subprocessors}</Link>
                         </nav>
                     </div>
 

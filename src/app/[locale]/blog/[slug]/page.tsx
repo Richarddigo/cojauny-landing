@@ -1,3 +1,4 @@
+import { untranslatedBlogPaths } from '@/i18n/untranslatedBlogPaths';
 import { buildBlogAlternates } from '@/lib/blogAlternates';
 ﻿import Image from 'next/image';
 import Link from 'next/link';
@@ -72,6 +73,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     }
 
     const post = getPost(locale, slug);
+    const blogPath = `${locale === defaultLocale ? '' : `/${locale}`}/blog`;
     const copy = getBlogCopy(locale);
 
     if (!post) {
@@ -100,7 +102,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <StructuredData id={`ld-article-${locale}-${slug}`} data={articleJson} />
             <StructuredData id={`ld-article-breadcrumb-${locale}-${slug}`} data={breadcrumb} />
             <Link
-                href={`${locale === defaultLocale ? '' : `/${locale}`}/blog`}
+                href={blogPath}
+                prefetch={untranslatedBlogPaths.has(`${blogPath}/${slug}`) ? false : undefined}
                 className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-accent hover:text-white"
             >
                 {copy.backLabel}
