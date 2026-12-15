@@ -114,4 +114,28 @@ describe('CookieBanner', () => {
     fireEvent.click(screen.getByText(mockCopy.savePreferences));
     expect(mockSavePreferences).toHaveBeenCalledWith(false);
   });
+
+  it('discards the first-visit draft if another tab completes the decision', () => {
+    const { rerender } = render(<CookieBanner copy={mockCopy} locale="es" />);
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    fireEvent.click(screen.getByRole('checkbox'));
+
+    mockIsConfigured = true;
+    rerender(<CookieBanner copy={mockCopy} locale="es" />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    fireEvent(window, new Event('cojauny:cookie-settings'));
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
+    fireEvent.click(screen.getByText(mockCopy.savePreferences));
+    expect(mockSavePreferences).toHaveBeenCalledWith(false);
+  });
+
+  it('preserves the current edit when the preferences event is repeated while open', () => {
+    render(<CookieBanner copy={mockCopy} locale="es" />);
+    fireEvent.click(screen.getByText(mockCopy.customize));
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent(window, new Event('cojauny:cookie-settings'));
+    expect(screen.getByRole('checkbox')).toBeChecked();
+  });
 });

@@ -29,11 +29,15 @@ const CookieBanner = ({ copy, locale }: CookieBannerProps) => {
     const [analyticsDraft, setAnalyticsDraft] = useState<boolean | null>(null);
     const analyticsEnabled = analyticsDraft ?? analyticsAllowed;
 
+    // A choice made in another tab can also close the first-visit editor.
+    if (!open && customize) {
+        setCustomize(false);
+        setAnalyticsDraft(null);
+    }
+
     const close = () => {
         setDismissed(true);
         setReopened(false);
-        setCustomize(false);
-        setAnalyticsDraft(null);
     };
 
     return (

@@ -135,6 +135,8 @@ Los dos avisos críticos de Next.js son [RCE en servidores Windows](https://gith
 
 El 15 de diciembre, Chrome 159 reprodujo un fallo en la portada pública en español. Tras marcar Análisis y elegir «Solo esenciales», al volver desde el pie la casilla aparecía marcada aunque la preferencia guardada era de rechazo. El candidato descarta la edición al cerrar y muestra la decisión vigente al reabrir. También conserva la concesión previa al guardar sin cambios y refleja la revocación en otra pestaña mientras el control sigue sin editar.
 
+La revisión con dos pestañas detectó que un primer borrador podía reactivar la analítica si el rechazo llegaba desde la otra pestaña y después se guardaba sin editar. El cierre del editor descarta ahora ese borrador también cuando la decisión llega desde otra pestaña. Repetir el evento de preferencias con el editor abierto conserva la edición en curso. Los diez casos del componente pasaron tras reproducir el fallo.
+
 Pasaron 27 pruebas focales de banner, consentimiento y analítica. En Chrome se verificaron los tres recorridos y la sincronización entre pestañas con el componente y el almacén reales, proveedores aislados y los cuatro idiomas. La aceptación con los proveedores y la comprobación de CSP de LANDING-06 siguen pendientes.
 
 ### SEG-04 · P1 · Restringir imágenes remotas y añadir CSP revisada (S/M)
