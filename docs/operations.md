@@ -76,6 +76,20 @@ carece de analítica y el enlace del correo carece de identificadores. Una vez
 validado el código se emite la misma cookie firmada que ya autoriza la consulta
 de estadísticas. Una sesión activa de otro propietario se conserva.
 
+Mientras se solicita o canjea un código, el formulario conserva juntos el
+correo y el código enviados. Al cambiar de dirección, se borran el código y los
+avisos de la anterior. La tecla Intro en el campo del código solo intenta
+canjearlo si contiene texto.
+
+Si no llega respuesta en 20 segundos, la página interrumpe la espera y permite
+reintentar manualmente. El servidor puede haber procesado la petición. Si el
+canje se interrumpió, vuelve a abrir la página en el mismo navegador para
+comprobar si ya se guardó la sesión. La primera solicitud abre un plazo de
+15 minutos. Hasta que termine, pedir otro código conserva el anterior, incluso
+si ya se utilizó. Un código consumido no puede volver a canjearse. La respuesta
+202 es la misma aunque la dirección no esté inscrita y tampoco confirma que
+el correo haya llegado al buzón.
+
 Antes de desplegar esta ruta, aplica la
 [migración de recuperación](../database/migrations/20261210-referral-recovery.sql)
 después de la cola de correo y la deduplicación, en el entorno autorizado. La
