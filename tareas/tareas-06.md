@@ -42,3 +42,19 @@ Rotar secretos de sesión invalida las sesiones de estadísticas existentes. Rot
 Fuentes revisadas: `Richarddigo/cojauny-app` SHA `fe74a12d39614e21c8d43393cba3eb2cc417ce8a`, `v1_features.dart`, `v1_features.ts` y `feature_flags_service.dart`. Monetización y verificación gubernamental desactivadas; matching, referido y chat cercano desactivados por defecto. Remote Config puede cambiar algunos flags: el código no demuestra los valores del entorno ni una prestación funcionando.
 
 Glosario ES/EN/DE/FR: lista de espera / waitlist / Warteliste / liste d’attente; compartir taxi / share a taxi / Taxi teilen / partager un taxi; verificación de email / email verification / E-Mail-Bestätigung / vérification d’adresse e-mail. Evitar equiparar email con identidad, lista con acceso inmediato, coincidencia con reserva de transporte o chat cercano con mensajería offline disponible.
+
+## Web Vitals y altas de la beta por idioma y dispositivo
+
+Para comparar periodos, fija las fechas, la zona horaria, la revisión desplegada y el mínimo de observaciones por grupo antes de abrir el informe. Utiliza únicamente datos de visitas con permiso de analítica. Guarda el resultado agregado, el proveedor y el tamaño de cada grupo. Si una celda no alcanza el mínimo, indícala como insuficiente y evita extraer conclusiones. No guardes direcciones, códigos de referido, URLs con parámetros o identificadores individuales en el informe.
+
+- Agrupa por `locale` (es, en, de, fr) y `device`. La categoría `mobile` indica una ventana de hasta 767 píxeles CSS y `desktop` el resto de anchuras. Es una clasificación de la vista, no del hardware. Separa los casos `unknown`.
+- En Google, utiliza `web_vital` y agrupa cada `metric_name` por separado. Conserva la última lectura de cada par métrica e identificador dentro del periodo. Ordena los valores de cada grupo y toma el de posición `ceil(0,75 × n)`, contando desde uno. LCP e INP ya se expresan en milisegundos. Para CLS divide el valor entero por 1000. Los objetivos de PERF-01 son LCP ≤ 2500 ms, INP ≤ 200 ms y CLS ≤ 0,1. Una visita sin interacción puede carecer de INP. No la contabilices como cero.
+- Para cada variante de portada, separa el formulario rápido (`hero`) del completo (`full_form`). Cuenta inicios (`beta_signup_start`), errores (`beta_signup_error`) y altas nuevas (`beta_signup`). En Google, la procedencia se lee de `source` en los pasos y de `event_label` en el alta. Un duplicado no es una nueva alta. El cociente altas/inicios sólo describe eventos observados. Un visitante puede iniciar más de un formulario o cambiar de consentimiento a mitad del recorrido. Si no hay inicios, deja el cociente sin calcular.
+- La impresión de portada es `hero_variant_impression`. La etiqueta de Google o el campo `variant` de Vercel distinguen las variantes. No sumes los dos proveedores. Vercel registra impresiones y altas, Google también incluye los pasos y las métricas de rendimiento.
+- Comprueba que las dimensiones estén disponibles en el destino antes de comparar periodos. No asignes a eventos antiguos un idioma o dispositivo deducidos a posteriori.
+
+### Validación reproducible
+
+Con el servidor local de producción y sin claves de proveedores, ejecuta `npx playwright test -c e2e/playwright.config.ts tests/metrics.consent.spec.ts` con `PLAYWRIGHT_BASE_URL` apuntando a ese servidor. La prueba intercepta el alta y el envío de eventos, y recorre error, duplicado, alta correcta y revocación en los cuatro idiomas. Las pruebas de `src/components/WebVitals.test.tsx` simulan los observadores de Next y la importación asíncrona de Vercel. Comprueban los idiomas, los cambios de página, el escalado de CLS, la retirada del consentimiento y las dimensiones desconocidas.
+
+Las pruebas sintéticas no miden el rendimiento ni la conversión de visitantes. La aceptación de campo sigue pendiente hasta disponer de muestras consentidas comparables.
