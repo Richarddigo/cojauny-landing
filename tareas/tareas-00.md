@@ -134,6 +134,12 @@ Los dos avisos críticos de Next.js son [RCE en servidores Windows](https://gith
 
 **Aceptación:** antes de aceptar y tras rechazar/revocar no salen eventos analíticos; al aceptar se activa sin recarga; tests y captura de solicitudes, sin datos personales en eventos.
 
+El 15 de diciembre, Chrome 159 reprodujo un fallo en la portada pública en español. Tras marcar Análisis y elegir «Solo esenciales», al volver desde el pie la casilla aparecía marcada aunque la preferencia guardada era de rechazo. El candidato descarta la edición al cerrar y muestra la decisión vigente al reabrir. También conserva la concesión previa al guardar sin cambios y refleja la revocación en otra pestaña mientras el control sigue sin editar.
+
+La revisión con dos pestañas detectó que un primer borrador podía reactivar la analítica si el rechazo llegaba desde la otra pestaña y después se guardaba sin editar. El cierre del editor descarta ahora ese borrador también cuando la decisión llega desde otra pestaña. Repetir el evento de preferencias con el editor abierto conserva la edición en curso. Los diez casos del componente pasaron tras reproducir el fallo.
+
+Pasaron 27 pruebas focales de banner, consentimiento y analítica. En Chrome se verificaron los tres recorridos y la sincronización entre pestañas con el componente y el almacén reales, proveedores aislados y los cuatro idiomas. La aceptación con los proveedores y la comprobación de CSP de LANDING-06 siguen pendientes.
+
 ### SEG-04 · P1 · Restringir imágenes remotas y añadir CSP revisada (S/M)
 
 **Evidencia:** `next.config.mjs` permite imágenes HTTPS de cualquier host (`hostname: '**'`) y no define CSP. La mayoría de imágenes de la landing son locales.
@@ -141,6 +147,10 @@ Los dos avisos críticos de Next.js son [RCE en servidores Windows](https://gith
 **Trabajo:** inventariar los hosts utilizados y permitir solo los necesarios. Diseñar CSP inicialmente en modo reporte para Next, Turnstile y analytics, con revisión de scripts inline. No romper formularios ni recursos.
 
 **Aceptación:** los hosts ajenos no pasan al optimizador; recursos válidos funcionan; CSP sin violaciones inesperadas. Referencia: [Image y remotePatterns de Next.js](https://nextjs.org/docs/app/api-reference/components/image).
+
+El 15 de diciembre, Chrome 159 registró dos avisos de evaluación dinámica al abrir la portada española en producción. La compilación local de la fuente de `main` reprodujo ambos. Las posiciones del script corresponden a la detección de capacidades de Zod y a la compilación dinámica del esquema. El candidato configura Zod en el navegador para interpretar los esquemas de formularios y de entorno. Node conserva su configuración previa.
+
+La portada compilada pasó de dos avisos a cero con la misma CSP. Los tres esquemas aceptaron las entradas válidas y rechazaron las inválidas tanto con la política en modo informe como en modo bloqueo. Pasaron 39 pruebas focales y cuatro recorridos Playwright de escritorio y móvil con las peticiones de los formularios interceptadas. Queda la aceptación con Turnstile, analítica y proveedores reales antes de aplicar la política en producción.
 
 ## Producto, contenido y conversión
 
