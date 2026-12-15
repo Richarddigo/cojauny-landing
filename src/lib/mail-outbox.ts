@@ -9,18 +9,12 @@ import { createRecoveryCode, isRecoveryChallenge } from './referral-recovery';
 type Mail = { from: string; to: string; subject: string; html: string; replyTo?: string };
 type RecoveryMail = { kind: 'referral-recovery'; challengeId: string; locale: Locale };
 
-async function prepareRecoveryMail(db: NonNullable<ReturnType<typeof getDb>>, job: RecoveryMail): Promise<Mail | null> {
-  if (!isRecoveryChallenge(job.challengeId) || !locales.includes(job.locale)) return null;
-  const [owner] = await db`
-    SELECT w.email FROM referral_recovery r JOIN waitlist w ON w.id = r.waitlist_id
-    WHERE r.challenge_id = ${job.challengeId}::uuid AND r.expires_at > now() AND r.used_at IS NULL
-  ` as Array<{ email: string }>;
-  if (!owner) return null;
+function prepareRecoveryMail(job: RecoveryMail, email: string): Mail {
   const copy = referralRecoveryCopy[job.locale];
   const code = createRecoveryCode(job.challengeId).match(/.{4}/g)?.join(' ');
   return {
     from: 'Cojauny <noreply@cojauny.com>',
-    to: owner.email,
+    to: email,
     subject: copy.title,
     html: wrapEmailHtml({
       badge: 'Cojauny',
@@ -40,19 +34,53 @@ export async function drainMailOutbox(): Promise<{ sent: number; pending: number
       ORDER BY created_at LIMIT 20 FOR UPDATE SKIP LOCKED
     )
     UPDATE mail_outbox m SET next_attempt_at = now() + interval '5 minutes', attempts = attempts + 1
-    FROM candidates c WHERE m.id = c.id RETURNING m.id, m.payload
-  ` as Array<{ id: string; payload: Mail | RecoveryMail }>;
+    FROM candidates c WHERE m.id = c.id RETURNING m.id, m.attempts
+  ` as Array<{ id: string; attempts: number }>;
   let sent = 0;
-  let discarded = 0;
+  let pending = 0;
   const resend = new Resend(process.env.RESEND_API_KEY);
   for (const row of rows) {
     try {
-      const job = row.payload;
+      // Earlier sends can outlive the reservation or an erasure request.
+      // Load private content only when this job is still ours to send.
+      const [current] = await db`
+        SELECT CASE WHEN next_attempt_at > now() THEN payload END AS payload FROM mail_outbox
+        WHERE id = ${row.id} AND attempts = ${row.attempts}
+          AND sent_at IS NULL
+      ` as Array<{ payload: Mail | RecoveryMail | null }>;
+      if (!current) continue;
+      const job = current.payload;
+      if (!job) {
+        // This attempt expired without a successor. Leave the job due.
+        pending++;
+        continue;
+      }
       const recovery = 'kind' in job;
-      const payload = recovery ? await prepareRecoveryMail(db, job) : job;
+      let payload: Mail | null = null;
+      if (!recovery) {
+        payload = job;
+      } else if (isRecoveryChallenge(job.challengeId) && locales.includes(job.locale)) {
+        // Recheck the reservation in the owner lookup itself. A missing
+        // challenge revokes delivery, but a lost reservation is not ours to delete.
+        const [owner] = await db`
+          SELECT m.next_attempt_at > now() AS active, w.email
+          FROM mail_outbox m
+          LEFT JOIN referral_recovery r ON r.challenge_id = ${job.challengeId}::uuid
+            AND r.expires_at > now() AND r.used_at IS NULL AND m.next_attempt_at > now()
+          LEFT JOIN waitlist w ON w.id = r.waitlist_id
+          WHERE m.id = ${row.id} AND m.attempts = ${row.attempts} AND m.sent_at IS NULL
+        ` as Array<{ active: boolean; email: string | null }>;
+        if (!owner) continue;
+        if (!owner.active) {
+          pending++;
+          continue;
+        }
+        if (owner.email) payload = prepareRecoveryMail(job, owner.email);
+      }
       if (!payload) {
-        await db`DELETE FROM mail_outbox WHERE id = ${row.id}`;
-        discarded++;
+        await db`
+          DELETE FROM mail_outbox WHERE id = ${row.id} AND attempts = ${row.attempts} AND sent_at IS NULL
+        `;
         continue;
       }
       const result = await resend.emails.send(payload, { idempotencyKey: row.id });
@@ -60,10 +88,23 @@ export async function drainMailOutbox(): Promise<{ sent: number; pending: number
       if (result.error || typeof messageId !== 'string' || !messageId.trim()) {
         throw new Error('Delivery unconfirmed');
       }
-      if (recovery) await db`DELETE FROM mail_outbox WHERE id = ${row.id}`;
-      else await db`UPDATE mail_outbox SET sent_at = now() WHERE id = ${row.id}`;
-      sent++;
-    } catch { console.error('[mail-outbox] delivery pending'); }
+      // An acknowledgement belongs to one attempt. A later worker may
+      // already have reclaimed or completed the same durable job.
+      const confirmed = recovery
+        ? await db`
+            DELETE FROM mail_outbox WHERE id = ${row.id} AND attempts = ${row.attempts} AND sent_at IS NULL
+            RETURNING id
+          `
+        : await db`
+            UPDATE mail_outbox SET sent_at = now()
+            WHERE id = ${row.id} AND attempts = ${row.attempts} AND sent_at IS NULL
+            RETURNING id
+          `;
+      sent += confirmed.length;
+    } catch {
+      pending++;
+      console.error('[mail-outbox] delivery pending');
+    }
   }
-  return { sent, pending: rows.length - sent - discarded };
+  return { sent, pending };
 }

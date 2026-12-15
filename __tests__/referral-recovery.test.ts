@@ -238,6 +238,132 @@ it.each([null, {}, { id: '' }, { id: '   ' }, { id: 42 }])(
   },
 );
 
+it('does not send a queued signup notification erased while its batch was waiting', async () => {
+  for (const kind of ['beta-user', 'beta-admin']) {
+    await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
+      `${kind}-${firstOwner}`, JSON.stringify({ to: first, subject: kind, html: '<p>Signup</p>' }),
+    ]);
+  }
+  send.mockImplementationOnce(async () => {
+    // One delivery is already in flight. Erasure cancels both durable jobs.
+    await pg.query('SELECT anonymize_user_data($1)', [first]);
+    return { data: { id: 'already-in-flight' }, error: null };
+  });
+
+  expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(1);
+  expect((await pg.query('SELECT id FROM mail_outbox')).rows).toHaveLength(0);
+});
+
+it('does not resend or acknowledge a batch already completed by a replacement worker', async () => {
+  await ask();
+  await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
+    'feedback-user-test', JSON.stringify({ to: second, subject: 'Feedback', html: '<p>Thanks</p>' }),
+  ]);
+  let replacement;
+  send.mockImplementationOnce(async () => {
+    await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+    replacement = await drainMailOutbox();
+    return { data: { id: 'late-ack' }, error: null };
+  });
+
+  const previous = await drainMailOutbox();
+  expect(replacement).toEqual({ sent: 2, pending: 0 });
+  expect(previous).toEqual({ sent: 0, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(3);
+  const keys = send.mock.calls.map(([, options]) => options.idempotencyKey);
+  expect(new Set(keys).size).toBe(2);
+  expect(keys.filter(key => key === keys[0])).toHaveLength(2);
+  expect((await pg.query('SELECT id, attempts, sent_at IS NOT NULL AS sent FROM mail_outbox')).rows)
+    .toEqual([{ id: 'feedback-user-test', attempts: 2, sent: true }]);
+});
+
+it.each(['ordinary', 'recovery'])('isolates a late %s confirmation after a failed retry', async kind => {
+  if (kind === 'recovery') await ask();
+  else await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
+    'feedback-user-test', JSON.stringify({ to: second, subject: 'Feedback', html: '<p>Thanks</p>' }),
+  ]);
+  let replacement;
+  send.mockImplementationOnce(async () => {
+    await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+    replacement = await drainMailOutbox();
+    return { data: { id: 'late-ack' }, error: null };
+  }).mockResolvedValueOnce({ data: null, error: { message: 'temporary failure' } });
+
+  const previous = await drainMailOutbox();
+  expect(replacement).toEqual({ sent: 0, pending: 1 });
+  expect(previous).toEqual({ sent: 0, pending: 0 });
+  const result = await pg.query('SELECT attempts, sent_at FROM mail_outbox');
+  expect(result.rows).toEqual([{ attempts: 2, sent_at: null }]);
+  await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(3);
+  expect(send.mock.calls[0]).toEqual(send.mock.calls[1]);
+  expect(send.mock.calls[1]).toEqual(send.mock.calls[2]);
+});
+
+it('leaves the unsent part of an expired batch pending for the next worker', async () => {
+  for (const id of ['beta-user-test', 'feedback-user-test']) {
+    await pg.query('INSERT INTO mail_outbox (id, payload) VALUES ($1, $2)', [
+      id, JSON.stringify({ to: first, subject: id, html: '<p>Thanks</p>' }),
+    ]);
+  }
+  send.mockImplementationOnce(async () => {
+    await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+    return { data: { id: 'accepted-first' }, error: null };
+  });
+
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 1 });
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(2);
+  expect(send.mock.calls[0][1].idempotencyKey).not.toBe(send.mock.calls[1][1].idempotencyKey);
+});
+
+it.each(['expired', 'reclaimed'])('skips a recovery whose reservation is %s during owner lookup', async mode => {
+  await ask();
+  let delayed = false;
+  let replacement;
+  const delayOwnerLookup = async (strings: TemplateStringsArray, ...values: unknown[]) => {
+    if (!delayed && strings.join(' ').includes('referral_recovery')) {
+      delayed = true;
+      await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+      if (mode === 'reclaimed') replacement = await drainMailOutbox();
+    }
+    return sql(strings, ...values);
+  };
+  jest.mocked(getDb).mockReturnValueOnce(delayOwnerLookup as unknown as NonNullable<ReturnType<typeof getDb>>);
+
+  const original = await drainMailOutbox();
+  expect(delayed).toBe(true);
+  expect(send).toHaveBeenCalledTimes(mode === 'reclaimed' ? 1 : 0);
+  expect(original).toEqual({ sent: 0, pending: mode === 'reclaimed' ? 0 : 1 });
+  if (mode === 'expired') replacement = await drainMailOutbox();
+  expect(replacement).toEqual({ sent: 1, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+it('retries the same recovery job when storing the provider acknowledgement fails', async () => {
+  await ask();
+  let failed = false;
+  const failFirstDelete = async (strings: TemplateStringsArray, ...values: unknown[]) => {
+    if (!failed && strings[0].includes('DELETE FROM mail_outbox')) {
+      failed = true;
+      throw new Error('Synthetic database interruption');
+    }
+    return sql(strings, ...values);
+  };
+  jest.mocked(getDb).mockReturnValueOnce(failFirstDelete as unknown as NonNullable<ReturnType<typeof getDb>>);
+  expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 1 });
+  expect(failed).toBe(true);
+  expect(await drainMailOutbox()).toEqual({ sent: 0, pending: 0 });
+  await pg.exec("UPDATE mail_outbox SET next_attempt_at = now() - interval '1 second'");
+  expect(await drainMailOutbox()).toEqual({ sent: 1, pending: 0 });
+  expect(send).toHaveBeenCalledTimes(2);
+  expect(send.mock.calls[1]).toEqual(send.mock.calls[0]);
+  expect((await pg.query('SELECT id FROM mail_outbox')).rows).toHaveLength(0);
+});
+
 it('recovers in a clean browser after a missing owner without replacing the old session', async () => {
   const missingOwner = '00000000-0000-4000-8000-000000000001';
   const response = await stats(new NextRequest(`${origin}/api/referral/stats`, {
