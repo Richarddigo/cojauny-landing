@@ -38,10 +38,23 @@ const securityHeaders = [
     }
 ];
 
+const associationHeaders = [
+    { key: 'Content-Type', value: 'application/json' },
+    { key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }
+];
+
 const cacheHeaders = [
+    ...['/.well-known/apple-app-site-association', '/apple-app-site-association'].map(source => ({
+        source,
+        headers: associationHeaders
+    })),
     {
         source: '/:path*',
         headers: securityHeaders
+    },
+    {
+        source: '/invite/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }]
     },
     ...(isProd
         ? [

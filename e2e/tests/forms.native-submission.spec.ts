@@ -75,6 +75,13 @@ test('native submissions do not send data before the forms hydrate', async ({ pa
 test('hydrated forms still validate and send one intercepted POST each', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const posts: string[] = [];
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      if (event.blockedURI === 'eval' && event.sourceFile?.startsWith(location.origin + '/_next/static/')) {
+        document.documentElement.dataset.formEvalViolation = event.sourceFile;
+      }
+    });
+  });
 
   await page.route('**/*', async (route) => {
     const request = route.request();
@@ -88,7 +95,11 @@ test('hydrated forms still validate and send one intercepted POST each', async (
     return route.abort();
   });
 
-  await page.goto('/es', { waitUntil: 'domcontentloaded' });
+  const response = await page.goto('/es', { waitUntil: 'domcontentloaded' });
+  const headers = response?.headers() ?? {};
+  const policy = headers['content-security-policy'] ?? headers['content-security-policy-report-only'];
+  expect(policy).toContain('script-src');
+  expect(policy).not.toContain("'unsafe-eval'");
   await page.getByRole('dialog').getByRole('button').nth(1).click();
 
   for (const [index, { selector, name }] of forms.entries()) {
@@ -120,4 +131,5 @@ test('hydrated forms still validate and send one intercepted POST each', async (
   }
 
   expect(posts).toEqual(['/api/beta-signups', '/api/beta-signups', '/api/feedback']);
+  expect(await page.locator('html').getAttribute('data-form-eval-violation')).toBeNull();
 });

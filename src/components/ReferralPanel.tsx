@@ -8,6 +8,7 @@ interface ReferralPanelProps {
   copy: ReferralPanelCopy;
   email: string;
   referralLink?: string;
+  onLoadError?: (status?: number) => void;
 }
 
 interface ReferralStats {
@@ -17,38 +18,36 @@ interface ReferralStats {
   signups: number;
 }
 
-const ReferralPanel = ({ copy, referralLink: propReferralLink }: ReferralPanelProps) => {
+const ReferralPanel = ({ copy, referralLink: propReferralLink, onLoadError }: ReferralPanelProps) => {
   const [stats, setStats] = useState<ReferralStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const fetchStats = async () => {
+      let status: number | undefined;
       try {
         const response = await fetch('/api/referral/stats', { cache: 'no-store' });
+        status = response.status;
         if (!response.ok) {
           throw new Error('Failed to fetch referral stats');
         }
         const data = await response.json();
         // API may return object or array; normalize to object
-        const payload = data.data;
-        if (Array.isArray(payload) && payload.length > 0) {
-          setStats(payload[0]);
-        } else if (payload && typeof payload === 'object') {
-          setStats(payload);
-        } else {
-          setStats(null);
-        }
+        const payload = Array.isArray(data.data) ? data.data[0] : data.data;
+        if (!payload || typeof payload !== 'object') throw new Error('Empty referral stats');
+        if (active) setStats(payload);
       } catch {
-        setError('Could not load referral stats');
+        if (active) onLoadError?.(status);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchStats();
-  }, []);
+    return () => { active = false; };
+  }, [onLoadError]);
 
   const handleCopyLink = async () => {
     const linkToCopy = propReferralLink || stats?.referral_link;
@@ -73,9 +72,7 @@ const ReferralPanel = ({ copy, referralLink: propReferralLink }: ReferralPanelPr
     );
   }
 
-  if ((error || !stats) && !propReferralLink) {
-    return null;
-  }
+  if (!stats && !propReferralLink) return null;
 
   const displayLink = propReferralLink || stats?.referral_link || '';
 

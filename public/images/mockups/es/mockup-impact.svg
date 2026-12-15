@@ -62,7 +62,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text2">Tu Impacto</text>
+     id="text2">Tu impacto · Ejemplo</text>
   <!-- Hero Stats Card -->
   <g
      transform="translate(20, 80)"
@@ -99,7 +99,7 @@
        font-weight="600"
        fill="#FFFFFF"
        text-anchor="middle"
-       id="text3">Has ahorrado este año</text>
+       id="text3">Ahorro anual de ejemplo</text>
     <text
        x="160"
        y="85"
@@ -108,7 +108,7 @@
        font-weight="800"
        fill="#FFFFFF"
        text-anchor="middle"
-       id="text4">€420</text>
+       id="text4">420 €</text>
     <text
        x="160"
        y="110"
@@ -125,7 +125,7 @@
        font-weight="600"
        fill="#FFFFFF"
        text-anchor="middle"
-       id="text6">🎯 ¡Objetivo €500 al 85%!</text>
+       id="text6">🎯 84 % del objetivo de 500 €</text>
   </g>
   <!-- CO2 Impact -->
   <g
@@ -156,7 +156,7 @@
        font-size="15"
        font-weight="600"
        fill="#64748B"
-       id="text8">CO₂ EVITADO</text>
+       id="text8">CO₂ EVITADO (EJEMPLO)</text>
     <text
        x="20"
        y="76"
@@ -172,7 +172,7 @@
        font-size="13"
        fill="#64748B"
        text-anchor="end"
-       id="text10">🌳 = 8 árboles plantados</text>
+       id="text10">Datos ficticios</text>
   </g>
   <!-- Monthly Breakdown -->
   <g
@@ -295,7 +295,7 @@
          font-weight="600"
          fill="#3B82F6"
          text-anchor="middle"
-         id="text17">€85</text>
+         id="text17">85 €</text>
       <!-- June (current) -->
       <rect
          x="235"
@@ -321,7 +321,7 @@
          font-weight="600"
          fill="#10B981"
          text-anchor="middle"
-         id="text19">€75</text>
+         id="text19">75 €</text>
       <!-- July (projected) -->
       <rect
          x="280"
@@ -412,7 +412,7 @@
          font-size="32px"
          font-weight="700"
          fill="#10b981"
-         id="text25">€35</text>
+         id="text25">35 €</text>
     </g>
     <g
        transform="translate(0, 100)"
@@ -462,7 +462,7 @@
          font-size="13"
          font-weight="600"
          fill="#64748B"
-         id="text28">RATING PROMEDIO</text>
+         id="text28">VALORACIÓN</text>
       <text
          x="185"
          y="59"
@@ -470,7 +470,7 @@
          font-size="32px"
          font-weight="700"
          fill="#8b5cf6"
-         id="text29">4.9</text>
+         id="text29">4,9</text>
     </g>
   </g>
   <!-- Share Button -->

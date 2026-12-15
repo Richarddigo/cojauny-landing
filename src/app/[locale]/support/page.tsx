@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { buildLocaleAlternates } from '@/lib/jsonld';
+import { buildLocalizedPageMetadata } from '@/lib/jsonld';
 import { siteMetadata } from '@/lib/site';
 import { locales, type Locale } from '@/locales/config';
 import { supportCopy } from '@/locales/support';
@@ -23,11 +23,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const copy = supportCopy[locale];
-  return {
+  return buildLocalizedPageMetadata(locale, '/support', {
     title: copy.title,
-    description: copy.intro,
-    alternates: buildLocaleAlternates(locale, '/support'),
-  };
+    description: copy.intro
+  });
 }
 
 export default async function SupportPage({ params }: Props) {

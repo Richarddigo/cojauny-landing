@@ -20,7 +20,6 @@ export function getCommonCopyFromMessages(t: Translator): CommonCopy {
     pricingIncludedLabel: t('pricingIncludedLabel'),
     pricingNotIncludedLabel: t('pricingNotIncludedLabel'),
     blogEyebrow: t('blogEyebrow'),
-    airportSavingsBadge: t('airportSavingsBadge'),
     ogAlt: t('ogAlt'),
     footerNavSectionLabel: t('footerNavSectionLabel'),
     footerEcosystemSectionLabel: t('footerEcosystemSectionLabel'),

@@ -1,14 +1,14 @@
+import { untranslatedBlogPaths } from '@/i18n/untranslatedBlogPaths';
 import { buildBlogAlternates } from '@/lib/blogAlternates';
 ﻿import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { allBlogPosts, getPost } from '@/content/blog/posts';
-import { locales, type Locale } from '@/locales/config';
+import { defaultLocale, locales, type Locale } from '@/locales/config';
 import { getBlogCopy } from '@/locales/blog';
 import { siteMetadata } from '@/lib/site';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildCanonicalUrl } from '@/lib/jsonld';
@@ -73,8 +73,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     }
 
     const post = getPost(locale, slug);
+    const blogPath = `${locale === defaultLocale ? '' : `/${locale}`}/blog`;
     const copy = getBlogCopy(locale);
-    const common = await getTranslations({ locale, namespace: 'common' });
 
     if (!post) {
         notFound();
@@ -102,7 +102,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <StructuredData id={`ld-article-${locale}-${slug}`} data={articleJson} />
             <StructuredData id={`ld-article-breadcrumb-${locale}-${slug}`} data={breadcrumb} />
             <Link
-                href={`/${locale}/blog`}
+                href={blogPath}
+                prefetch={untranslatedBlogPaths.has(`${blogPath}/${slug}`) ? false : undefined}
                 className="text-xs font-semibold uppercase tracking-[0.3em] text-studio-accent hover:text-white"
             >
                 {copy.backLabel}
@@ -123,11 +124,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                         className="relative h-22 w-22 opacity-90 drop-shadow-sm"
                         priority={true}
                     />
-                    <div className="mt-4 text-sm text-studio-muted">
-                        <strong>
-                            {common('airportSavingsBadge')}
-                        </strong>
-                    </div>
                 </div>
             </div>
             <div className="prose prose-invert prose-lg mt-10 max-w-none prose-headings:font-bold prose-headings:text-white prose-h1:text-3xl prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-xl prose-p:text-studio-muted prose-p:leading-relaxed prose-a:text-studio-accent prose-a:no-underline hover:prose-a:text-white hover:prose-a:underline prose-ul:list-disc prose-ol:list-decimal prose-li:text-studio-muted">

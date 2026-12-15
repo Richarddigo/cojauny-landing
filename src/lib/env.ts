@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 const optionalUrl = z.preprocess((value) => {
   if (typeof value !== 'string') {

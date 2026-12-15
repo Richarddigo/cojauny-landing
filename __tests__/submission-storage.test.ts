@@ -1,20 +1,22 @@
 /** @jest-environment node */
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
-import { NextRequest } from 'next/server';
+import { NextRequest, after } from 'next/server';
+import { Resend } from 'resend';
 import { POST } from '../src/app/api/beta-signups/route';
 import { getDb } from '@/lib/db';
 
 jest.mock('@/lib/db', () => ({ getDb: jest.fn() }));
 jest.mock('@/lib/verify-bot', () => ({ verifyBot: jest.fn().mockResolvedValue('ok') }));
 jest.mock('@/lib/ratelimit', () => ({ betaSignupRatelimit: { limit: jest.fn().mockResolvedValue({ success: true }) } }));
-jest.mock('@/lib/mail-outbox', () => ({ drainMailOutbox: jest.fn() }));
+jest.mock('@/lib/mail-outbox', () => ({ drainMailOutbox: jest.fn().mockResolvedValue({ sent: 0, pending: 0 }) }));
 jest.mock('next/server', () => ({ ...jest.requireActual('next/server'), after: jest.fn() }));
+jest.mock('resend', () => ({ Resend: jest.fn() }));
 
 jest.setTimeout(60000);
 let pg: PGlite;
-const request = (email: string, referralCode?: string) => new NextRequest('https://cojauny.com/api/beta-signups', {
-  method: 'POST', body: JSON.stringify({ email, referralCode, locale: 'es', termsAccepted: true, privacyAccepted: true }),
+const request = (email: string, referralCode?: string, updatesOptIn = false) => new NextRequest('https://cojauny.com/api/beta-signups', {
+  method: 'POST', body: JSON.stringify({ email, referralCode, updatesOptIn, locale: 'es', termsAccepted: true, privacyAccepted: true }),
 });
 
 beforeAll(async () => {
@@ -66,4 +68,64 @@ it('removes queued notification copies when processing erasure', async () => {
   await pg.query('SELECT anonymize_user_data($1)', ['friend@example.org']);
   expect((await pg.query('SELECT * FROM waitlist WHERE lower(email) = $1', ['friend@example.org'])).rows).toHaveLength(0);
   expect((await pg.query('SELECT * FROM mail_outbox')).rows).toHaveLength(2);
+});
+
+describe('beta segment confirmation', () => {
+  const create = jest.fn();
+  beforeAll(() => {
+    jest.mocked(Resend).mockImplementation(() => ({ contacts: { create } }) as unknown as Resend);
+  });
+  beforeEach(() => {
+    create.mockReset();
+    jest.replaceProperty(process, 'env', { ...process.env, RESEND_SEGMENT_BETA: 'synthetic-segment' });
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it.each([
+    ['rejected', { data: null, error: { message: 'private provider detail' } }],
+    ['missing', { data: null, error: null }],
+    ['blank', { data: { object: 'contact', id: '  ' }, error: null }],
+    ['number', { data: { object: 'contact', id: 12 }, error: null }],
+    ['wrong-object', { data: { object: 'email', id: 'other-resource' }, error: null }],
+  ])('records only a generic diagnostic for a %s response', async (scenario, reply) => {
+    const email = `${scenario}@example.org`;
+    create.mockResolvedValue(reply);
+    const response = await POST(request(email, undefined, true));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ success: true, duplicate: false });
+    expect((await pg.query('SELECT updates_opt_in FROM waitlist WHERE email = $1', [email])).rows)
+      .toEqual([{ updates_opt_in: true }]);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(jest.mocked(console.error).mock.calls).toEqual([['[beta-signups] segment membership unconfirmed']]);
+  });
+
+  it('retains the waitlist signup after a timeout and never replays contact creation', async () => {
+    const email = 'timeout@example.org';
+    const error = new Error('confidential response');
+    error.name = email;
+    create.mockRejectedValue(error);
+    expect((await POST(request(email, undefined, true))).status).toBe(200);
+    expect(await (await POST(request(email, undefined, true))).json()).toMatchObject({ success: true, duplicate: true });
+    await pg.query('SELECT anonymize_user_data($1)', [email]);
+    expect((await pg.query('SELECT id FROM waitlist WHERE email = $1', [email])).rows).toHaveLength(0);
+    expect(after).toHaveBeenCalledTimes(2);
+    for (const [task] of jest.mocked(after).mock.calls) {
+      if (typeof task === 'function') await task();
+    }
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(jest.mocked(console.error).mock.calls).toEqual([['[beta-signups] segment membership unconfirmed']]);
+  });
+
+  it('accepts a confirmed contact only for the first opted-in signup with a configured segment', async () => {
+    create.mockResolvedValue({ data: { object: 'contact', id: 'synthetic-contact' }, error: null });
+    const email = 'consented@example.org';
+    expect((await POST(request('opt-out@example.org'))).status).toBe(200);
+    expect((await POST(request(email, undefined, true))).status).toBe(200);
+    expect(await (await POST(request(email, undefined, true))).json()).toMatchObject({ duplicate: true });
+    delete process.env.RESEND_SEGMENT_BETA;
+    expect((await POST(request('unconfigured@example.org', undefined, true))).status).toBe(200);
+    expect(create.mock.calls).toEqual([[expect.objectContaining({ email, segments: [{ id: 'synthetic-segment' }] })]]);
+    expect(console.error).not.toHaveBeenCalled();
+  });
 });

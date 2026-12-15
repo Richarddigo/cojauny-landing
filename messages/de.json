@@ -88,7 +88,7 @@
       "submit": "Für die Beta anmelden",
       "submitting": "Wird gesendet…",
       "privacyNote": "Mit der Anmeldung akzeptierst du unsere Nutzungsbedingungen und Datenschutzerklärung. Wir informieren dich per E-Mail über deinen Zugang.",
-      "success": "Du stehst auf der Liste! Wir informieren dich per E-Mail, sobald du Zugang erhältst."
+      "success": "Wir haben deine Anmeldung zur Warteliste erhalten."
     },
     "airportsHubTitle": "Beliebte Flughäfen",
     "airportsHubAll": "Alle Flughäfen ansehen",
@@ -133,8 +133,8 @@
           "iconName": "pin"
         },
         {
-          "title": "Ortskenntnis nutzen",
-          "description": "Das Local-Abzeichen kennzeichnet Reisende, die nach Hause zurückkehren und Tipps geben können.",
+          "title": "Heimat- und Zielflughafen",
+          "description": "Das Local-Abzeichen zeigt, dass der im Profil angegebene Code des Heimatflughafens mit dem Code des Zielflughafens übereinstimmt.",
           "iconName": "globe"
         },
         {
@@ -203,7 +203,7 @@
         },
         {
           "title": "2. Reisende deines Flugs finden",
-          "description": "Füge Flugnummer und Datum hinzu. Prüfe Ziel und Zeiten, bevor du Kontakt aufnimmst."
+          "description": "Füge Flugnummer und Datum hinzu und prüfe Ziel und Flugzeiten. Ein Jaunt ist ein Plan für einen gemeinsamen Transfer vom Zielflughafen mit anderen Reisenden auf deinem Flug."
         },
         {
           "title": "3. Deine Mitreisenden auswählen",
@@ -253,9 +253,9 @@
         },
         {
           "id": "events-list",
-          "badge": "Pläne",
-          "title": "Den passenden Plan wählen",
-          "description": "Vergleiche verfügbare Events für deinen Flug, bevor du dich anschließt.",
+          "badge": "Jaunts",
+          "title": "Entdecke Jaunts für deinen Flug",
+          "description": "Die Demo zeigt, wie Reisende Jaunts für ihren Flughafentransfer vergleichen.",
           "image": "/images/mockups/de/mockup-events-list.svg"
         },
         {
@@ -395,7 +395,7 @@
         },
         {
           "question": "Wozu dient mein Einladungslink?",
-          "answer": "Nach der Anmeldung kannst du über deinen persönlichen Link andere Reisende einladen. Besuche und Anmeldungen helfen, deinen Zugang zu priorisieren. Wir informieren dich per E-Mail, sobald du teilnehmen kannst."
+          "answer": "Mit deinem persönlichen Link kannst du andere Reisende einladen und sehen, wie viele Besuche und Anmeldungen darüber erfolgen. Wenn du eine Einladung zur Beta erhältst, informieren wir dich per E-Mail."
         }
       ]
     },
@@ -405,13 +405,13 @@
         "subheading": "Melde dich für den Beta-Zugang an und entdecke eine Möglichkeit, mit mehr Vertrauen gemeinsam zu reisen. Wir informieren dich, sobald du die App testen kannst.",
         "title": "Für die Beta anmelden",
         "description": "Gib deinen Namen und deine E-Mail für die Verwaltung des Zugangs an. Reiseangaben sind optional; werbliche Neuigkeiten wählst du selbst.",
-        "success": "Du stehst auf der Liste! Wir schreiben dir, sobald dein Zugang bereit ist.",
+        "success": "Wir haben deine Anmeldung zur Warteliste erhalten.",
         "error": "Auf unserer Seite ist etwas schiefgelaufen — versuch es gleich noch mal.",
-        "duplicateError": "Sieht so aus, als wärst du schon auf der Liste. Wir melden uns bald.",
+        "duplicateError": "Wir haben deine Anmeldung bereits erhalten.",
         "submit": "Für die Beta anmelden",
         "checkboxLabel": "Ich habe Cojaunys {privacyLink} gelesen und akzeptiere sie.",
         "privacyLinkLabel": "Datenschutzrichtlinie",
-        "referralNotice": "Dein Link ordnet Einladungen zu und hilft bei der Priorisierung des Zugangs. Deine Daten werden gemäß der Datenschutzerklärung verarbeitet, die die Dienstleister nennt.",
+        "referralNotice": "Über deinen Link zählen wir die Besuche und Anmeldungen, die er vermittelt. Deine Daten werden gemäß der Datenschutzerklärung verarbeitet, die die Dienstleister nennt.",
         "optionalLabel": "(optional)",
         "optionalHint": "Alles mit \"(optional)\" kannst du einfach überspringen.",
         "fields": {
@@ -531,8 +531,8 @@
       }
     },
     "referralPanel": {
-      "title": "Wir schreiben dir, sobald die Beta startet",
-      "subtitle": "Teile in der Zwischenzeit deinen Link und rutsche in der Liste nach vorne.",
+      "title": "Statistik zu deinem Einladungslink",
+      "subtitle": "Teile deinen Link, wenn du andere Reisende einladen möchtest.",
       "yourLink": "Dein Einladungslink",
       "copyButton": "Link kopieren",
       "copiedButton": "Kopiert!",
@@ -543,10 +543,10 @@
       "instructions": {
         "title": "So funktioniert's",
         "step1": "Teile deinen Link mit Freunden, Kollegen oder in sozialen Netzwerken.",
-        "step2": "Jeder Besuch über deinen Link zählt, anonym.",
-        "step3": "Jede Anmeldung bringt dich in der Warteliste weiter nach vorne."
+        "step2": "In deiner Statistik siehst du die Besuche, die deinem Link zugeordnet wurden.",
+        "step3": "Sieh nach, wie viele Personen sich über deinen Link angemeldet haben."
       },
-      "privacy": "Wir zählen nur Besuche und Anmeldungen — von Leuten, die auf deinen Link klicken, erfassen wir keine persönlichen Daten.",
+      "privacy": "Deine Übersicht zeigt die Anzahl der Besuche und Anmeldungen. Die Identität der Besucher bleibt dir verborgen.",
       "privacyLabel": "Gut zu wissen:"
     },
     "cookie": {
@@ -589,7 +589,7 @@
     },
     "heading": "Mit einem Plan ankommen",
     "subtitle": "Tipps zu Vertrauen zwischen Reisenden, Privatsphäre und Ankunft mit Zeitreserve. Auch die Ersparnis kommt nicht zu kurz.",
-    "empty": "Neue Artikel kommen bald. Melde dich zur Beta an für Vorab-Zugriff.",
+    "empty": "Bald erscheinen neue Artikel.",
     "readTimeLabel": "Min. Lesezeit",
     "updatedLabel": "Aktualisiert",
     "backLabel": "Zurück zum Blog",

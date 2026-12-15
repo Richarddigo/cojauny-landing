@@ -42,3 +42,13 @@ export const referralRatelimit: Ratelimit | null = redis
       prefix: "rl:referral",
     })
   : null;
+
+// Recovery attempts use separate request/redeem counters and no rate-limit analytics.
+export const referralRecoveryRatelimit: Ratelimit | null = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(5, "60 s"),
+      analytics: false,
+      prefix: "rl:referral-recovery",
+    })
+  : null;

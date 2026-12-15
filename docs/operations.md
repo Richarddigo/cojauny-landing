@@ -4,11 +4,13 @@
 
 1. Para una base nueva, prepara el [esquema de base](../schema.sql) y aplica la
    [migración de la cola de correo](../database/migrations/20260930-mail-outbox.sql).
-   El esquema actual ya incluye la deduplicación.
+   El esquema actual ya incluye la deduplicación y la recuperación de referidos.
    En una base existente, confirma el respaldo y el historial de migraciones.
    Aplica las migraciones pendientes en orden de fecha: primero la de la cola
    de correo y luego la
    [migración de deduplicación de feedback y visitas referidas](../database/migrations/20261210-submission-deduplication.sql).
+   Si se va a habilitar la recuperación, aplica a continuación la
+   [migración de recuperación](../database/migrations/20261210-referral-recovery.sql).
    Antes de desplegar los cambios en las API de feedback y referidos, verifica
    la columna `feedback.submission_id`, el índice único
    `feedback_submission_idx` y la clave `(waitlist_id, request_id)` de
@@ -38,7 +40,10 @@
   persistencia, el estado de la cola y la recepción cuando esté autorizada la
   prueba externa. La [API de altas](../src/app/api/beta-signups/route.ts) indica
   con `duplicate` si el correo ya estaba registrado. Comprueba la entrega de
-  correo por separado.
+  correo por separado. El aviso `[beta-signups] segment membership unconfirmed`
+  indica que el alta quedó guardada y la incorporación al segmento de novedades
+  carece de confirmación. Sólo se intenta al registrar un alta nueva con
+  consentimiento y segmento configurado.
 - Verifica que un reintento de [feedback](../src/app/api/feedback/route.ts) con
   el mismo `submissionId` y los mismos datos conserve una fila y dos correos en
   la cola, uno para el equipo y otro para quien envió el feedback. Si se usa el
@@ -61,6 +66,38 @@ desde la raíz del repositorio.
 ```sh
 npm run test:ci -- --runInBand --runTestsByPath __tests__/submission-idempotency.test.ts
 ```
+
+## Recuperar estadísticas de referidos
+
+La lista de espera enlaza a `/referral-recovery/{en,es,de,fr}`. La página usa el
+correo de inscripción y un código de un solo uso con 15 minutos de vigencia. El
+código viaja en el cuerpo de la solicitud y en el texto del correo. La página
+carece de analítica y el enlace del correo carece de identificadores. Una vez
+validado el código se emite la misma cookie firmada que ya autoriza la consulta
+de estadísticas. Una sesión activa de otro propietario se conserva.
+
+Mientras se solicita o canjea un código, el formulario conserva juntos el
+correo y el código enviados. Al cambiar de dirección, se borran el código y los
+avisos de la anterior. La tecla Intro en el campo del código solo intenta
+canjearlo si contiene texto.
+
+Si no llega respuesta en 20 segundos, la página interrumpe la espera y permite
+reintentar manualmente. El servidor puede haber procesado la petición. Si el
+canje se interrumpió, vuelve a abrir la página en el mismo navegador para
+comprobar si ya se guardó la sesión. La primera solicitud abre un plazo de
+15 minutos. Hasta que termine, pedir otro código conserva el anterior, incluso
+si ya se utilizó. Un código consumido no puede volver a canjearse. La respuesta
+202 es la misma aunque la dirección no esté inscrita y tampoco confirma que
+el correo haya llegado al buzón.
+
+Antes de desplegar esta ruta, aplica la
+[migración de recuperación](../database/migrations/20261210-referral-recovery.sql)
+después de la cola de correo y la deduplicación, en el entorno autorizado. La
+ruta reutiliza Neon, Resend, Upstash, Turnstile y la firma de sesión. El
+procesamiento de la cola conserva la política operativa vigente. La aplicación
+genera el código al entregar el correo y la cola conserva el identificador de
+la solicitud y el idioma. Cambiar o anonimizar el correo invalida la solicitud
+pendiente.
 
 ## Operar la cola de correo
 
@@ -102,10 +139,10 @@ y la evidencia de aquella revisión.
 
 ## Evidencia pendiente del entorno
 
-- **Migraciones.** En el entorno de destino, confirma la aplicación de ambas
-  migraciones y comprueba la cola, los índices y la función de anonimización
+- **Migraciones.** En el entorno de destino, confirma las migraciones de las
+  funciones que vayas a habilitar y comprueba la cola, los índices y la función de anonimización
   antes de habilitar los formularios. Conserva el resultado asociado al
-  entorno y a la revisión.
+  entorno y a la revisión. [Comprobación local de migraciones y concurrencia en PostgreSQL 17](../tareas/referral-migrations-postgres-20261214.md).
 - **Correo.** Usa una solicitud de prueba autorizada y constata la persistencia,
   el estado de la cola, la respuesta del proveedor y la recepción en el
   buzón de prueba. Las respuestas interceptadas del navegador solo acreditan

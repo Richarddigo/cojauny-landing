@@ -10,6 +10,7 @@ import { useAppMessages } from '@/i18n/useAppMessages';
 import { getCommonCopy } from '@/locales/common';
 import type { LandingCopy } from '@/locales/copy';
 import type { Locale } from '@/locales/config';
+import { referralRecoveryCopy } from '@/locales/referral-recovery';
 import ReferralPanel from './ReferralPanel';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
@@ -409,6 +410,10 @@ const BetaSignupForm = ({ copy, referralPanelCopy, locale }: BetaSignupFormProps
                     {error && <AlertMessage type="error" message={error} onClose={() => setError(null)} positioning="relative" />}
                 </div>
             </form>
+
+            <p className="mt-4 text-center text-studio-muted">
+                <a className="underline" href={`/referral-recovery/${locale}`}>{referralRecoveryCopy[locale].title}</a>
+            </p>
 
             {/* Show Referral Panel after successful signup / Mostrar panel de referral tras registro exitoso */}
             {/* Empfehlungs-Panel nach erfolgreicher Anmeldung anzeigen / Afficher le panneau de parrainage apres inscription */}

@@ -5,10 +5,10 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
 import { getPostsByLocale } from '@/content/blog/posts';
-import { locales, type Locale } from '@/locales/config';
+import { defaultLocale, locales, type Locale } from '@/locales/config';
 import { getBlogCopy } from '@/locales/blog';
 import { siteMetadata, ogImages } from '@/lib/site';
-import { buildBreadcrumbJsonLd, buildLocaleAlternates } from '@/lib/jsonld';
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildLocaleAlternates } from '@/lib/jsonld';
 import StructuredData from '@/components/StructuredData';
 
 interface BlogIndexProps {
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: BlogIndexProps): Promise<Meta
         openGraph: {
             title: copy.meta.ogTitle,
             description: copy.meta.ogDescription,
-            url: `${siteMetadata.url}/${locale}/blog`,
+            url: buildCanonicalUrl(locale, '/blog'),
             type: 'website',
             siteName: siteMetadata.name,
             images: ogImages,
@@ -80,23 +80,18 @@ export default async function BlogIndex({ params }: BlogIndexProps) {
                 {posts.map((post) => (
                     <Link
                         key={post.slug}
-                        href={`/${locale}/blog/${post.slug}`}
+                        href={`${locale === defaultLocale ? '' : `/${locale}`}/blog/${post.slug}`}
                         className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-studio-surface/80 p-8 shadow-soft-glow backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-studio-accent/40 hover:shadow-2xl hover:shadow-studio-accent/10"
                     >
                         <div className="mb-8 flex items-center justify-center">
                             <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-studio-accent/10 to-studio-surface shadow-inner transition-transform duration-500 group-hover:scale-110">
                                 <Image
                                     src="/assets/logo/mountain_black.svg"
-                                    alt="Cojauny"
+                                    alt=""
                                     width={32}
                                     height={32}
                                     className="h-8 w-8 opacity-80 transition-opacity duration-300 group-hover:opacity-100"
                                 />
-                            </div>
-                            <div className="ml-3 text-xs text-studio-muted">
-                                <strong>
-                                    {common('airportSavingsBadge')}
-                                </strong>
                             </div>
                         </div>
 

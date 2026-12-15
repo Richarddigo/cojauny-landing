@@ -19,7 +19,12 @@ const customJestConfig: Config = {
     '@marsidev/react-turnstile': '<rootDir>/__mocks__/turnstileMock.ts'
   },
   testEnvironment: 'jest-environment-jsdom',
-  testPathIgnorePatterns: [`^${rootPattern}/__tests__/mocks/`, `^${rootPattern}/e2e/`]
+  testPathIgnorePatterns: [
+    `^${rootPattern}/__tests__/mocks/`,
+    `^${rootPattern}/e2e/`,
+    // This Node test registers a loader hook outside Jest's sandbox. test:ci runs it separately.
+    `^${rootPattern}/scripts/tests/domain-link-routes[.]test[.]cjs$`
+  ]
 };
 
 export default createJestConfig(customJestConfig);

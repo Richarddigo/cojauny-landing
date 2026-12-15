@@ -1,4 +1,4 @@
-import { buildLocaleAlternates } from '@/lib/jsonld';
+import { buildLocalizedPageMetadata } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -23,11 +23,10 @@ export async function generateMetadata({ params }: PrivacyPageProps): Promise<Me
 
     const copy = (await getAppMessages(locale)).legal.privacy;
 
-    return {
-        alternates: buildLocaleAlternates(locale, '/legal/privacy'),
+    return buildLocalizedPageMetadata(locale, '/legal/privacy', {
         title: copy.title,
         description: copy.intro
-    };
+    });
 }
 
 const PrivacyPage = async ({ params }: PrivacyPageProps) => {

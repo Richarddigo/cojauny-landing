@@ -62,7 +62,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text2">Eventos IB3456</text>
+     id="text2">Jaunts · Ejemplo</text>
   <!-- Flight Info Banner -->
   <rect
      x="20"
@@ -80,14 +80,14 @@
      font-size="14"
      font-weight="600"
      fill="#3B82F6"
-     id="text3">✈️ MAD → BCN</text>
+     id="text3">✈️ BCN → MAD</text>
   <text
      x="40"
      y="120"
      font-family="system-ui, -apple-system, sans-serif"
      font-size="12"
      fill="#64748B"
-     id="text4">Hoy 15:30 • 8 eventos disponibles</text>
+     id="text4">Hoy 12:30 • 3 Jaunts</text>
   <!-- Event Card 1 -->
   <g
      transform="translate(20, 155)"
@@ -107,7 +107,7 @@
        font-size="16px"
        font-weight="700"
        fill="#0f172a"
-       id="text5">🚕 Taxi Aeropuerto→Centro</text>
+       id="text5">🚕 Taxi al centro</text>
     <text
        x="20"
        y="50"
@@ -121,7 +121,7 @@
        font-family="system-ui, -apple-system, sans-serif"
        font-size="13"
        fill="#64748B"
-       id="text7">Organizador: Ana M. ⭐ 4.8</text>
+       id="text7">Organiza Ana M. ⭐ 4,8</text>
     <rect
        x="20"
        y="85"
@@ -139,7 +139,7 @@
        font-weight="600"
        fill="#10B981"
        text-anchor="middle"
-       id="text8">3/4 cupos</text>
+       id="text8">3/4 plazas</text>
     <text
        x="300"
        y="102"
@@ -148,7 +148,7 @@
        font-weight="700"
        fill="#3B82F6"
        text-anchor="end"
-       id="text9">~15€</text>
+       id="text9">≈15 €</text>
   </g>
   <!-- Event Card 2 -->
   <g
@@ -169,21 +169,21 @@
        font-size="16"
        font-weight="700"
        fill="#1B2335"
-       id="text10">🍽️ Cena en Barcelona</text>
+       id="text10">🚐 Minibús a Atocha</text>
     <text
        x="20"
        y="50"
        font-family="system-ui, -apple-system, sans-serif"
        font-size="13"
        fill="#64748B"
-       id="text11">20:00 en Barrio Gótico</text>
+       id="text11">13:45 desde la T4</text>
     <text
        x="20"
        y="70"
        font-family="system-ui, -apple-system, sans-serif"
        font-size="13"
        fill="#64748B"
-       id="text12">Organizador: Carlos R. ⭐ 5.0</text>
+       id="text12">Organiza Carlos R. ⭐ 5,0</text>
     <rect
        x="20"
        y="85"
@@ -201,7 +201,7 @@
        font-weight="600"
        fill="#F59E0B"
        text-anchor="middle"
-       id="text13">6/8 cupos</text>
+       id="text13">6/8 plazas</text>
     <text
        x="300"
        y="102"
@@ -210,7 +210,7 @@
        font-weight="700"
        fill="#3B82F6"
        text-anchor="end"
-       id="text14">~25€</text>
+       id="text14">≈25 €</text>
   </g>
   <!-- Event Card 3 -->
   <g
@@ -245,7 +245,7 @@
        font-family="system-ui, -apple-system, sans-serif"
        font-size="13"
        fill="#64748B"
-       id="text17">Organizador: María L. ⭐ 4.9</text>
+       id="text17">Organiza María L. ⭐ 4,9</text>
     <rect
        x="20"
        y="85"
@@ -272,7 +272,7 @@
        font-weight="700"
        fill="#94A3B8"
        text-anchor="end"
-       id="text19">~20€</text>
+       id="text19">≈20 €</text>
   </g>
   <!-- Create Event Button -->
   <rect
@@ -291,7 +291,7 @@
      font-weight="600"
      fill="#FFFFFF"
      text-anchor="middle"
-     id="text20">+ Crear Nuevo Evento</text>
+     id="text20">+ Crear un Jaunt</text>
   <!-- Bottom Navigation Hint -->
   <g
      transform="translate(0, 700)"
