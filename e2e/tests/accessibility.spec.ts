@@ -41,7 +41,10 @@ test('cookie preferences can be reopened and analytics revoked', async ({ page }
   const banner = page.getByRole('dialog');
   await banner.getByRole('button').first().click();
   await expect(banner).toBeHidden();
-  await page.getByRole('button', { name: 'Preferencias de cookies' }).click();
+  const preferences = page.getByRole('button', { name: 'Preferencias de cookies' });
+  // Let offscreen sections lay out before WebKit checks the click target.
+  await preferences.scrollIntoViewIfNeeded();
+  await preferences.click();
   await expect(banner).toBeVisible();
   await banner.getByRole('button').nth(1).click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cojauny-consent-v2') ?? '{}').analytics)).toBe(false);
