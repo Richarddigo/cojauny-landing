@@ -3,6 +3,8 @@
  */
 import { render, screen, fireEvent } from '@testing-library/react';
 import FaqSection from './FaqSection';
+import { getLandingCopyForPhase } from '@/lib/landingCopy';
+import { buildFaqJsonLd } from '@/lib/jsonld';
 import type { LandingCopy } from '@/locales/copy';
 
 // Mock SectionIntro
@@ -27,6 +29,21 @@ const mockCopy: LandingCopy['faq'] = {
 };
 
 describe('FaqSection', () => {
+    it.each([
+        ['en', 'What if my plans change?'],
+        ['es', '¿Qué pasa si cambian mis planes?'],
+        ['de', 'Was passiert, wenn sich meine Pläne ändern?'],
+        ['fr', 'Et si mes plans changent ?'],
+    ] as const)('muestra la misma respuesta sobre el Jaunt que el JSON-LD en %s', async (locale, question) => {
+        const copy = getLandingCopyForPhase(locale);
+        const entry = buildFaqJsonLd(copy.faq.items).mainEntity.find(item => item.name === question);
+        expect(entry?.acceptedAnswer.text).toMatch(/\bJaunt\b/);
+
+        render(<FaqSection copy={copy.faq} locale={locale} airportsHubTitle={copy.airportsHubTitle} airportsHubAll={copy.airportsHubAll} />);
+        fireEvent.click(screen.getByRole('button', { name: question }));
+        expect(await screen.findByText(entry!.acceptedAnswer.text)).toBeVisible();
+    });
+
     it('renderiza el título y subtítulo', () => {
         render(<FaqSection copy={mockCopy} locale="es" airportsHubTitle="Aeropuertos" airportsHubAll="Ver todos" />);
 

@@ -631,7 +631,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "¿Qué pasa si cambian mis planes?",
-          "answer": "Avisa al grupo cuanto antes y actualiza los detalles o sal del evento desde la app. Revisa por separado las condiciones de cancelación del transporte que hayáis contratado."
+          "answer": "Avisa al grupo cuanto antes y actualiza los detalles o sal del Jaunt desde la app. Revisa por separado las condiciones de cancelación del transporte que hayáis contratado."
         },
         {
           "question": "¿Cojauny cobra o reserva el transporte?",
@@ -1168,7 +1168,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "What if my plans change?",
-          "answer": "Tell the group as soon as possible, update the details or leave the event in the app. Check the cancellation terms of any separately booked transport."
+          "answer": "Tell the group as soon as possible, update the details or leave the Jaunt in the app. Check the cancellation terms of any separately booked transport."
         },
         {
           "question": "Does Cojauny book or charge for transport?",
@@ -1703,7 +1703,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "Was passiert, wenn sich meine Pläne ändern?",
-          "answer": "Informiere die Gruppe frühzeitig und ändere die Details oder verlasse das Event in der App. Prüfe separat die Stornierungsbedingungen des gebuchten Transports."
+          "answer": "Informiere die Gruppe frühzeitig und ändere die Details oder verlasse den Jaunt in der App. Prüfe separat die Stornierungsbedingungen des gebuchten Transports."
         },
         {
           "question": "Bucht Cojauny den Transfer oder zieht den Fahrpreis ein?",
@@ -2246,7 +2246,7 @@ export const landingCopy: Record<Locale, LandingCopy> = {
         },
         {
           "question": "Et si mes plans changent ?",
-          "answer": "Prévenez le groupe au plus tôt, modifiez les détails ou quittez l’événement dans l’app. Vérifiez séparément les conditions d’annulation du transport réservé."
+          "answer": "Prévenez le groupe au plus tôt, modifiez les détails ou quittez le Jaunt dans l’app. Vérifiez séparément les conditions d’annulation du transport réservé."
         },
         {
           "question": "Cojauny réserve-t-il le transport ou encaisse-t-il le paiement ?",

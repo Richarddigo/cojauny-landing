@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 interface Options {
     open: boolean;
@@ -12,6 +12,17 @@ interface Options {
 }
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+function scheduleFocus(ref: RefObject<HTMLButtonElement | null>, delay: number) {
+    let frame: number | undefined;
+    const timer = setTimeout(() => {
+        frame = requestAnimationFrame(() => ref.current?.focus());
+    }, delay);
+    return () => {
+        clearTimeout(timer);
+        if (frame !== undefined) cancelAnimationFrame(frame);
+    };
+}
 
 let inertPolyfillState: boolean | null = null;
 async function ensureInertSupport(): Promise<boolean> {
@@ -89,7 +100,7 @@ export function useMobileMenuA11y(
             (closerRef.current ?? focusable[0])?.focus();
         };
         focusFirst();
-        const focusTimer = setTimeout(() => requestAnimationFrame(() => closerRef.current?.focus()), 120);
+        const cancelFocus = scheduleFocus(closerRef, 120);
 
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
@@ -126,21 +137,19 @@ export function useMobileMenuA11y(
 
         document.addEventListener('keydown', onKeyDown);
         document.addEventListener('focusin', onFocusIn);
-        const opener = openerRef.current;
         return () => {
             document.removeEventListener('keydown', onKeyDown);
             document.removeEventListener('focusin', onFocusIn);
-            try { opener?.focus(); } catch { /* ignore */ }
-            clearTimeout(focusTimer);
+            cancelFocus();
         };
-    }, [open, menuRef, openerRef, closerRef, setOpen, onEscapeClose]);
+    }, [open, menuRef, closerRef, setOpen, onEscapeClose]);
 
-    // restore focus on close (after inert removal/paint)
+    // Restore only on an actual close, after inert removal. Mounting closed
+    // must not take focus from a control the visitor has already reached.
+    const wasOpen = useRef(false);
     useEffect(() => {
-        if (open) return;
-        const t = setTimeout(() => requestAnimationFrame(() => {
-            try { openerRef.current?.focus(); } catch { /* ignore */ }
-        }), 80);
-        return () => clearTimeout(t);
+        const closed = wasOpen.current && !open;
+        wasOpen.current = open;
+        if (closed) return scheduleFocus(openerRef, 80);
     }, [open, openerRef]);
 }
